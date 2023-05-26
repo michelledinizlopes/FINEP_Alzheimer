@@ -25,3 +25,39 @@ flake8 = "^6.0.0"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 79 # override black's default line-length
+exclude = '''
+/(
+    \.git
+  | \.mypy_cache
+  | \.tox
+  | venv
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+# make it compatible with black
+profile = "black" 
+
+[tool.flake8]
+max-line-length = 79
+# Ignore line too long errors
+ignore = ["E501"]
+exclude = """
+    .git,
+    .mypy_cache,
+    .tox,
+    venv,
+    .venv,
+    _build,
+    buck-out,
+    build,
+    dist
+"""
