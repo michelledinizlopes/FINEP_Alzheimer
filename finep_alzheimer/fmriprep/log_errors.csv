@@ -1,0 +1,693 @@
+1@@230524-14:15:43,982 nipype.workflow IMPORTANT:@@list index out of range
+2@@	 Running fMRIPrep version 23.0.2@@list index out of range
+3@@@@list index out of range
+4@@         License NOTICE ##################################################@@list index out of range
+5@@         fMRIPrep 23.0.2@@list index out of range
+6@@         Copyright 2023 The NiPreps Developers.@@list index out of range
+7@@         @@list index out of range
+8@@         This product includes software developed by@@list index out of range
+9@@         the NiPreps Community (https://nipreps.org/).@@list index out of range
+10@@         @@list index out of range
+11@@         Portions of this software were developed at the Department of@@list index out of range
+12@@         Psychology at Stanford University, Stanford, CA, US.@@list index out of range
+13@@         @@list index out of range
+14@@         This software is also distributed as a Docker container image.@@list index out of range
+15@@         The bootstrapping file for the image ("Dockerfile") is licensed@@list index out of range
+16@@         under the MIT License.@@list index out of range
+17@@         @@list index out of range
+18@@         This software may be distributed through an add-on package called@@list index out of range
+19@@         "Docker Wrapper" that is under the BSD 3-clause License.@@list index out of range
+20@@         #################################################################@@list index out of range
+21@@230524-14:15:43,998 nipype.workflow IMPORTANT:@@list index out of range
+22@@	 Building fMRIPrep's workflow:@@list index out of range
+23@@           * BIDS dataset path: /data.@@list index out of range
+24@@           * Participant list: ['OAS30899'].@@list index out of range
+25@@           * Run identifier: 20230524-141531_95e6c371-fd82-48dc-94e2-0b1393bd318d.@@list index out of range
+26@@           * Output spaces: MNI152NLin2009cAsym:res-native.@@list index out of range
+27@@           * Pre-run FreeSurfer's SUBJECTS_DIR: /out/fmriprep-23.0.2/sourcedata/freesurfer.@@list index out of range
+28@@230524-14:15:44,632 nipype.workflow INFO:@@list index out of range
+29@@	 No single-band-reference found for sub-OAS30899_ses-d0072_task-rest_run-01_bold.nii.gz.@@list index out of range
+30@@230524-14:15:44,880 nipype.workflow INFO:@@list index out of range
+31@@	 No single-band-reference found for sub-OAS30899_ses-d0072_task-rest_run-02_bold.nii.gz.@@list index out of range
+32@@230524-14:15:46,739 nipype.workflow INFO:@@list index out of range
+33@@	 fMRIPrep workflow graph with 623 nodes built successfully.@@list index out of range
+34@@230524-14:15:54,126 nipype.workflow IMPORTANT:@@list index out of range
+35@@	 fMRIPrep started!@@list index out of range
+36@@230524-14:15:54,470 nipype.workflow WARNING:@@list index out of range
+37@@	 Some nodes exceed the total amount of memory available (11.00GB).@@list index out of range
+38@@230524-14:15:57,476 nipype.workflow INFO:@@list index out of range
+39@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.bidssrc" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/bidssrc".@@list index out of range
+40@@230524-14:15:57,476 nipype.workflow INFO:@@list index out of range
+41@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.bidssrc".@@list index out of range
+42@@230524-14:15:57,478 nipype.workflow INFO:@@list index out of range
+43@@	 [Node] Executing "bidssrc" <niworkflows.interfaces.bids.BIDSDataGrabber>@@list index out of range
+44@@230524-14:15:57,483 nipype.interface INFO:@@list index out of range
+45@@	 No "flair" images found for sub-OAS30899@@list index out of range
+46@@230524-14:15:57,483 nipype.interface INFO:@@list index out of range
+47@@	 No "fmap" images found for sub-OAS30899@@list index out of range
+48@@230524-14:15:57,483 nipype.interface INFO:@@list index out of range
+49@@	 No "sbref" images found for sub-OAS30899@@list index out of range
+50@@230524-14:15:57,483 nipype.interface INFO:@@list index out of range
+51@@	 No "roi" images found for sub-OAS30899@@list index out of range
+52@@230524-14:15:57,484 nipype.workflow INFO:@@list index out of range
+53@@	 [Node] Finished "bidssrc", elapsed time 0.000507s.@@list index out of range
+54@@230524-14:16:00,557 nipype.workflow INFO:@@list index out of range
+55@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_template_wf.anat_ref_dimensions" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_template_wf/anat_ref_dimensions".@@list index out of range
+56@@230524-14:16:00,557 nipype.workflow INFO:@@list index out of range
+57@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_template_wf.anat_ref_dimensions".@@list index out of range
+58@@230524-14:16:00,558 nipype.workflow INFO:@@list index out of range
+59@@	 [Node] Executing "anat_ref_dimensions" <niworkflows.interfaces.images.TemplateDimensions>@@list index out of range
+60@@230524-14:16:00,669 nipype.workflow INFO:@@list index out of range
+61@@	 [Node] Finished "anat_ref_dimensions", elapsed time 0.110368s.@@list index out of range
+62@@230524-14:16:00,670 nipype.workflow INFO:@@list index out of range
+63@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_ref_dimensions" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_ref_dimensions".@@list index out of range
+64@@230524-14:16:00,670 nipype.workflow INFO:@@list index out of range
+65@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_ref_dimensions".@@list index out of range
+66@@230524-14:16:00,672 nipype.workflow INFO:@@list index out of range
+67@@	 [Node] Executing "anat_ref_dimensions" <niworkflows.interfaces.images.TemplateDimensions>@@list index out of range
+68@@230524-14:16:00,806 nipype.workflow INFO:@@list index out of range
+69@@	 [Node] Finished "anat_ref_dimensions", elapsed time 0.133809s.@@list index out of range
+70@@230524-14:16:02,637 nipype.workflow INFO:@@list index out of range
+71@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.fs_isrunning" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/fs_isrunning".@@list index out of range
+72@@230524-14:16:02,639 nipype.workflow INFO:@@list index out of range
+73@@	 [Node] Executing "fs_isrunning" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+74@@230524-14:16:02,640 nipype.workflow INFO:@@list index out of range
+75@@	 [Node] Finished "fs_isrunning", elapsed time 0.000394s.@@list index out of range
+76@@230524-14:16:02,714 nipype.workflow INFO:@@list index out of range
+77@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.raw_sources" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/raw_sources".@@list index out of range
+78@@230524-14:16:02,714 nipype.workflow INFO:@@list index out of range
+79@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.raw_sources".@@list index out of range
+80@@230524-14:16:02,715 nipype.workflow INFO:@@list index out of range
+81@@	 [Node] Executing "raw_sources" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+82@@230524-14:16:02,715 nipype.workflow INFO:@@list index out of range
+83@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_conform".@@list index out of range
+84@@230524-14:16:02,717 nipype.workflow INFO:@@list index out of range
+85@@	 [Node] Setting-up "_anat_conform0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_conform/mapflow/_anat_conform0".@@list index out of range
+86@@230524-14:16:02,717 nipype.workflow INFO:@@list index out of range
+87@@	 [Node] Outdated cache found for "_anat_conform0".@@list index out of range
+88@@230524-14:16:02,718 nipype.workflow INFO:@@list index out of range
+89@@	 [Node] Executing "_anat_conform0" <niworkflows.interfaces.images.Conform>@@list index out of range
+90@@230524-14:16:02,720 nipype.workflow INFO:@@list index out of range
+91@@	 [Node] Finished "raw_sources", elapsed time 0.000472s.@@list index out of range
+92@@230524-14:16:02,747 nipype.workflow INFO:@@list index out of range
+93@@	 [Node] Finished "_anat_conform0", elapsed time 0.028554s.@@list index out of range
+94@@230524-14:16:08,737 nipype.workflow INFO:@@list index out of range
+95@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.n4_correct".@@list index out of range
+96@@230524-14:16:08,739 nipype.workflow INFO:@@list index out of range
+97@@	 [Node] Setting-up "_n4_correct0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/n4_correct/mapflow/_n4_correct0".@@list index out of range
+98@@230524-14:16:08,739 nipype.workflow INFO:@@list index out of range
+99@@	 [Node] Outdated cache found for "_n4_correct0".@@list index out of range
+100@@230524-14:16:08,832 nipype.workflow INFO:@@list index out of range
+101@@	 [Node] Executing "_n4_correct0" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>@@list index out of range
+102@@230524-14:16:09,515 nipype.workflow INFO:@@list index out of range
+103@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_conform_xfm".@@list index out of range
+104@@230524-14:16:09,518 nipype.workflow INFO:@@list index out of range
+105@@	 [Node] Setting-up "_anat_conform_xfm0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_conform_xfm/mapflow/_anat_conform_xfm0".@@list index out of range
+106@@230524-14:16:09,518 nipype.workflow INFO:@@list index out of range
+107@@	 [Node] Outdated cache found for "_anat_conform_xfm0".@@list index out of range
+108@@230524-14:16:09,519 nipype.workflow INFO:@@list index out of range
+109@@	 [Node] Executing "_anat_conform_xfm0" <niworkflows.interfaces.freesurfer.PatchedLTAConvert>@@list index out of range
+110@@230524-14:16:09,587 nipype.workflow INFO:@@list index out of range
+111@@	 [Node] Finished "_anat_conform_xfm0", elapsed time 0.067279s.@@list index out of range
+112@@230524-14:16:09,592 nipype.workflow INFO:@@list index out of range
+113@@	 [Node] Setting-up "_anat_conform0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_template_wf/anat_conform/mapflow/_anat_conform0".@@list index out of range
+114@@230524-14:16:09,592 nipype.workflow INFO:@@list index out of range
+115@@	 [Node] Outdated cache found for "_anat_conform0".@@list index out of range
+116@@230524-14:16:09,593 nipype.workflow INFO:@@list index out of range
+117@@	 [Node] Executing "_anat_conform0" <niworkflows.interfaces.images.Conform>@@list index out of range
+118@@230524-14:16:09,638 nipype.workflow INFO:@@list index out of range
+119@@	 [Node] Finished "_anat_conform0", elapsed time 0.044785s.@@list index out of range
+120@@230524-14:16:20,661 nipype.workflow INFO:@@list index out of range
+121@@	 [Node] Setting-up "_anat_conform1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_template_wf/anat_conform/mapflow/_anat_conform1".@@list index out of range
+122@@230524-14:16:20,662 nipype.workflow INFO:@@list index out of range
+123@@	 [Node] Executing "_anat_conform1" <niworkflows.interfaces.images.Conform>@@list index out of range
+124@@230524-14:16:20,703 nipype.workflow INFO:@@list index out of range
+125@@	 [Node] Finished "_anat_conform1", elapsed time 0.040565s.@@list index out of range
+126@@230524-14:16:22,746 nipype.workflow INFO:@@list index out of range
+127@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_template_wf.anat_conform".@@list index out of range
+128@@230524-14:16:22,748 nipype.workflow INFO:@@list index out of range
+129@@	 [Node] Setting-up "_anat_conform0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_template_wf/anat_conform/mapflow/_anat_conform0".@@list index out of range
+130@@230524-14:16:22,748 nipype.workflow INFO:@@list index out of range
+131@@	 [Node] Cached "_anat_conform0" - collecting precomputed outputs@@list index out of range
+132@@230524-14:16:22,748 nipype.workflow INFO:@@list index out of range
+133@@	 [Node] "_anat_conform0" found cached.@@list index out of range
+134@@230524-14:16:22,749 nipype.workflow INFO:@@list index out of range
+135@@	 [Node] Setting-up "_anat_conform1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_template_wf/anat_conform/mapflow/_anat_conform1".@@list index out of range
+136@@230524-14:16:22,749 nipype.workflow INFO:@@list index out of range
+137@@	 [Node] Cached "_anat_conform1" - collecting precomputed outputs@@list index out of range
+138@@230524-14:16:22,749 nipype.workflow INFO:@@list index out of range
+139@@	 [Node] "_anat_conform1" found cached.@@list index out of range
+140@@230524-14:16:36,595 nipype.workflow INFO:@@list index out of range
+141@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.truncate_images".@@list index out of range
+142@@230524-14:16:36,597 nipype.workflow INFO:@@list index out of range
+143@@	 [Node] Setting-up "_truncate_images0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/truncate_images/mapflow/_truncate_images0".@@list index out of range
+144@@230524-14:16:36,597 nipype.workflow INFO:@@list index out of range
+145@@	 [Node] Outdated cache found for "_truncate_images0".@@list index out of range
+146@@230524-14:16:36,601 nipype.workflow INFO:@@list index out of range
+147@@	 [Node] Executing "_truncate_images0" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+148@@230524-14:16:37,281 nipype.workflow INFO:@@list index out of range
+149@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.recon_config" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/recon_config".@@list index out of range
+150@@230524-14:16:37,281 nipype.workflow INFO:@@list index out of range
+151@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.recon_config".@@list index out of range
+152@@230524-14:16:37,283 nipype.workflow INFO:@@list index out of range
+153@@	 [Node] Executing "recon_config" <niworkflows.interfaces.freesurfer.FSDetectInputs>@@list index out of range
+154@@230524-14:16:37,372 nipype.workflow INFO:@@list index out of range
+155@@	 [Node] Finished "recon_config", elapsed time 0.080842s.@@list index out of range
+156@@230524-14:16:37,374 nipype.workflow INFO:@@list index out of range
+157@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fov_check" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/fov_check".@@list index out of range
+158@@230524-14:16:37,374 nipype.workflow INFO:@@list index out of range
+159@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fov_check".@@list index out of range
+160@@230524-14:16:37,376 nipype.workflow INFO:@@list index out of range
+161@@	 [Node] Executing "fov_check" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+162@@230524-14:16:37,707 nipype.workflow INFO:@@list index out of range
+163@@	 [Node] Finished "fov_check", elapsed time 0.331052s.@@list index out of range
+164@@230524-14:16:41,170 nipype.workflow INFO:@@list index out of range
+165@@	 [Node] Finished "_truncate_images0", elapsed time 4.47931s.@@list index out of range
+166@@230524-14:16:44,607 nipype.workflow INFO:@@list index out of range
+167@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.inu_n4".@@list index out of range
+168@@230524-14:16:44,609 nipype.workflow INFO:@@list index out of range
+169@@	 [Node] Setting-up "_inu_n40" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/inu_n4/mapflow/_inu_n40".@@list index out of range
+170@@230524-14:16:44,609 nipype.workflow INFO:@@list index out of range
+171@@	 [Node] Outdated cache found for "_inu_n40".@@list index out of range
+172@@230524-14:16:44,613 nipype.workflow INFO:@@list index out of range
+173@@	 [Node] Executing "_inu_n40" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>@@list index out of range
+174@@230524-14:17:13,486 nipype.workflow INFO:@@list index out of range
+175@@	 [Node] Finished "_inu_n40", elapsed time 28.786483s.@@list index out of range
+176@@230524-14:17:15,956 nipype.workflow INFO:@@list index out of range
+177@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon1".@@list index out of range
+178@@230524-14:17:15,959 nipype.workflow INFO:@@list index out of range
+179@@	 [Node] Executing "autorecon1" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+180@@230524-14:17:27,671 nipype.workflow INFO:@@list index out of range
+181@@	 [Node] Finished "_n4_correct0", elapsed time 78.7761s.@@list index out of range
+182@@230524-14:17:28,654 nipype.workflow INFO:@@list index out of range
+183@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_merge" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_merge".@@list index out of range
+184@@230524-14:17:28,654 nipype.workflow INFO:@@list index out of range
+185@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_merge".@@list index out of range
+186@@230524-14:17:28,655 nipype.workflow INFO:@@list index out of range
+187@@	 [Node] Executing "anat_merge" <niworkflows.interfaces.freesurfer.StructuralReference>@@list index out of range
+188@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+189@@	 stdout 2023-05-24T14:17:28.858434:7.3.2@@list index out of range
+190@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+191@@	 stdout 2023-05-24T14:17:28.858434:@@list index out of range
+192@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+193@@	 stdout 2023-05-24T14:17:28.858434:--inlta: identity.nofile input LTA transform.@@list index out of range
+194@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+195@@	 stdout 2023-05-24T14:17:28.858434:--outlta: /work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_merge/tp1.lta output LTA.@@list index out of range
+196@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+197@@	 stdout 2023-05-24T14:17:28.858434:--src: /work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/n4_correct/mapflow/_n4_correct0/sub-OAS30899_ses-d0072_T2w_corrected.nii.gz src image (geometry).@@list index out of range
+198@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+199@@	 stdout 2023-05-24T14:17:28.858434:--trg: /work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/n4_correct/mapflow/_n4_correct0/sub-OAS30899_ses-d0072_T2w_corrected.nii.gz trg image (geometry).@@list index out of range
+200@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+201@@	 stdout 2023-05-24T14:17:28.858778: LTA read, type : 1@@list index out of range
+202@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+203@@	 stdout 2023-05-24T14:17:28.858778: 1.00000   0.00000   0.00000   0.00000;@@list index out of range
+204@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+205@@	 stdout 2023-05-24T14:17:28.858778: 0.00000   1.00000   0.00000   0.00000;@@list index out of range
+206@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+207@@	 stdout 2023-05-24T14:17:28.858778: 0.00000   0.00000   1.00000   0.00000;@@list index out of range
+208@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+209@@	 stdout 2023-05-24T14:17:28.858778: 0.00000   0.00000   0.00000   1.00000;@@list index out of range
+210@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+211@@	 stdout 2023-05-24T14:17:28.858778:Writing  LTA to file /work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_merge/tp1.lta...@@list index out of range
+212@@230524-14:17:28,858 nipype.interface INFO:@@list index out of range
+213@@	 stdout 2023-05-24T14:17:28.858778:lta_convert successful.@@list index out of range
+214@@230524-14:17:28,927 nipype.workflow INFO:@@list index out of range
+215@@	 [Node] Finished "anat_merge", elapsed time 0.271398s.@@list index out of range
+216@@230524-14:17:30,644 nipype.workflow INFO:@@list index out of range
+217@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_reorient" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_template_wf/anat_reorient".@@list index out of range
+218@@230524-14:17:30,644 nipype.workflow INFO:@@list index out of range
+219@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_template_wf.anat_reorient".@@list index out of range
+220@@230524-14:17:30,645 nipype.workflow INFO:@@list index out of range
+221@@	 [Node] Executing "anat_reorient" <nipype.interfaces.image.Reorient>@@list index out of range
+222@@230524-14:17:30,683 nipype.workflow INFO:@@list index out of range
+223@@	 [Node] Finished "anat_reorient", elapsed time 0.037577s.@@list index out of range
+224@@230524-14:17:32,726 nipype.workflow INFO:@@list index out of range
+225@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.res_target" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/res_target".@@list index out of range
+226@@230524-14:17:32,726 nipype.workflow INFO:@@list index out of range
+227@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.res_target".@@list index out of range
+228@@230524-14:17:32,728 nipype.workflow INFO:@@list index out of range
+229@@	 [Node] Executing "res_target" <niworkflows.interfaces.nibabel.RegridToZooms>@@list index out of range
+230@@230524-14:17:33,597 nipype.workflow INFO:@@list index out of range
+231@@	 [Node] Finished "res_target", elapsed time 0.868436s.@@list index out of range
+232@@230524-14:17:34,784 nipype.workflow INFO:@@list index out of range
+233@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.lap_target" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/lap_target".@@list index out of range
+234@@230524-14:17:34,784 nipype.workflow INFO:@@list index out of range
+235@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.lap_target".@@list index out of range
+236@@230524-14:17:34,788 nipype.workflow INFO:@@list index out of range
+237@@	 [Node] Executing "lap_target" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+238@@230524-14:17:41,801 nipype.workflow INFO:@@list index out of range
+239@@	 [Node] Finished "lap_target", elapsed time 7.012942s.@@list index out of range
+240@@230524-14:17:42,656 nipype.workflow INFO:@@list index out of range
+241@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.mrg_target" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/mrg_target".@@list index out of range
+242@@230524-14:17:42,656 nipype.workflow INFO:@@list index out of range
+243@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.mrg_target".@@list index out of range
+244@@230524-14:17:42,657 nipype.workflow INFO:@@list index out of range
+245@@	 [Node] Executing "mrg_target" <nipype.interfaces.utility.base.Merge>@@list index out of range
+246@@230524-14:17:42,658 nipype.workflow INFO:@@list index out of range
+247@@	 [Node] Finished "mrg_target", elapsed time 0.000125s.@@list index out of range
+248@@230524-14:23:50,357 nipype.workflow INFO:@@list index out of range
+249@@	 [Node] Finished "autorecon1", elapsed time 394.391107s.@@list index out of range
+250@@230524-14:23:55,49 nipype.workflow INFO:@@list index out of range
+251@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.init_aff" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/init_aff".@@list index out of range
+252@@230524-14:23:55,50 nipype.workflow INFO:@@list index out of range
+253@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.init_aff".@@list index out of range
+254@@230524-14:23:55,51 nipype.workflow INFO:@@list index out of range
+255@@	 [Node] Executing "init_aff" <nipype.interfaces.ants.utils.AI>@@list index out of range
+256@@230524-14:23:56,6 nipype.workflow INFO:@@list index out of range
+257@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fsnative2t1w_xfm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/fsnative2t1w_xfm".@@list index out of range
+258@@230524-14:23:56,6 nipype.workflow INFO:@@list index out of range
+259@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fsnative2t1w_xfm".@@list index out of range
+260@@230524-14:23:56,9 nipype.workflow INFO:@@list index out of range
+261@@	 [Node] Executing "fsnative2t1w_xfm" <niworkflows.interfaces.freesurfer.PatchedRobustRegister>@@list index out of range
+262@@230524-14:24:20,503 nipype.workflow INFO:@@list index out of range
+263@@	 [Node] Finished "init_aff", elapsed time 25.451418s.@@list index out of range
+264@@230524-14:24:21,51 nipype.workflow INFO:@@list index out of range
+265@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.norm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/norm".@@list index out of range
+266@@230524-14:24:21,52 nipype.workflow INFO:@@list index out of range
+267@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.norm".@@list index out of range
+268@@230524-14:24:21,70 nipype.workflow INFO:@@list index out of range
+269@@	 [Node] Executing "norm" <niworkflows.interfaces.fixes.FixHeaderRegistration>@@list index out of range
+270@@230524-14:24:46,592 nipype.workflow INFO:@@list index out of range
+271@@	 [Node] Finished "fsnative2t1w_xfm", elapsed time 50.582071s.@@list index out of range
+272@@230524-14:24:47,92 nipype.workflow INFO:@@list index out of range
+273@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.t1w2fsnative_xfm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/t1w2fsnative_xfm".@@list index out of range
+274@@230524-14:24:47,92 nipype.workflow INFO:@@list index out of range
+275@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.t1w2fsnative_xfm".@@list index out of range
+276@@230524-14:24:47,95 nipype.workflow INFO:@@list index out of range
+277@@	 [Node] Executing "t1w2fsnative_xfm" <niworkflows.interfaces.freesurfer.PatchedLTAConvert>@@list index out of range
+278@@230524-14:24:47,184 nipype.workflow INFO:@@list index out of range
+279@@	 [Node] Finished "t1w2fsnative_xfm", elapsed time 0.087771s.@@list index out of range
+280@@230524-14:35:16,558 nipype.workflow INFO:@@list index out of range
+281@@	 [Node] Finished "norm", elapsed time 655.487727s.@@list index out of range
+282@@230524-14:35:17,680 nipype.workflow INFO:@@list index out of range
+283@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.map_brainmask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/map_brainmask".@@list index out of range
+284@@230524-14:35:17,680 nipype.workflow INFO:@@list index out of range
+285@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.map_brainmask".@@list index out of range
+286@@230524-14:35:17,682 nipype.workflow INFO:@@list index out of range
+287@@	 [Node] Executing "map_brainmask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>@@list index out of range
+288@@230524-14:35:21,679 nipype.workflow INFO:@@list index out of range
+289@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.map_wmmask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/map_wmmask".@@list index out of range
+290@@230524-14:35:21,679 nipype.workflow INFO:@@list index out of range
+291@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.map_wmmask".@@list index out of range
+292@@230524-14:35:21,682 nipype.workflow INFO:@@list index out of range
+293@@	 [Node] Executing "map_wmmask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>@@list index out of range
+294@@230524-14:35:31,202 nipype.workflow INFO:@@list index out of range
+295@@	 [Node] Finished "map_brainmask", elapsed time 13.519161s.@@list index out of range
+296@@230524-14:35:31,700 nipype.workflow INFO:@@list index out of range
+297@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.thr_brainmask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/thr_brainmask".@@list index out of range
+298@@230524-14:35:31,700 nipype.workflow INFO:@@list index out of range
+299@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.thr_brainmask".@@list index out of range
+300@@230524-14:35:31,701 nipype.workflow INFO:@@list index out of range
+301@@	 [Node] Executing "thr_brainmask" <nipype.interfaces.ants.utils.ThresholdImage>@@list index out of range
+302@@230524-14:35:32,461 nipype.workflow INFO:@@list index out of range
+303@@	 [Node] Finished "thr_brainmask", elapsed time 0.678251s.@@list index out of range
+304@@230524-14:35:33,690 nipype.workflow INFO:@@list index out of range
+305@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.dil_brainmask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/dil_brainmask".@@list index out of range
+306@@230524-14:35:33,690 nipype.workflow INFO:@@list index out of range
+307@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.dil_brainmask".@@list index out of range
+308@@230524-14:35:33,691 nipype.workflow INFO:@@list index out of range
+309@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.03_pad_mask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/03_pad_mask".@@list index out of range
+310@@230524-14:35:33,691 nipype.workflow INFO:@@list index out of range
+311@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.03_pad_mask".@@list index out of range
+312@@230524-14:35:33,692 nipype.workflow INFO:@@list index out of range
+313@@	 [Node] Executing "dil_brainmask" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+314@@230524-14:35:33,692 nipype.workflow INFO:@@list index out of range
+315@@	 [Node] Executing "03_pad_mask" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+316@@230524-14:35:34,192 nipype.workflow INFO:@@list index out of range
+317@@	 [Node] Finished "03_pad_mask", elapsed time 0.499835s.@@list index out of range
+318@@230524-14:35:34,532 nipype.workflow INFO:@@list index out of range
+319@@	 [Node] Finished "dil_brainmask", elapsed time 0.840144s.@@list index out of range
+320@@230524-14:35:35,693 nipype.workflow INFO:@@list index out of range
+321@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.get_brainmask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/get_brainmask".@@list index out of range
+322@@230524-14:35:35,693 nipype.workflow INFO:@@list index out of range
+323@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.get_brainmask".@@list index out of range
+324@@230524-14:35:35,695 nipype.workflow INFO:@@list index out of range
+325@@	 [Node] Executing "get_brainmask" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+326@@230524-14:35:35,790 nipype.workflow INFO:@@list index out of range
+327@@	 [Node] Finished "map_wmmask", elapsed time 14.107762s.@@list index out of range
+328@@230524-14:35:36,468 nipype.workflow INFO:@@list index out of range
+329@@	 [Node] Finished "get_brainmask", elapsed time 0.772601s.@@list index out of range
+330@@230524-14:35:41,706 nipype.workflow INFO:@@list index out of range
+331@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.inu_n4_final".@@list index out of range
+332@@230524-14:35:41,708 nipype.workflow INFO:@@list index out of range
+333@@	 [Node] Setting-up "_inu_n4_final0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/inu_n4_final/mapflow/_inu_n4_final0".@@list index out of range
+334@@230524-14:35:41,708 nipype.workflow INFO:@@list index out of range
+335@@	 [Node] Outdated cache found for "_inu_n4_final0".@@list index out of range
+336@@230524-14:35:41,711 nipype.workflow INFO:@@list index out of range
+337@@	 [Node] Executing "_inu_n4_final0" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>@@list index out of range
+338@@230524-14:35:56,18 nipype.workflow INFO:@@list index out of range
+339@@	 [Node] Finished "_inu_n4_final0", elapsed time 14.306661s.@@list index out of range
+340@@230524-14:35:57,711 nipype.workflow INFO:@@list index out of range
+341@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.01_atropos" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/01_atropos".@@list index out of range
+342@@230524-14:35:57,711 nipype.workflow INFO:@@list index out of range
+343@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.01_atropos".@@list index out of range
+344@@230524-14:35:57,713 nipype.workflow INFO:@@list index out of range
+345@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.apply_mask".@@list index out of range
+346@@230524-14:35:57,714 nipype.workflow INFO:@@list index out of range
+347@@	 [Node] Setting-up "_apply_mask0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/apply_mask/mapflow/_apply_mask0".@@list index out of range
+348@@230524-14:35:57,714 nipype.workflow INFO:@@list index out of range
+349@@	 [Node] Executing "01_atropos" <nipype.interfaces.ants.segmentation.Atropos>@@list index out of range
+350@@230524-14:35:57,714 nipype.workflow INFO:@@list index out of range
+351@@	 [Node] Outdated cache found for "_apply_mask0".@@list index out of range
+352@@230524-14:35:57,716 nipype.workflow INFO:@@list index out of range
+353@@	 [Node] Executing "_apply_mask0" <niworkflows.interfaces.nibabel.ApplyMask>@@list index out of range
+354@@230524-14:35:58,307 nipype.workflow INFO:@@list index out of range
+355@@	 [Node] Finished "_apply_mask0", elapsed time 0.590659s.@@list index out of range
+356@@230524-14:36:26,964 nipype.workflow INFO:@@list index out of range
+357@@	 [Node] Finished "01_atropos", elapsed time 29.249188s.@@list index out of range
+358@@230524-14:36:27,747 nipype.workflow INFO:@@list index out of range
+359@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.02_pad_segm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/02_pad_segm".@@list index out of range
+360@@230524-14:36:27,747 nipype.workflow INFO:@@list index out of range
+361@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.02_pad_segm".@@list index out of range
+362@@230524-14:36:27,748 nipype.workflow INFO:@@list index out of range
+363@@	 [Node] Executing "02_pad_segm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+364@@230524-14:36:28,242 nipype.workflow INFO:@@list index out of range
+365@@	 [Node] Finished "02_pad_segm", elapsed time 0.492993s.@@list index out of range
+366@@230524-14:36:29,752 nipype.workflow INFO:@@list index out of range
+367@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.04_sel_labels" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/04_sel_labels".@@list index out of range
+368@@230524-14:36:29,752 nipype.workflow INFO:@@list index out of range
+369@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.04_sel_labels".@@list index out of range
+370@@230524-14:36:29,754 nipype.workflow INFO:@@list index out of range
+371@@	 [Node] Executing "04_sel_labels" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+372@@230524-14:36:29,955 nipype.workflow INFO:@@list index out of range
+373@@	 [Node] Finished "04_sel_labels", elapsed time 0.200627s.@@list index out of range
+374@@230524-14:36:31,753 nipype.workflow INFO:@@list index out of range
+375@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.05_get_wm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/05_get_wm".@@list index out of range
+376@@230524-14:36:31,753 nipype.workflow INFO:@@list index out of range
+377@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.05_get_wm".@@list index out of range
+378@@230524-14:36:31,754 nipype.workflow INFO:@@list index out of range
+379@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.06_get_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/06_get_gm".@@list index out of range
+380@@230524-14:36:31,754 nipype.workflow INFO:@@list index out of range
+381@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.06_get_gm".@@list index out of range
+382@@230524-14:36:31,754 nipype.workflow INFO:@@list index out of range
+383@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.10_me_csf" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/10_me_csf".@@list index out of range
+384@@230524-14:36:31,754 nipype.workflow INFO:@@list index out of range
+385@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.10_me_csf".@@list index out of range
+386@@230524-14:36:31,755 nipype.workflow INFO:@@list index out of range
+387@@	 [Node] Executing "05_get_wm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+388@@230524-14:36:31,755 nipype.workflow INFO:@@list index out of range
+389@@	 [Node] Executing "06_get_gm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+390@@230524-14:36:31,755 nipype.workflow INFO:@@list index out of range
+391@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.27_depad_csf" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/27_depad_csf".@@list index out of range
+392@@230524-14:36:31,755 nipype.workflow INFO:@@list index out of range
+393@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.27_depad_csf".@@list index out of range
+394@@230524-14:36:31,756 nipype.workflow INFO:@@list index out of range
+395@@	 [Node] Executing "10_me_csf" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+396@@230524-14:36:31,757 nipype.workflow INFO:@@list index out of range
+397@@	 [Node] Executing "27_depad_csf" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+398@@230524-14:36:32,211 nipype.workflow INFO:@@list index out of range
+399@@	 [Node] Finished "27_depad_csf", elapsed time 0.453804s.@@list index out of range
+400@@230524-14:36:32,821 nipype.workflow INFO:@@list index out of range
+401@@	 [Node] Finished "05_get_wm", elapsed time 1.065958s.@@list index out of range
+402@@230524-14:36:32,920 nipype.workflow INFO:@@list index out of range
+403@@	 [Node] Finished "06_get_gm", elapsed time 1.164737s.@@list index out of range
+404@@230524-14:36:33,742 nipype.workflow INFO:@@list index out of range
+405@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.09_relabel_wm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/09_relabel_wm".@@list index out of range
+406@@230524-14:36:33,742 nipype.workflow INFO:@@list index out of range
+407@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.09_relabel_wm".@@list index out of range
+408@@230524-14:36:33,743 nipype.workflow INFO:@@list index out of range
+409@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.07_fill_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/07_fill_gm".@@list index out of range
+410@@230524-14:36:33,743 nipype.workflow INFO:@@list index out of range
+411@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.07_fill_gm".@@list index out of range
+412@@230524-14:36:33,743 nipype.workflow INFO:@@list index out of range
+413@@	 [Node] Executing "09_relabel_wm" <nipype.interfaces.ants.utils.MultiplyImages>@@list index out of range
+414@@230524-14:36:33,744 nipype.workflow INFO:@@list index out of range
+415@@	 [Node] Executing "07_fill_gm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+416@@230524-14:36:34,257 nipype.workflow INFO:@@list index out of range
+417@@	 [Node] Finished "09_relabel_wm", elapsed time 0.513635s.@@list index out of range
+418@@230524-14:36:34,328 nipype.workflow INFO:@@list index out of range
+419@@	 [Node] Finished "10_me_csf", elapsed time 2.571686s.@@list index out of range
+420@@230524-14:36:35,744 nipype.workflow INFO:@@list index out of range
+421@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.26_depad_wm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/26_depad_wm".@@list index out of range
+422@@230524-14:36:35,744 nipype.workflow INFO:@@list index out of range
+423@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.26_depad_wm".@@list index out of range
+424@@230524-14:36:35,745 nipype.workflow INFO:@@list index out of range
+425@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.apply_wm_prior" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/apply_wm_prior".@@list index out of range
+426@@230524-14:36:35,745 nipype.workflow INFO:@@list index out of range
+427@@	 [Node] Executing "26_depad_wm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+428@@230524-14:36:35,745 nipype.workflow INFO:@@list index out of range
+429@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.apply_wm_prior".@@list index out of range
+430@@230524-14:36:35,746 nipype.workflow INFO:@@list index out of range
+431@@	 [Node] Executing "apply_wm_prior" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+432@@230524-14:36:36,245 nipype.workflow INFO:@@list index out of range
+433@@	 [Node] Finished "26_depad_wm", elapsed time 0.499361s.@@list index out of range
+434@@230524-14:36:36,305 nipype.workflow INFO:@@list index out of range
+435@@	 [Node] Finished "apply_wm_prior", elapsed time 0.558636s.@@list index out of range
+436@@230524-14:36:37,756 nipype.workflow INFO:@@list index out of range
+437@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.inu_n4_final".@@list index out of range
+438@@230524-14:36:37,758 nipype.workflow INFO:@@list index out of range
+439@@	 [Node] Setting-up "_inu_n4_final0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/inu_n4_final/mapflow/_inu_n4_final0".@@list index out of range
+440@@230524-14:36:37,758 nipype.workflow INFO:@@list index out of range
+441@@	 [Node] Outdated cache found for "_inu_n4_final0".@@list index out of range
+442@@230524-14:36:37,765 nipype.workflow INFO:@@list index out of range
+443@@	 [Node] Executing "_inu_n4_final0" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>@@list index out of range
+444@@230524-14:36:42,214 nipype.workflow INFO:@@list index out of range
+445@@	 [Node] Finished "07_fill_gm", elapsed time 8.468846s.@@list index out of range
+446@@230524-14:36:43,761 nipype.workflow INFO:@@list index out of range
+447@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.08_mult_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/08_mult_gm".@@list index out of range
+448@@230524-14:36:43,761 nipype.workflow INFO:@@list index out of range
+449@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.08_mult_gm".@@list index out of range
+450@@230524-14:36:43,763 nipype.workflow INFO:@@list index out of range
+451@@	 [Node] Executing "08_mult_gm" <nipype.interfaces.ants.utils.MultiplyImages>@@list index out of range
+452@@230524-14:36:44,721 nipype.workflow INFO:@@list index out of range
+453@@	 [Node] Finished "08_mult_gm", elapsed time 0.95702s.@@list index out of range
+454@@230524-14:36:45,762 nipype.workflow INFO:@@list index out of range
+455@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.11_add_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/11_add_gm".@@list index out of range
+456@@230524-14:36:45,762 nipype.workflow INFO:@@list index out of range
+457@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.11_add_gm".@@list index out of range
+458@@230524-14:36:45,764 nipype.workflow INFO:@@list index out of range
+459@@	 [Node] Executing "11_add_gm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+460@@230524-14:36:49,155 nipype.workflow INFO:@@list index out of range
+461@@	 [Node] Finished "11_add_gm", elapsed time 3.390803s.@@list index out of range
+462@@230524-14:36:49,756 nipype.workflow INFO:@@list index out of range
+463@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.12_relabel_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/12_relabel_gm".@@list index out of range
+464@@230524-14:36:49,756 nipype.workflow INFO:@@list index out of range
+465@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.12_relabel_gm".@@list index out of range
+466@@230524-14:36:49,757 nipype.workflow INFO:@@list index out of range
+467@@	 [Node] Executing "12_relabel_gm" <nipype.interfaces.ants.utils.MultiplyImages>@@list index out of range
+468@@230524-14:36:50,290 nipype.workflow INFO:@@list index out of range
+469@@	 [Node] Finished "12_relabel_gm", elapsed time 0.532648s.@@list index out of range
+470@@230524-14:36:51,760 nipype.workflow INFO:@@list index out of range
+471@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.13_add_gm_wm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/13_add_gm_wm".@@list index out of range
+472@@230524-14:36:51,760 nipype.workflow INFO:@@list index out of range
+473@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.13_add_gm_wm".@@list index out of range
+474@@230524-14:36:51,761 nipype.workflow INFO:@@list index out of range
+475@@	 [Node] Executing "13_add_gm_wm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+476@@230524-14:36:53,580 nipype.workflow INFO:@@list index out of range
+477@@	 [Node] Finished "_inu_n4_final0", elapsed time 15.814414s.@@list index out of range
+478@@230524-14:36:53,760 nipype.workflow INFO:@@list index out of range
+479@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.25_depad_gm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/25_depad_gm".@@list index out of range
+480@@230524-14:36:53,760 nipype.workflow INFO:@@list index out of range
+481@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.25_depad_gm".@@list index out of range
+482@@230524-14:36:53,761 nipype.workflow INFO:@@list index out of range
+483@@	 [Node] Executing "25_depad_gm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+484@@230524-14:36:54,283 nipype.workflow INFO:@@list index out of range
+485@@	 [Node] Finished "25_depad_gm", elapsed time 0.521038s.@@list index out of range
+486@@230524-14:36:54,789 nipype.workflow INFO:@@list index out of range
+487@@	 [Node] Finished "13_add_gm_wm", elapsed time 3.027372s.@@list index out of range
+488@@230524-14:36:55,770 nipype.workflow INFO:@@list index out of range
+489@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.14_sel_labels2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/14_sel_labels2".@@list index out of range
+490@@230524-14:36:55,770 nipype.workflow INFO:@@list index out of range
+491@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.14_sel_labels2".@@list index out of range
+492@@230524-14:36:55,771 nipype.workflow INFO:@@list index out of range
+493@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.24_depad_segm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/24_depad_segm".@@list index out of range
+494@@230524-14:36:55,771 nipype.workflow INFO:@@list index out of range
+495@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.24_depad_segm".@@list index out of range
+496@@230524-14:36:55,771 nipype.workflow INFO:@@list index out of range
+497@@	 [Node] Executing "14_sel_labels2" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+498@@230524-14:36:55,772 nipype.workflow INFO:@@list index out of range
+499@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.merge_tpms" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/merge_tpms".@@list index out of range
+500@@230524-14:36:55,772 nipype.workflow INFO:@@list index out of range
+501@@	 [Node] Executing "24_depad_segm" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+502@@230524-14:36:55,772 nipype.workflow INFO:@@list index out of range
+503@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.merge_tpms".@@list index out of range
+504@@230524-14:36:55,773 nipype.workflow INFO:@@list index out of range
+505@@	 [Node] Executing "merge_tpms" <nipype.interfaces.utility.base.Merge>@@list index out of range
+506@@230524-14:36:55,774 nipype.workflow INFO:@@list index out of range
+507@@	 [Node] Finished "merge_tpms", elapsed time 0.000133s.@@list index out of range
+508@@230524-14:36:55,927 nipype.workflow INFO:@@list index out of range
+509@@	 [Node] Finished "14_sel_labels2", elapsed time 0.155106s.@@list index out of range
+510@@230524-14:36:56,273 nipype.workflow INFO:@@list index out of range
+511@@	 [Node] Finished "24_depad_segm", elapsed time 0.500223s.@@list index out of range
+512@@230524-14:36:57,774 nipype.workflow INFO:@@list index out of range
+513@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.15_add_7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/15_add_7".@@list index out of range
+514@@230524-14:36:57,775 nipype.workflow INFO:@@list index out of range
+515@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.15_add_7".@@list index out of range
+516@@230524-14:36:57,776 nipype.workflow INFO:@@list index out of range
+517@@	 [Node] Executing "15_add_7" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+518@@230524-14:37:00,230 nipype.workflow INFO:@@list index out of range
+519@@	 [Node] Finished "15_add_7", elapsed time 2.453964s.@@list index out of range
+520@@230524-14:37:01,771 nipype.workflow INFO:@@list index out of range
+521@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.16_me_7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/16_me_7".@@list index out of range
+522@@230524-14:37:01,771 nipype.workflow INFO:@@list index out of range
+523@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.16_me_7".@@list index out of range
+524@@230524-14:37:01,772 nipype.workflow INFO:@@list index out of range
+525@@	 [Node] Executing "16_me_7" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+526@@230524-14:37:03,226 nipype.workflow INFO:@@list index out of range
+527@@	 [Node] Finished "16_me_7", elapsed time 1.453395s.@@list index out of range
+528@@230524-14:37:03,778 nipype.workflow INFO:@@list index out of range
+529@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.17_comp_7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/17_comp_7".@@list index out of range
+530@@230524-14:37:03,778 nipype.workflow INFO:@@list index out of range
+531@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.17_comp_7".@@list index out of range
+532@@230524-14:37:03,780 nipype.workflow INFO:@@list index out of range
+533@@	 [Node] Executing "17_comp_7" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+534@@230524-14:37:04,727 nipype.workflow INFO:@@list index out of range
+535@@	 [Node] Finished "17_comp_7", elapsed time 0.947023s.@@list index out of range
+536@@230524-14:37:05,782 nipype.workflow INFO:@@list index out of range
+537@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.18_md_7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/18_md_7".@@list index out of range
+538@@230524-14:37:05,782 nipype.workflow INFO:@@list index out of range
+539@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.18_md_7".@@list index out of range
+540@@230524-14:37:05,783 nipype.workflow INFO:@@list index out of range
+541@@	 [Node] Executing "18_md_7" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+542@@230524-14:37:06,717 nipype.workflow INFO:@@list index out of range
+543@@	 [Node] Finished "18_md_7", elapsed time 0.932655s.@@list index out of range
+544@@230524-14:37:07,778 nipype.workflow INFO:@@list index out of range
+545@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.19_fill_7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/19_fill_7".@@list index out of range
+546@@230524-14:37:07,778 nipype.workflow INFO:@@list index out of range
+547@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.19_fill_7".@@list index out of range
+548@@230524-14:37:07,779 nipype.workflow INFO:@@list index out of range
+549@@	 [Node] Executing "19_fill_7" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+550@@230524-14:37:14,323 nipype.workflow INFO:@@list index out of range
+551@@	 [Node] Finished "19_fill_7", elapsed time 6.543173s.@@list index out of range
+552@@230524-14:37:15,791 nipype.workflow INFO:@@list index out of range
+553@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.20_add_7_2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/20_add_7_2".@@list index out of range
+554@@230524-14:37:15,791 nipype.workflow INFO:@@list index out of range
+555@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.20_add_7_2".@@list index out of range
+556@@230524-14:37:15,792 nipype.workflow INFO:@@list index out of range
+557@@	 [Node] Executing "20_add_7_2" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+558@@230524-14:37:18,311 nipype.workflow INFO:@@list index out of range
+559@@	 [Node] Finished "20_add_7_2", elapsed time 2.518605s.@@list index out of range
+560@@230524-14:37:19,797 nipype.workflow INFO:@@list index out of range
+561@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.21_md_7_2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/21_md_7_2".@@list index out of range
+562@@230524-14:37:19,798 nipype.workflow INFO:@@list index out of range
+563@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.21_md_7_2".@@list index out of range
+564@@230524-14:37:19,799 nipype.workflow INFO:@@list index out of range
+565@@	 [Node] Executing "21_md_7_2" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+566@@230524-14:37:20,698 nipype.workflow INFO:@@list index out of range
+567@@	 [Node] Finished "21_md_7_2", elapsed time 0.898414s.@@list index out of range
+568@@230524-14:37:21,793 nipype.workflow INFO:@@list index out of range
+569@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.22_me_7_2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/22_me_7_2".@@list index out of range
+570@@230524-14:37:21,794 nipype.workflow INFO:@@list index out of range
+571@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.22_me_7_2".@@list index out of range
+572@@230524-14:37:21,795 nipype.workflow INFO:@@list index out of range
+573@@	 [Node] Executing "22_me_7_2" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+574@@230524-14:37:23,247 nipype.workflow INFO:@@list index out of range
+575@@	 [Node] Finished "22_me_7_2", elapsed time 1.451859s.@@list index out of range
+576@@230524-14:37:23,798 nipype.workflow INFO:@@list index out of range
+577@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.23_depad_mask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/23_depad_mask".@@list index out of range
+578@@230524-14:37:23,798 nipype.workflow INFO:@@list index out of range
+579@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.23_depad_mask".@@list index out of range
+580@@230524-14:37:23,799 nipype.workflow INFO:@@list index out of range
+581@@	 [Node] Executing "23_depad_mask" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+582@@230524-14:37:24,206 nipype.workflow INFO:@@list index out of range
+583@@	 [Node] Finished "23_depad_mask", elapsed time 0.40684s.@@list index out of range
+584@@230524-14:37:25,798 nipype.workflow INFO:@@list index out of range
+585@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.msk_conform" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/msk_conform".@@list index out of range
+586@@230524-14:37:25,798 nipype.workflow INFO:@@list index out of range
+587@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.msk_conform".@@list index out of range
+588@@230524-14:37:25,799 nipype.workflow INFO:@@list index out of range
+589@@	 [Node] Executing "msk_conform" <nipype.interfaces.utility.wrappers.Function>@@list index out of range
+590@@230524-14:37:25,923 nipype.workflow INFO:@@list index out of range
+591@@	 [Node] Finished "msk_conform", elapsed time 0.123928s.@@list index out of range
+592@@230524-14:37:31,799 nipype.workflow INFO:@@list index out of range
+593@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.brain_extraction_wf.atropos_wf.apply_mask".@@list index out of range
+594@@230524-14:37:31,800 nipype.workflow INFO:@@list index out of range
+595@@	 [Node] Setting-up "_apply_mask0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/brain_extraction_wf/atropos_wf/apply_mask/mapflow/_apply_mask0".@@list index out of range
+596@@230524-14:37:31,800 nipype.workflow INFO:@@list index out of range
+597@@	 [Node] Outdated cache found for "_apply_mask0".@@list index out of range
+598@@230524-14:37:31,801 nipype.workflow INFO:@@list index out of range
+599@@	 [Node] Executing "_apply_mask0" <niworkflows.interfaces.nibabel.ApplyMask>@@list index out of range
+600@@230524-14:37:32,373 nipype.workflow INFO:@@list index out of range
+601@@	 [Node] Finished "_apply_mask0", elapsed time 0.570984s.@@list index out of range
+602@@230524-14:37:33,739 nipype.workflow INFO:@@list index out of range
+603@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.trunc_mov" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/trunc_mov".@@list index out of range
+604@@230524-14:37:33,739 nipype.workflow INFO:@@list index out of range
+605@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.trunc_mov".@@list index out of range
+606@@230524-14:37:33,741 nipype.workflow INFO:@@list index out of range
+607@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.gen_ref" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/gen_ref".@@list index out of range
+608@@230524-14:37:33,741 nipype.workflow INFO:@@list index out of range
+609@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.gen_ref".@@list index out of range
+610@@230524-14:37:33,744 nipype.workflow INFO:@@list index out of range
+611@@	 [Node] Executing "gen_ref" <niworkflows.interfaces.nibabel.GenerateSamplingReference>@@list index out of range
+612@@230524-14:37:33,744 nipype.workflow INFO:@@list index out of range
+613@@	 [Node] Executing "trunc_mov" <nipype.interfaces.ants.utils.ImageMath>@@list index out of range
+614@@230524-14:37:33,828 nipype.workflow INFO:@@list index out of range
+615@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.skull_strip_extern" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/skull_strip_extern".@@list index out of range
+616@@230524-14:37:33,828 nipype.workflow INFO:@@list index out of range
+617@@	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.skull_strip_extern".@@list index out of range
+618@@230524-14:37:33,829 nipype.workflow INFO:@@list index out of range
+619@@	 [Node] Executing "skull_strip_extern" <niworkflows.interfaces.freesurfer.FSInjectBrainExtracted>@@list index out of range
+620@@230524-14:37:34,752 nipype.workflow INFO:@@list index out of range
+621@@	 [Node] Finished "gen_ref", elapsed time 1.007846s.@@list index out of range
+622@@230524-14:37:35,76 nipype.workflow INFO:@@list index out of range
+623@@	 [Node] Finished "skull_strip_extern", elapsed time 1.246765s.@@list index out of range
+624@@230524-14:37:36,258 nipype.workflow INFO:@@list index out of range
+625@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.gcareg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/gcareg".@@list index out of range
+626@@230524-14:37:36,260 nipype.workflow INFO:@@list index out of range
+627@@	 [Node] Executing "gcareg" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+628@@230524-14:37:36,260 nipype.interface INFO:@@list index out of range
+629@@	 resume recon-all : recon-all -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -gcareg@@list index out of range
+630@@230524-14:37:36,261 nipype.interface INFO:@@list index out of range
+631@@	 resume recon-all : recon-all -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -gcareg@@list index out of range
+632@@230524-14:37:37,841 nipype.workflow INFO:@@list index out of range
+633@@	 [Node] Finished "trunc_mov", elapsed time 4.097029s.@@list index out of range
+634@@230524-14:40:04,199 nipype.workflow INFO:@@list index out of range
+635@@	 [Node] Finished "gcareg", elapsed time 147.938153s.@@list index out of range
+636@@230524-14:40:05,966 nipype.workflow INFO:@@list index out of range
+637@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.autorecon2_vol" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon2_vol".@@list index out of range
+638@@230524-14:40:05,968 nipype.workflow INFO:@@list index out of range
+639@@	 [Node] Executing "autorecon2_vol" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+640@@230524-14:40:05,968 nipype.interface INFO:@@list index out of range
+641@@	 resume recon-all : recon-all -autorecon2-volonly -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nogcareg@@list index out of range
+642@@230524-14:40:05,969 nipype.interface INFO:@@list index out of range
+643@@	 resume recon-all : recon-all -autorecon2-volonly -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nogcareg@@list index out of range
+644@@230524-16:01:33,587 nipype.workflow INFO:@@list index out of range
+645@@	 [Node] Finished "autorecon2_vol", elapsed time 4887.618733s.@@list index out of range
+646@@230524-16:01:37,170 nipype.workflow INFO:@@list index out of range
+647@@	 [Node] Setting-up "_autorecon_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs0".@@list index out of range
+648@@230524-16:01:37,172 nipype.workflow INFO:@@list index out of range
+649@@	 [Node] Executing "_autorecon_surfs0" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+650@@230524-16:01:37,173 nipype.interface INFO:@@list index out of range
+651@@	 resume recon-all : recon-all -autorecon-hemi lh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer @@list index out of range
+652@@230524-16:01:37,173 nipype.interface INFO:@@list index out of range
+653@@	 resume recon-all : recon-all -autorecon-hemi lh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer @@list index out of range
+654@@230524-16:20:08,211 nipype.workflow INFO:@@list index out of range
+655@@	 [Node] Finished "_autorecon_surfs0", elapsed time 1111.037951s.@@list index out of range
+656@@230524-16:20:09,766 nipype.workflow INFO:@@list index out of range
+657@@	 [Node] Setting-up "_autorecon_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs1".@@list index out of range
+658@@230524-16:20:09,768 nipype.workflow INFO:@@list index out of range
+659@@	 [Node] Executing "_autorecon_surfs1" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+660@@230524-16:20:09,768 nipype.interface INFO:@@list index out of range
+661@@	 resume recon-all : recon-all -autorecon-hemi rh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer @@list index out of range
+662@@230524-16:20:09,769 nipype.interface INFO:@@list index out of range
+663@@	 resume recon-all : recon-all -autorecon-hemi rh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer @@list index out of range
+664@@230524-16:40:18,245 nipype.workflow INFO:@@list index out of range
+665@@	 [Node] Finished "_autorecon_surfs1", elapsed time 1208.47636s.@@list index out of range
+666@@230524-16:40:18,906 nipype.workflow INFO:@@list index out of range
+667@@	 [Node] Setting-up "_autorecon_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs0".@@list index out of range
+668@@230524-16:40:18,908 nipype.workflow INFO:@@list index out of range
+669@@	 [Node] Executing "_autorecon_surfs0" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+670@@230524-16:40:18,908 nipype.interface INFO:@@list index out of range
+671@@	 recon-all complete : Not running@@list index out of range
+672@@230524-16:40:18,909 nipype.interface INFO:@@list index out of range
+673@@	 recon-all complete : Not running@@list index out of range
+674@@230524-16:40:18,982 nipype.workflow INFO:@@list index out of range
+675@@	 [Node] Finished "_autorecon_surfs0", elapsed time 0.073148s.@@list index out of range
+676@@230524-16:40:18,985 nipype.workflow INFO:@@list index out of range
+677@@	 [Node] Setting-up "_autorecon_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs1".@@list index out of range
+678@@230524-16:40:18,986 nipype.workflow INFO:@@list index out of range
+679@@	 [Node] Executing "_autorecon_surfs1" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+680@@230524-16:40:18,987 nipype.interface INFO:@@list index out of range
+681@@	 recon-all complete : Not running@@list index out of range
+682@@230524-16:40:18,988 nipype.interface INFO:@@list index out of range
+683@@	 recon-all complete : Not running@@list index out of range
+684@@230524-16:40:19,59 nipype.workflow INFO:@@list index out of range
+685@@	 [Node] Finished "_autorecon_surfs1", elapsed time 0.071405s.@@list index out of range
+686@@230524-16:40:20,904 nipype.workflow INFO:@@list index out of range
+687@@	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.cortribbon" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/cortribbon".@@list index out of range
+688@@230524-16:40:20,906 nipype.workflow INFO:@@list index out of range
+689@@	 [Node] Executing "cortribbon" <smriprep.interfaces.freesurfer.ReconAll>@@list index out of range
+690@@230524-16:40:20,907 nipype.interface INFO:@@list index out of range
+691@@	 resume recon-all : recon-all -parallel -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -T2pial -cortribbon@@list index out of range
+692@@230524-16:40:20,907 nipype.interface INFO:@@list index out of range
+693@@	 resume recon-all : recon-all -parallel -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -T2pial -cortribbon@@list index out of range

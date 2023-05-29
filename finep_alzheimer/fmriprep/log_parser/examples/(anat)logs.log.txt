@@ -1,0 +1,1063 @@
+230525-16:56:19,621 nipype.workflow IMPORTANT:
+	 Running fMRIPrep version 23.0.2
+
+         License NOTICE ##################################################
+         fMRIPrep 23.0.2
+         Copyright 2023 The NiPreps Developers.
+         
+         This product includes software developed by
+         the NiPreps Community (https://nipreps.org/).
+         
+         Portions of this software were developed at the Department of
+         Psychology at Stanford University, Stanford, CA, US.
+         
+         This software is also distributed as a Docker container image.
+         The bootstrapping file for the image ("Dockerfile") is licensed
+         under the MIT License.
+         
+         This software may be distributed through an add-on package called
+         "Docker Wrapper" that is under the BSD 3-clause License.
+         #################################################################
+230525-16:56:19,637 nipype.workflow IMPORTANT:
+	 Building fMRIPrep's workflow:
+           * BIDS dataset path: /data.
+           * Participant list: ['OAS30899'].
+           * Run identifier: 20230525-165606_ede71062-be8d-4769-a08c-f243905d8a9b.
+           * Output spaces: MNI152NLin2009cAsym:res-native.
+           * Pre-run FreeSurfer's SUBJECTS_DIR: /out/fmriprep-23.0.2/sourcedata/freesurfer.
+230525-16:56:21,469 nipype.workflow INFO:
+	 fMRIPrep workflow graph with 209 nodes built successfully.
+230525-16:56:28,186 nipype.workflow IMPORTANT:
+	 fMRIPrep started!
+230525-16:56:34,95 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.fs_isrunning" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/fs_isrunning".
+230525-16:56:34,97 nipype.workflow INFO:
+	 [Node] Executing "fs_isrunning" <nipype.interfaces.utility.wrappers.Function>
+230525-16:56:34,101 nipype.workflow INFO:
+	 [Node] Finished "fs_isrunning", elapsed time 0.00068s.
+230525-16:56:55,564 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon1".
+230525-16:56:55,566 nipype.workflow INFO:
+	 [Node] Executing "autorecon1" <smriprep.interfaces.freesurfer.ReconAll>
+230525-17:03:38,814 nipype.workflow INFO:
+	 [Node] Finished "autorecon1", elapsed time 403.247531s.
+230525-17:03:40,790 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fsnative2t1w_xfm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/fsnative2t1w_xfm".
+230525-17:03:40,791 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.fsnative2t1w_xfm".
+230525-17:03:40,792 nipype.workflow INFO:
+	 [Node] Executing "fsnative2t1w_xfm" <niworkflows.interfaces.freesurfer.PatchedRobustRegister>
+230525-17:04:09,460 nipype.workflow INFO:
+	 [Node] Finished "fsnative2t1w_xfm", elapsed time 28.666985s.
+230525-17:04:10,826 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.t1w2fsnative_xfm" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/t1w2fsnative_xfm".
+230525-17:04:10,826 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.t1w2fsnative_xfm".
+230525-17:04:10,827 nipype.workflow INFO:
+	 [Node] Executing "t1w2fsnative_xfm" <niworkflows.interfaces.freesurfer.PatchedLTAConvert>
+230525-17:04:10,900 nipype.workflow INFO:
+	 [Node] Finished "t1w2fsnative_xfm", elapsed time 0.072044s.
+230525-17:04:40,848 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.skull_strip_extern" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/skull_strip_extern".
+230525-17:04:40,849 nipype.workflow INFO:
+	 [Node] Executing "skull_strip_extern" <niworkflows.interfaces.freesurfer.FSInjectBrainExtracted>
+230525-17:04:42,19 nipype.workflow INFO:
+	 [Node] Finished "skull_strip_extern", elapsed time 1.169422s.
+230525-17:04:42,845 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.gcareg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/gcareg".
+230525-17:04:42,846 nipype.workflow INFO:
+	 [Node] Executing "gcareg" <smriprep.interfaces.freesurfer.ReconAll>
+230525-17:04:42,847 nipype.interface INFO:
+	 resume recon-all : recon-all -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -gcareg
+230525-17:04:42,847 nipype.interface INFO:
+	 resume recon-all : recon-all -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -gcareg
+230525-17:07:08,915 nipype.workflow INFO:
+	 [Node] Finished "gcareg", elapsed time 146.068194s.
+230525-17:07:08,994 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.autorecon2_vol" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon2_vol".
+230525-17:07:08,996 nipype.workflow INFO:
+	 [Node] Executing "autorecon2_vol" <smriprep.interfaces.freesurfer.ReconAll>
+230525-17:07:08,996 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon2-volonly -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nogcareg
+230525-17:07:08,996 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon2-volonly -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nogcareg
+230525-18:23:38,301 nipype.workflow INFO:
+	 [Node] Finished "autorecon2_vol", elapsed time 4589.304439s.
+230525-18:23:41,540 nipype.workflow INFO:
+	 [Node] Setting-up "_autorecon_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs0".
+230525-18:23:41,542 nipype.workflow INFO:
+	 [Node] Executing "_autorecon_surfs0" <smriprep.interfaces.freesurfer.ReconAll>
+230525-18:23:41,542 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi lh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer 
+230525-18:23:41,542 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi lh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer 
+230525-18:41:36,147 nipype.workflow INFO:
+	 [Node] Finished "_autorecon_surfs0", elapsed time 1074.604739s.
+230525-18:41:36,591 nipype.workflow INFO:
+	 [Node] Setting-up "_autorecon_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs1".
+230525-18:41:36,593 nipype.workflow INFO:
+	 [Node] Executing "_autorecon_surfs1" <smriprep.interfaces.freesurfer.ReconAll>
+230525-18:41:36,593 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi rh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer 
+230525-18:41:36,594 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi rh -noparcstats -noparcstats2 -noparcstats3 -nohyporelabel -nobalabels -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer 
+230525-18:59:03,973 nipype.workflow INFO:
+	 [Node] Finished "_autorecon_surfs1", elapsed time 1047.380033s.
+230525-18:59:05,625 nipype.workflow INFO:
+	 [Node] Setting-up "_autorecon_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs0".
+230525-18:59:05,626 nipype.workflow INFO:
+	 [Node] Executing "_autorecon_surfs0" <smriprep.interfaces.freesurfer.ReconAll>
+230525-18:59:05,627 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-18:59:05,628 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-18:59:05,695 nipype.workflow INFO:
+	 [Node] Finished "_autorecon_surfs0", elapsed time 0.067931s.
+230525-18:59:05,697 nipype.workflow INFO:
+	 [Node] Setting-up "_autorecon_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon_surfs/mapflow/_autorecon_surfs1".
+230525-18:59:05,699 nipype.workflow INFO:
+	 [Node] Executing "_autorecon_surfs1" <smriprep.interfaces.freesurfer.ReconAll>
+230525-18:59:05,700 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-18:59:05,700 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-18:59:05,768 nipype.workflow INFO:
+	 [Node] Finished "_autorecon_surfs1", elapsed time 0.0689s.
+230525-18:59:07,627 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.cortribbon" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/cortribbon".
+230525-18:59:07,628 nipype.workflow INFO:
+	 [Node] Executing "cortribbon" <smriprep.interfaces.freesurfer.ReconAll>
+230525-18:59:07,629 nipype.interface INFO:
+	 resume recon-all : recon-all -parallel -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -T2pial -cortribbon
+230525-18:59:07,629 nipype.interface INFO:
+	 resume recon-all : recon-all -parallel -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -T2pial -cortribbon
+230525-19:44:53,917 nipype.workflow INFO:
+	 [Node] Finished "cortribbon", elapsed time 2746.287964s.
+230525-19:44:56,288 nipype.workflow INFO:
+	 [Node] Setting-up "_parcstats0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/parcstats/mapflow/_parcstats0".
+230525-19:44:56,290 nipype.workflow INFO:
+	 [Node] Executing "_parcstats0" <smriprep.interfaces.freesurfer.ReconAll>
+230525-19:44:56,291 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi lh -nohyporelabel -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -notessellate -nosmooth1 -noinflate1 -noqsphere -nofix -nowhite -nosmooth2 -noinflate2 -nocurvHK -nocurvstats -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -nocortparc2 -nocortparc3 -nopctsurfcon
+230525-19:44:56,291 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi lh -nohyporelabel -lh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -notessellate -nosmooth1 -noinflate1 -noqsphere -nofix -nowhite -nosmooth2 -noinflate2 -nocurvHK -nocurvstats -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -nocortparc2 -nocortparc3 -nopctsurfcon
+230525-19:48:36,472 nipype.workflow INFO:
+	 [Node] Finished "_parcstats0", elapsed time 220.181956s.
+230525-19:48:38,505 nipype.workflow INFO:
+	 [Node] Setting-up "_parcstats1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/parcstats/mapflow/_parcstats1".
+230525-19:48:38,506 nipype.workflow INFO:
+	 [Node] Executing "_parcstats1" <smriprep.interfaces.freesurfer.ReconAll>
+230525-19:48:38,507 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi rh -nohyporelabel -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -notessellate -nosmooth1 -noinflate1 -noqsphere -nofix -nowhite -nosmooth2 -noinflate2 -nocurvHK -nocurvstats -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -nocortparc2 -nocortparc3 -nopctsurfcon
+230525-19:48:38,508 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon-hemi rh -nohyporelabel -rh-only -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -notessellate -nosmooth1 -noinflate1 -noqsphere -nofix -nowhite -nosmooth2 -noinflate2 -nocurvHK -nocurvstats -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -nocortparc2 -nocortparc3 -nopctsurfcon
+230525-19:52:16,968 nipype.workflow INFO:
+	 [Node] Finished "_parcstats1", elapsed time 218.460893s.
+230525-19:52:18,705 nipype.workflow INFO:
+	 [Node] Setting-up "_parcstats0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/parcstats/mapflow/_parcstats0".
+230525-19:52:18,706 nipype.workflow INFO:
+	 [Node] Executing "_parcstats0" <smriprep.interfaces.freesurfer.ReconAll>
+230525-19:52:18,707 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-19:52:18,707 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-19:52:18,799 nipype.workflow INFO:
+	 [Node] Finished "_parcstats0", elapsed time 0.092344s.
+230525-19:52:18,802 nipype.workflow INFO:
+	 [Node] Setting-up "_parcstats1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/parcstats/mapflow/_parcstats1".
+230525-19:52:18,803 nipype.workflow INFO:
+	 [Node] Executing "_parcstats1" <smriprep.interfaces.freesurfer.ReconAll>
+230525-19:52:18,804 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-19:52:18,804 nipype.interface INFO:
+	 recon-all complete : Not running
+230525-19:52:18,893 nipype.workflow INFO:
+	 [Node] Finished "_parcstats1", elapsed time 0.089604s.
+230525-19:52:20,693 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.autorecon_resume_wf.autorecon3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/autorecon_resume_wf/autorecon3".
+230525-19:52:20,694 nipype.workflow INFO:
+	 [Node] Executing "autorecon3" <smriprep.interfaces.freesurfer.ReconAll>
+230525-19:52:20,696 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon3 -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -noparcstats -nocortparc2 -noparcstats2 -nocortparc3 -noparcstats3 -nopctsurfcon -nocortribbon -nobalabels
+230525-19:52:20,697 nipype.interface INFO:
+	 resume recon-all : recon-all -autorecon3 -openmp 7 -subjid sub-OAS30899 -sd /out/fmriprep-23.0.2/sourcedata/freesurfer -nosphere -nosurfreg -nojacobian_white -noavgcurv -nocortparc -nopial -noparcstats -nocortparc2 -noparcstats2 -nocortparc3 -noparcstats3 -nopctsurfcon -nocortribbon -nobalabels
+230525-19:58:33,33 nipype.workflow INFO:
+	 [Node] Finished "autorecon3", elapsed time 372.337847s.
+230525-19:58:35,57 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.get_surfaces" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/get_surfaces".
+230525-19:58:35,59 nipype.workflow INFO:
+	 [Node] Executing "get_surfaces" <nipype.interfaces.io.FreeSurferSource>
+230525-19:58:35,64 nipype.workflow INFO:
+	 [Node] Finished "get_surfaces", elapsed time 0.005071s.
+230525-19:58:35,66 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aseg.fs_datasource" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/segs_to_native_aseg/fs_datasource".
+230525-19:58:35,67 nipype.workflow INFO:
+	 [Node] Executing "fs_datasource" <nipype.interfaces.io.FreeSurferSource>
+230525-19:58:35,72 nipype.workflow INFO:
+	 [Node] Finished "fs_datasource", elapsed time 0.004164s.
+230525-19:58:35,74 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aparc_aseg.fs_datasource" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/segs_to_native_aparc_aseg/fs_datasource".
+230525-19:58:35,75 nipype.workflow INFO:
+	 [Node] Executing "fs_datasource" <nipype.interfaces.io.FreeSurferSource>
+230525-19:58:35,79 nipype.workflow INFO:
+	 [Node] Finished "fs_datasource", elapsed time 0.004025s.
+230525-19:58:35,82 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.recon_report" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_reports_wf/recon_report".
+230525-19:58:35,83 nipype.workflow INFO:
+	 [Node] Executing "recon_report" <smriprep.interfaces.reports.FSSurfaceReport>
+230525-19:58:37,505 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aseg.resample" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/segs_to_native_aseg/resample".
+230525-19:58:37,506 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aseg.resample".
+230525-19:58:37,508 nipype.workflow INFO:
+	 [Node] Executing "resample" <nipype.interfaces.freesurfer.preprocess.ApplyVolTransform>
+230525-19:58:37,518 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aparc_aseg.resample" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/segs_to_native_aparc_aseg/resample".
+230525-19:58:37,519 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.segs_to_native_aparc_aseg.resample".
+230525-19:58:37,521 nipype.workflow INFO:
+	 [Node] Executing "resample" <nipype.interfaces.freesurfer.preprocess.ApplyVolTransform>
+230525-19:58:39,98 nipype.workflow INFO:
+	 [Node] Finished "resample", elapsed time 1.583331s.
+230525-19:58:39,127 nipype.workflow INFO:
+	 [Node] Finished "resample", elapsed time 1.6004800000000001s.
+230525-19:58:40,479 nipype.workflow INFO:
+	 [Node] Setting-up "_midthickness1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/midthickness/mapflow/_midthickness1".
+230525-19:58:40,480 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_midthickness1".
+230525-19:58:40,483 nipype.workflow INFO:
+	 [Node] Executing "_midthickness1" <smriprep.interfaces.freesurfer.MakeMidthickness>
+230525-19:58:40,635 nipype.workflow INFO:
+	 [Node] Setting-up "_midthickness0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/midthickness/mapflow/_midthickness0".
+230525-19:58:40,636 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_midthickness0".
+230525-19:58:40,639 nipype.workflow INFO:
+	 [Node] Executing "_midthickness0" <smriprep.interfaces.freesurfer.MakeMidthickness>
+230525-19:58:41,110 nipype.interface WARNING:
+	 Changing /out/fmriprep-23.0.2/sub-OAS30899/ses-d0072/anat/sub-OAS30899_ses-d0072_desc-aseg_dseg.nii.gz dtype from float32 to int16
+230525-19:58:42,4 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.refine" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/refine".
+230525-19:58:42,5 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.refine".
+230525-19:58:42,7 nipype.workflow INFO:
+	 [Node] Executing "refine" <niworkflows.interfaces.freesurfer.RefineBrainMask>
+230525-19:58:42,540 nipype.interface WARNING:
+	 Changing /out/fmriprep-23.0.2/sub-OAS30899/ses-d0072/anat/sub-OAS30899_ses-d0072_desc-aparcaseg_dseg.nii.gz dtype from float32 to int16
+230525-19:58:47,889 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_resample" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t2w_resample".
+230525-19:58:47,890 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t2w_resample".
+230525-19:58:47,894 nipype.workflow INFO:
+	 [Node] Executing "t2w_resample" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-19:58:50,126 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii2".
+230525-19:58:50,127 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii2".
+230525-19:58:50,132 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii2" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:50,157 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii0".
+230525-19:58:50,157 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii0".
+230525-19:58:50,160 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii0" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:50,168 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii1".
+230525-19:58:50,169 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii1".
+230525-19:58:50,174 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii1" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:51,810 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii1", elapsed time 1.622709s.
+230525-19:58:51,827 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii2", elapsed time 1.6568100000000001s.
+230525-19:58:51,988 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii0", elapsed time 1.813223s.
+230525-19:58:53,708 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii3".
+230525-19:58:53,709 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii3".
+230525-19:58:53,710 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii4".
+230525-19:58:53,711 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii3" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:53,711 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii4".
+230525-19:58:53,711 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii5".
+230525-19:58:53,712 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_morphs2gii5".
+230525-19:58:53,713 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii4" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:53,714 nipype.workflow INFO:
+	 [Node] Executing "_morphs2gii5" <smriprep.interfaces.freesurfer.MRIsConvertData>
+230525-19:58:55,143 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii5", elapsed time 1.42719s.
+230525-19:58:55,215 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii4", elapsed time 1.500939s.
+230525-19:58:55,244 nipype.workflow INFO:
+	 [Node] Finished "_morphs2gii3", elapsed time 1.532177s.
+230525-19:58:55,714 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.morphs2gii".
+230525-19:58:55,718 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii0".
+230525-19:58:55,719 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii0" - collecting precomputed outputs
+230525-19:58:55,719 nipype.workflow INFO:
+	 [Node] "_morphs2gii0" found cached.
+230525-19:58:55,720 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii1".
+230525-19:58:55,721 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii1" - collecting precomputed outputs
+230525-19:58:55,721 nipype.workflow INFO:
+	 [Node] "_morphs2gii1" found cached.
+230525-19:58:55,722 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii2".
+230525-19:58:55,723 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii2" - collecting precomputed outputs
+230525-19:58:55,724 nipype.workflow INFO:
+	 [Node] "_morphs2gii2" found cached.
+230525-19:58:55,725 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii3".
+230525-19:58:55,726 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii3" - collecting precomputed outputs
+230525-19:58:55,726 nipype.workflow INFO:
+	 [Node] "_morphs2gii3" found cached.
+230525-19:58:55,728 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii4".
+230525-19:58:55,729 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii4" - collecting precomputed outputs
+230525-19:58:55,729 nipype.workflow INFO:
+	 [Node] "_morphs2gii4" found cached.
+230525-19:58:55,730 nipype.workflow INFO:
+	 [Node] Setting-up "_morphs2gii5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/morphs2gii/mapflow/_morphs2gii5".
+230525-19:58:55,732 nipype.workflow INFO:
+	 [Node] Cached "_morphs2gii5" - collecting precomputed outputs
+230525-19:58:55,732 nipype.workflow INFO:
+	 [Node] "_morphs2gii5" found cached.
+230525-19:58:56,961 nipype.workflow INFO:
+	 [Node] Finished "recon_report", elapsed time 21.877603s.
+230525-19:59:19,327 nipype.workflow INFO:
+	 [Node] Finished "refine", elapsed time 37.319137s.
+230525-19:59:19,709 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.applyrefined" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/applyrefined".
+230525-19:59:19,710 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.applyrefined".
+230525-19:59:19,712 nipype.workflow INFO:
+	 [Node] Executing "applyrefined" <nipype.interfaces.fsl.maths.ApplyMask>
+230525-19:59:20,341 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.mask_t1w" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/mask_t1w".
+230525-19:59:20,342 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.mask_t1w".
+230525-19:59:20,343 nipype.workflow INFO:
+	 [Node] Executing "mask_t1w" <niworkflows.interfaces.nibabel.ApplyMask>
+230525-19:59:20,847 nipype.workflow INFO:
+	 [Node] Finished "applyrefined", elapsed time 1.134467s.
+230525-19:59:21,85 nipype.workflow INFO:
+	 [Node] Finished "mask_t1w", elapsed time 0.740749s.
+230525-19:59:21,709 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t1w_dseg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/t1w_dseg".
+230525-19:59:21,709 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.t1w_dseg".
+230525-19:59:21,712 nipype.workflow INFO:
+	 [Node] Executing "t1w_dseg" <nipype.interfaces.fsl.preprocess.FAST>
+230525-19:59:25,69 nipype.workflow INFO:
+	 [Node] Finished "t2w_resample", elapsed time 37.064495s.
+230525-20:00:40,746 nipype.workflow INFO:
+	 [Node] Finished "t1w_dseg", elapsed time 79.032997s.
+230525-20:00:42,231 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.lut_t1w_dseg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/lut_t1w_dseg".
+230525-20:00:42,231 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.lut_t1w_dseg".
+230525-20:00:42,232 nipype.workflow INFO:
+	 [Node] Executing "lut_t1w_dseg" <nipype.interfaces.utility.wrappers.Function>
+230525-20:00:42,386 nipype.workflow INFO:
+	 [Node] Finished "lut_t1w_dseg", elapsed time 0.153125s.
+230525-20:00:44,242 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.seg_rpt" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_reports_wf/seg_rpt".
+230525-20:00:44,243 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.seg_rpt".
+230525-20:00:44,244 nipype.workflow INFO:
+	 [Node] Executing "seg_rpt" <niworkflows.interfaces.reportlets.masks.ROIsPlot>
+230525-20:01:03,500 nipype.workflow INFO:
+	 [Node] Finished "seg_rpt", elapsed time 19.254966s.
+230525-20:26:06,818 nipype.workflow INFO:
+	 [Node] Finished "_midthickness0", elapsed time 1646.17136s.
+230525-20:26:06,912 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.registration" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/registration".
+230525-20:26:06,912 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.registration".
+230525-20:26:06,915 nipype.workflow INFO:
+	 [Node] Executing "registration" <niworkflows.interfaces.norm.SpatialNormalization>
+230525-20:32:05,29 nipype.workflow INFO:
+	 [Node] Finished "_midthickness1", elapsed time 2004.544847s.
+230525-20:32:05,329 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.midthickness".
+230525-20:32:05,333 nipype.workflow INFO:
+	 [Node] Setting-up "_midthickness0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/midthickness/mapflow/_midthickness0".
+230525-20:32:05,335 nipype.workflow INFO:
+	 [Node] Cached "_midthickness0" - collecting precomputed outputs
+230525-20:32:05,336 nipype.workflow INFO:
+	 [Node] "_midthickness0" found cached.
+230525-20:32:05,337 nipype.workflow INFO:
+	 [Node] Setting-up "_midthickness1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/midthickness/mapflow/_midthickness1".
+230525-20:32:05,338 nipype.workflow INFO:
+	 [Node] Cached "_midthickness1" - collecting precomputed outputs
+230525-20:32:05,339 nipype.workflow INFO:
+	 [Node] "_midthickness1" found cached.
+230525-20:32:07,425 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.save_midthickness" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/save_midthickness".
+230525-20:32:07,426 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.save_midthickness".
+230525-20:32:07,429 nipype.workflow INFO:
+	 [Node] Executing "save_midthickness" <nipype.interfaces.io.DataSink>
+230525-20:32:07,542 nipype.workflow INFO:
+	 [Node] Finished "save_midthickness", elapsed time 0.111451s.
+230525-20:32:13,332 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii0".
+230525-20:32:13,333 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii0".
+230525-20:32:13,337 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii0" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:15,201 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii0", elapsed time 1.862507s.
+230525-20:32:15,322 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii1".
+230525-20:32:15,323 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii1".
+230525-20:32:15,325 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii1" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:17,517 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii1", elapsed time 2.189783s.
+230525-20:32:19,335 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii2".
+230525-20:32:19,336 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii2".
+230525-20:32:19,339 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii2" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:21,168 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii2", elapsed time 1.827585s.
+230525-20:32:21,371 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii3".
+230525-20:32:21,372 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii3".
+230525-20:32:21,375 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii3" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:23,514 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii3", elapsed time 2.137017s.
+230525-20:32:25,389 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii4".
+230525-20:32:25,389 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii4".
+230525-20:32:25,392 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii4" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:27,723 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii4", elapsed time 2.330244s.
+230525-20:32:29,346 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii5".
+230525-20:32:29,347 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii5".
+230525-20:32:29,349 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii5" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:31,523 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii5", elapsed time 2.172215s.
+230525-20:32:33,371 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii6" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii6".
+230525-20:32:33,371 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii6".
+230525-20:32:33,373 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii6" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:35,515 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii6", elapsed time 2.141213s.
+230525-20:32:37,361 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii7".
+230525-20:32:37,362 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fs2gii7".
+230525-20:32:37,364 nipype.workflow INFO:
+	 [Node] Executing "_fs2gii7" <nipype.interfaces.freesurfer.utils.MRIsConvert>
+230525-20:32:39,133 nipype.workflow INFO:
+	 [Node] Finished "_fs2gii7", elapsed time 1.767354s.
+230525-20:32:39,453 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.fs2gii".
+230525-20:32:39,457 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii0".
+230525-20:32:39,459 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii0" - collecting precomputed outputs
+230525-20:32:39,459 nipype.workflow INFO:
+	 [Node] "_fs2gii0" found cached.
+230525-20:32:39,460 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii1".
+230525-20:32:39,461 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii1" - collecting precomputed outputs
+230525-20:32:39,461 nipype.workflow INFO:
+	 [Node] "_fs2gii1" found cached.
+230525-20:32:39,462 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii2".
+230525-20:32:39,463 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii2" - collecting precomputed outputs
+230525-20:32:39,463 nipype.workflow INFO:
+	 [Node] "_fs2gii2" found cached.
+230525-20:32:39,479 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii3".
+230525-20:32:39,480 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii3" - collecting precomputed outputs
+230525-20:32:39,480 nipype.workflow INFO:
+	 [Node] "_fs2gii3" found cached.
+230525-20:32:39,481 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii4".
+230525-20:32:39,482 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii4" - collecting precomputed outputs
+230525-20:32:39,482 nipype.workflow INFO:
+	 [Node] "_fs2gii4" found cached.
+230525-20:32:39,483 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii5".
+230525-20:32:39,484 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii5" - collecting precomputed outputs
+230525-20:32:39,484 nipype.workflow INFO:
+	 [Node] "_fs2gii5" found cached.
+230525-20:32:39,485 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii6" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii6".
+230525-20:32:39,486 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii6" - collecting precomputed outputs
+230525-20:32:39,486 nipype.workflow INFO:
+	 [Node] "_fs2gii6" found cached.
+230525-20:32:39,487 nipype.workflow INFO:
+	 [Node] Setting-up "_fs2gii7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fs2gii/mapflow/_fs2gii7".
+230525-20:32:39,488 nipype.workflow INFO:
+	 [Node] Cached "_fs2gii7" - collecting precomputed outputs
+230525-20:32:39,488 nipype.workflow INFO:
+	 [Node] "_fs2gii7" found cached.
+230525-20:32:44,565 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs0".
+230525-20:32:44,566 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs0".
+230525-20:32:44,568 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs0" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:45,265 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs0", elapsed time 0.695638s.
+230525-20:32:45,372 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs1".
+230525-20:32:45,373 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs1".
+230525-20:32:45,375 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs1" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:46,106 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs1", elapsed time 0.729784s.
+230525-20:32:47,366 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs2".
+230525-20:32:47,366 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs2".
+230525-20:32:47,368 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs2" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:48,126 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs2", elapsed time 0.757083s.
+230525-20:32:49,377 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs3".
+230525-20:32:49,378 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs3".
+230525-20:32:49,380 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs3" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:50,92 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs3", elapsed time 0.710982s.
+230525-20:32:51,975 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs4".
+230525-20:32:51,975 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs4".
+230525-20:32:51,980 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs4" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:52,704 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs4", elapsed time 0.723089s.
+230525-20:32:53,382 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs5".
+230525-20:32:53,383 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs5".
+230525-20:32:53,385 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs5" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:54,131 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs5", elapsed time 0.745431s.
+230525-20:32:55,386 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs6" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs6".
+230525-20:32:55,387 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs6".
+230525-20:32:55,389 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs6" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:56,25 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs6", elapsed time 0.635247s.
+230525-20:32:57,452 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs7".
+230525-20:32:57,452 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_fix_surfs7".
+230525-20:32:57,455 nipype.workflow INFO:
+	 [Node] Executing "_fix_surfs7" <smriprep.interfaces.surf.NormalizeSurf>
+230525-20:32:58,187 nipype.workflow INFO:
+	 [Node] Finished "_fix_surfs7", elapsed time 0.731081s.
+230525-20:32:59,389 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.surface_recon_wf.gifti_surface_wf.fix_surfs".
+230525-20:32:59,393 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs0".
+230525-20:32:59,394 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs0" - collecting precomputed outputs
+230525-20:32:59,394 nipype.workflow INFO:
+	 [Node] "_fix_surfs0" found cached.
+230525-20:32:59,394 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs1".
+230525-20:32:59,395 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs1" - collecting precomputed outputs
+230525-20:32:59,395 nipype.workflow INFO:
+	 [Node] "_fix_surfs1" found cached.
+230525-20:32:59,396 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs2".
+230525-20:32:59,397 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs2" - collecting precomputed outputs
+230525-20:32:59,397 nipype.workflow INFO:
+	 [Node] "_fix_surfs2" found cached.
+230525-20:32:59,397 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs3" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs3".
+230525-20:32:59,398 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs3" - collecting precomputed outputs
+230525-20:32:59,398 nipype.workflow INFO:
+	 [Node] "_fix_surfs3" found cached.
+230525-20:32:59,399 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs4" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs4".
+230525-20:32:59,400 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs4" - collecting precomputed outputs
+230525-20:32:59,400 nipype.workflow INFO:
+	 [Node] "_fix_surfs4" found cached.
+230525-20:32:59,400 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs5" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs5".
+230525-20:32:59,401 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs5" - collecting precomputed outputs
+230525-20:32:59,401 nipype.workflow INFO:
+	 [Node] "_fix_surfs5" found cached.
+230525-20:32:59,402 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs6" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs6".
+230525-20:32:59,403 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs6" - collecting precomputed outputs
+230525-20:32:59,403 nipype.workflow INFO:
+	 [Node] "_fix_surfs6" found cached.
+230525-20:32:59,403 nipype.workflow INFO:
+	 [Node] Setting-up "_fix_surfs7" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/surface_recon_wf/gifti_surface_wf/fix_surfs/mapflow/_fix_surfs7".
+230525-20:32:59,404 nipype.workflow INFO:
+	 [Node] Cached "_fix_surfs7" - collecting precomputed outputs
+230525-20:32:59,404 nipype.workflow INFO:
+	 [Node] "_fix_surfs7" found cached.
+230525-20:33:05,477 nipype.workflow INFO:
+	 [Node] Setting-up "_create_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_wm_distvol/mapflow/_create_wm_distvol0".
+230525-20:33:05,478 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_create_wm_distvol0".
+230525-20:33:05,479 nipype.workflow INFO:
+	 [Node] Executing "_create_wm_distvol0" <smriprep.interfaces.workbench.CreateSignedDistanceVolume>
+230525-20:34:18,804 nipype.workflow INFO:
+	 [Node] Finished "_create_wm_distvol0", elapsed time 73.174425s.
+230525-20:34:19,517 nipype.workflow INFO:
+	 [Node] Setting-up "_create_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_wm_distvol/mapflow/_create_wm_distvol1".
+230525-20:34:19,518 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_create_wm_distvol1".
+230525-20:34:19,521 nipype.workflow INFO:
+	 [Node] Executing "_create_wm_distvol1" <smriprep.interfaces.workbench.CreateSignedDistanceVolume>
+230525-20:35:32,901 nipype.workflow INFO:
+	 [Node] Finished "_create_wm_distvol1", elapsed time 73.233862s.
+230525-20:35:33,571 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.create_wm_distvol".
+230525-20:35:33,575 nipype.workflow INFO:
+	 [Node] Setting-up "_create_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_wm_distvol/mapflow/_create_wm_distvol0".
+230525-20:35:33,576 nipype.workflow INFO:
+	 [Node] Cached "_create_wm_distvol0" - collecting precomputed outputs
+230525-20:35:33,576 nipype.workflow INFO:
+	 [Node] "_create_wm_distvol0" found cached.
+230525-20:35:33,577 nipype.workflow INFO:
+	 [Node] Setting-up "_create_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_wm_distvol/mapflow/_create_wm_distvol1".
+230525-20:35:33,578 nipype.workflow INFO:
+	 [Node] Cached "_create_wm_distvol1" - collecting precomputed outputs
+230525-20:35:33,579 nipype.workflow INFO:
+	 [Node] "_create_wm_distvol1" found cached.
+230525-20:35:35,586 nipype.workflow INFO:
+	 [Node] Setting-up "_create_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_pial_distvol/mapflow/_create_pial_distvol0".
+230525-20:35:35,586 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_create_pial_distvol0".
+230525-20:35:35,589 nipype.workflow INFO:
+	 [Node] Executing "_create_pial_distvol0" <smriprep.interfaces.workbench.CreateSignedDistanceVolume>
+230525-20:37:01,764 nipype.workflow INFO:
+	 [Node] Finished "_create_pial_distvol0", elapsed time 86.035157s.
+230525-20:37:03,681 nipype.workflow INFO:
+	 [Node] Setting-up "_create_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_pial_distvol/mapflow/_create_pial_distvol1".
+230525-20:37:03,682 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_create_pial_distvol1".
+230525-20:37:03,685 nipype.workflow INFO:
+	 [Node] Executing "_create_pial_distvol1" <smriprep.interfaces.workbench.CreateSignedDistanceVolume>
+230525-20:38:33,601 nipype.workflow INFO:
+	 [Node] Finished "_create_pial_distvol1", elapsed time 89.729641s.
+230525-20:38:33,791 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.create_pial_distvol".
+230525-20:38:33,795 nipype.workflow INFO:
+	 [Node] Setting-up "_create_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_pial_distvol/mapflow/_create_pial_distvol0".
+230525-20:38:33,796 nipype.workflow INFO:
+	 [Node] Cached "_create_pial_distvol0" - collecting precomputed outputs
+230525-20:38:33,796 nipype.workflow INFO:
+	 [Node] "_create_pial_distvol0" found cached.
+230525-20:38:33,797 nipype.workflow INFO:
+	 [Node] Setting-up "_create_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/create_pial_distvol/mapflow/_create_pial_distvol1".
+230525-20:38:33,798 nipype.workflow INFO:
+	 [Node] Cached "_create_pial_distvol1" - collecting precomputed outputs
+230525-20:38:33,798 nipype.workflow INFO:
+	 [Node] "_create_pial_distvol1" found cached.
+230525-20:38:37,831 nipype.workflow INFO:
+	 [Node] Setting-up "_thresh_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/thresh_wm_distvol/mapflow/_thresh_wm_distvol0".
+230525-20:38:37,831 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_thresh_wm_distvol0".
+230525-20:38:37,833 nipype.workflow INFO:
+	 [Node] Executing "_thresh_wm_distvol0" <nipype.interfaces.fsl.maths.MathsCommand>
+230525-20:38:39,93 nipype.workflow INFO:
+	 [Node] Finished "_thresh_wm_distvol0", elapsed time 1.258207s.
+230525-20:38:40,899 nipype.workflow INFO:
+	 [Node] Setting-up "_thresh_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/thresh_wm_distvol/mapflow/_thresh_wm_distvol1".
+230525-20:38:40,900 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_thresh_wm_distvol1".
+230525-20:38:40,902 nipype.workflow INFO:
+	 [Node] Executing "_thresh_wm_distvol1" <nipype.interfaces.fsl.maths.MathsCommand>
+230525-20:38:41,905 nipype.workflow INFO:
+	 [Node] Finished "_thresh_wm_distvol1", elapsed time 1.00094s.
+230525-20:38:43,929 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.thresh_wm_distvol".
+230525-20:38:43,933 nipype.workflow INFO:
+	 [Node] Setting-up "_thresh_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/thresh_wm_distvol/mapflow/_thresh_wm_distvol0".
+230525-20:38:43,935 nipype.workflow INFO:
+	 [Node] Cached "_thresh_wm_distvol0" - collecting precomputed outputs
+230525-20:38:43,935 nipype.workflow INFO:
+	 [Node] "_thresh_wm_distvol0" found cached.
+230525-20:38:43,937 nipype.workflow INFO:
+	 [Node] Setting-up "_thresh_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/thresh_wm_distvol/mapflow/_thresh_wm_distvol1".
+230525-20:38:43,938 nipype.workflow INFO:
+	 [Node] Cached "_thresh_wm_distvol1" - collecting precomputed outputs
+230525-20:38:43,939 nipype.workflow INFO:
+	 [Node] "_thresh_wm_distvol1" found cached.
+230525-20:38:46,11 nipype.workflow INFO:
+	 [Node] Setting-up "_uthresh_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/uthresh_pial_distvol/mapflow/_uthresh_pial_distvol0".
+230525-20:38:46,11 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_uthresh_pial_distvol0".
+230525-20:38:46,13 nipype.workflow INFO:
+	 [Node] Executing "_uthresh_pial_distvol0" <nipype.interfaces.fsl.maths.MathsCommand>
+230525-20:38:47,51 nipype.workflow INFO:
+	 [Node] Finished "_uthresh_pial_distvol0", elapsed time 1.037133s.
+230525-20:38:47,920 nipype.workflow INFO:
+	 [Node] Setting-up "_uthresh_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/uthresh_pial_distvol/mapflow/_uthresh_pial_distvol1".
+230525-20:38:47,921 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_uthresh_pial_distvol1".
+230525-20:38:47,923 nipype.workflow INFO:
+	 [Node] Executing "_uthresh_pial_distvol1" <nipype.interfaces.fsl.maths.MathsCommand>
+230525-20:38:48,913 nipype.workflow INFO:
+	 [Node] Finished "_uthresh_pial_distvol1", elapsed time 0.990012s.
+230525-20:38:49,951 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.uthresh_pial_distvol".
+230525-20:38:49,955 nipype.workflow INFO:
+	 [Node] Setting-up "_uthresh_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/uthresh_pial_distvol/mapflow/_uthresh_pial_distvol0".
+230525-20:38:49,955 nipype.workflow INFO:
+	 [Node] Cached "_uthresh_pial_distvol0" - collecting precomputed outputs
+230525-20:38:49,956 nipype.workflow INFO:
+	 [Node] "_uthresh_pial_distvol0" found cached.
+230525-20:38:49,956 nipype.workflow INFO:
+	 [Node] Setting-up "_uthresh_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/uthresh_pial_distvol/mapflow/_uthresh_pial_distvol1".
+230525-20:38:49,957 nipype.workflow INFO:
+	 [Node] Cached "_uthresh_pial_distvol1" - collecting precomputed outputs
+230525-20:38:49,957 nipype.workflow INFO:
+	 [Node] "_uthresh_pial_distvol1" found cached.
+230525-20:38:52,3 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_wm_distvol/mapflow/_bin_wm_distvol0".
+230525-20:38:52,3 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_wm_distvol0".
+230525-20:38:52,5 nipype.workflow INFO:
+	 [Node] Executing "_bin_wm_distvol0" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:38:53,71 nipype.workflow INFO:
+	 [Node] Finished "_bin_wm_distvol0", elapsed time 1.064716s.
+230525-20:38:53,993 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_wm_distvol/mapflow/_bin_wm_distvol1".
+230525-20:38:53,993 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_wm_distvol1".
+230525-20:38:53,995 nipype.workflow INFO:
+	 [Node] Executing "_bin_wm_distvol1" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:38:54,993 nipype.workflow INFO:
+	 [Node] Finished "_bin_wm_distvol1", elapsed time 0.996576s.
+230525-20:38:55,966 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.bin_wm_distvol".
+230525-20:38:55,970 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_wm_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_wm_distvol/mapflow/_bin_wm_distvol0".
+230525-20:38:55,971 nipype.workflow INFO:
+	 [Node] Cached "_bin_wm_distvol0" - collecting precomputed outputs
+230525-20:38:55,971 nipype.workflow INFO:
+	 [Node] "_bin_wm_distvol0" found cached.
+230525-20:38:55,972 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_wm_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_wm_distvol/mapflow/_bin_wm_distvol1".
+230525-20:38:55,973 nipype.workflow INFO:
+	 [Node] Cached "_bin_wm_distvol1" - collecting precomputed outputs
+230525-20:38:55,973 nipype.workflow INFO:
+	 [Node] "_bin_wm_distvol1" found cached.
+230525-20:38:58,30 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_pial_distvol/mapflow/_bin_pial_distvol0".
+230525-20:38:58,31 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_pial_distvol0".
+230525-20:38:58,33 nipype.workflow INFO:
+	 [Node] Executing "_bin_pial_distvol0" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:38:58,986 nipype.workflow INFO:
+	 [Node] Finished "_bin_pial_distvol0", elapsed time 0.951868s.
+230525-20:39:00,110 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_pial_distvol/mapflow/_bin_pial_distvol1".
+230525-20:39:00,110 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_pial_distvol1".
+230525-20:39:00,113 nipype.workflow INFO:
+	 [Node] Executing "_bin_pial_distvol1" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:39:01,26 nipype.workflow INFO:
+	 [Node] Finished "_bin_pial_distvol1", elapsed time 0.911811s.
+230525-20:39:01,954 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.bin_pial_distvol".
+230525-20:39:01,958 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_pial_distvol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_pial_distvol/mapflow/_bin_pial_distvol0".
+230525-20:39:01,959 nipype.workflow INFO:
+	 [Node] Cached "_bin_pial_distvol0" - collecting precomputed outputs
+230525-20:39:01,959 nipype.workflow INFO:
+	 [Node] "_bin_pial_distvol0" found cached.
+230525-20:39:01,960 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_pial_distvol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_pial_distvol/mapflow/_bin_pial_distvol1".
+230525-20:39:01,961 nipype.workflow INFO:
+	 [Node] Cached "_bin_pial_distvol1" - collecting precomputed outputs
+230525-20:39:01,961 nipype.workflow INFO:
+	 [Node] "_bin_pial_distvol1" found cached.
+230525-20:39:05,965 nipype.workflow INFO:
+	 [Node] Setting-up "_make_ribbon_vol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/make_ribbon_vol/mapflow/_make_ribbon_vol0".
+230525-20:39:05,965 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_make_ribbon_vol0".
+230525-20:39:05,967 nipype.workflow INFO:
+	 [Node] Executing "_make_ribbon_vol0" <nipype.interfaces.fsl.maths.MultiImageMaths>
+230525-20:39:07,258 nipype.workflow INFO:
+	 [Node] Finished "_make_ribbon_vol0", elapsed time 1.289221s.
+230525-20:39:08,37 nipype.workflow INFO:
+	 [Node] Setting-up "_make_ribbon_vol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/make_ribbon_vol/mapflow/_make_ribbon_vol1".
+230525-20:39:08,38 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_make_ribbon_vol1".
+230525-20:39:08,40 nipype.workflow INFO:
+	 [Node] Executing "_make_ribbon_vol1" <nipype.interfaces.fsl.maths.MultiImageMaths>
+230525-20:39:09,333 nipype.workflow INFO:
+	 [Node] Finished "_make_ribbon_vol1", elapsed time 1.291485s.
+230525-20:39:09,982 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.make_ribbon_vol".
+230525-20:39:09,987 nipype.workflow INFO:
+	 [Node] Setting-up "_make_ribbon_vol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/make_ribbon_vol/mapflow/_make_ribbon_vol0".
+230525-20:39:09,988 nipype.workflow INFO:
+	 [Node] Cached "_make_ribbon_vol0" - collecting precomputed outputs
+230525-20:39:09,989 nipype.workflow INFO:
+	 [Node] "_make_ribbon_vol0" found cached.
+230525-20:39:09,990 nipype.workflow INFO:
+	 [Node] Setting-up "_make_ribbon_vol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/make_ribbon_vol/mapflow/_make_ribbon_vol1".
+230525-20:39:09,991 nipype.workflow INFO:
+	 [Node] Cached "_make_ribbon_vol1" - collecting precomputed outputs
+230525-20:39:09,992 nipype.workflow INFO:
+	 [Node] "_make_ribbon_vol1" found cached.
+230525-20:39:13,980 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_ribbon_vol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_ribbon_vol/mapflow/_bin_ribbon_vol0".
+230525-20:39:13,980 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_ribbon_vol0".
+230525-20:39:13,984 nipype.workflow INFO:
+	 [Node] Executing "_bin_ribbon_vol0" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:39:14,934 nipype.workflow INFO:
+	 [Node] Finished "_bin_ribbon_vol0", elapsed time 0.948469s.
+230525-20:39:16,10 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_ribbon_vol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_ribbon_vol/mapflow/_bin_ribbon_vol1".
+230525-20:39:16,11 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_bin_ribbon_vol1".
+230525-20:39:16,13 nipype.workflow INFO:
+	 [Node] Executing "_bin_ribbon_vol1" <nipype.interfaces.fsl.maths.UnaryMaths>
+230525-20:39:16,894 nipype.workflow INFO:
+	 [Node] Finished "_bin_ribbon_vol1", elapsed time 0.880165s.
+230525-20:39:18,3 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.bin_ribbon_vol".
+230525-20:39:18,7 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_ribbon_vol0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_ribbon_vol/mapflow/_bin_ribbon_vol0".
+230525-20:39:18,8 nipype.workflow INFO:
+	 [Node] Cached "_bin_ribbon_vol0" - collecting precomputed outputs
+230525-20:39:18,8 nipype.workflow INFO:
+	 [Node] "_bin_ribbon_vol0" found cached.
+230525-20:39:18,9 nipype.workflow INFO:
+	 [Node] Setting-up "_bin_ribbon_vol1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/bin_ribbon_vol/mapflow/_bin_ribbon_vol1".
+230525-20:39:18,10 nipype.workflow INFO:
+	 [Node] Cached "_bin_ribbon_vol1" - collecting precomputed outputs
+230525-20:39:18,11 nipype.workflow INFO:
+	 [Node] "_bin_ribbon_vol1" found cached.
+230525-20:39:21,983 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.combine_ribbon_vol_hemis" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_ribbon_wf/combine_ribbon_vol_hemis".
+230525-20:39:21,984 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_ribbon_wf.combine_ribbon_vol_hemis".
+230525-20:39:21,987 nipype.workflow INFO:
+	 [Node] Executing "combine_ribbon_vol_hemis" <nipype.interfaces.fsl.maths.BinaryMaths>
+230525-20:39:22,869 nipype.workflow INFO:
+	 [Node] Finished "combine_ribbon_vol_hemis", elapsed time 0.880282s.
+230525-20:39:24,53 nipype.interface WARNING:
+	 Changing /out/fmriprep-23.0.2/sub-OAS30899/ses-d0072/anat/sub-OAS30899_ses-d0072_desc-ribbon_mask.nii.gz dtype from float32 to uint8
+230525-21:02:16,736 nipype.workflow INFO:
+	 [Node] Finished "registration", elapsed time 2169.820253s.
+230525-21:02:17,361 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.tpl_moving" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/tpl_moving".
+230525-21:02:17,361 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.tpl_moving".
+230525-21:02:17,362 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.std_mask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_mask".
+230525-21:02:17,362 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.std_mask".
+230525-21:02:17,363 nipype.workflow INFO:
+	 [Node] Executing "tpl_moving" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:17,363 nipype.workflow INFO:
+	 [Node] Executing "std_mask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:17,364 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.std_dseg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_dseg".
+230525-21:02:17,364 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.std_dseg".
+230525-21:02:17,365 nipype.workflow INFO:
+	 [Node] Executing "std_dseg" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:19,369 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms0".
+230525-21:02:19,369 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_std_tpms0".
+230525-21:02:19,370 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms1".
+230525-21:02:19,371 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_std_tpms1".
+230525-21:02:19,372 nipype.workflow INFO:
+	 [Node] Executing "_std_tpms0" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:19,373 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms2".
+230525-21:02:19,373 nipype.workflow INFO:
+	 [Node] Executing "_std_tpms1" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:19,373 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_std_tpms2".
+230525-21:02:19,376 nipype.workflow INFO:
+	 [Node] Executing "_std_tpms2" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:02:35,931 nipype.workflow INFO:
+	 [Node] Finished "_std_tpms0", elapsed time 16.426806s.
+230525-21:02:36,630 nipype.workflow INFO:
+	 [Node] Finished "_std_tpms2", elapsed time 17.252676s.
+230525-21:02:36,961 nipype.workflow INFO:
+	 [Node] Finished "_std_tpms1", elapsed time 17.441642s.
+230525-21:02:37,403 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.std_tpms".
+230525-21:02:37,407 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms0".
+230525-21:02:37,408 nipype.workflow INFO:
+	 [Node] Cached "_std_tpms0" - collecting precomputed outputs
+230525-21:02:37,408 nipype.workflow INFO:
+	 [Node] "_std_tpms0" found cached.
+230525-21:02:37,409 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms1".
+230525-21:02:37,411 nipype.workflow INFO:
+	 [Node] Cached "_std_tpms1" - collecting precomputed outputs
+230525-21:02:37,411 nipype.workflow INFO:
+	 [Node] "_std_tpms1" found cached.
+230525-21:02:37,412 nipype.workflow INFO:
+	 [Node] Setting-up "_std_tpms2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/_template_MNI152NLin2009cAsym/std_tpms/mapflow/_std_tpms2".
+230525-21:02:37,413 nipype.workflow INFO:
+	 [Node] Cached "_std_tpms2" - collecting precomputed outputs
+230525-21:02:37,413 nipype.workflow INFO:
+	 [Node] "_std_tpms2" found cached.
+230525-21:02:52,747 nipype.workflow INFO:
+	 [Node] Finished "tpl_moving", elapsed time 35.248244s.
+230525-21:03:26,20 nipype.workflow INFO:
+	 [Node] Finished "std_mask", elapsed time 68.520337s.
+230525-21:03:27,440 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.norm_msk" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_reports_wf/_template_MNI152NLin2009cAsym/norm_msk".
+230525-21:03:27,440 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.norm_msk".
+230525-21:03:27,442 nipype.workflow INFO:
+	 [Node] Executing "norm_msk" <nipype.interfaces.utility.wrappers.Function>
+230525-21:03:28,615 nipype.workflow INFO:
+	 [Node] Finished "norm_msk", elapsed time 1.172339s.
+230525-21:03:29,439 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.norm_rpt" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_reports_wf/_template_MNI152NLin2009cAsym/norm_rpt".
+230525-21:03:29,439 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_reports_wf.norm_rpt".
+230525-21:03:29,441 nipype.workflow INFO:
+	 [Node] Executing "norm_rpt" <niworkflows.interfaces.reportlets.registration.SimpleBeforeAfterRPT>
+230525-21:03:30,575 nipype.workflow INFO:
+	 [Node] Finished "std_dseg", elapsed time 73.092021s.
+230525-21:03:31,448 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.outputnode" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_norm_wf/outputnode".
+230525-21:03:31,448 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_norm_wf.outputnode".
+230525-21:03:31,450 nipype.workflow INFO:
+	 [Node] Executing "outputnode" <nipype.interfaces.utility.base.IdentityInterface>
+230525-21:03:31,451 nipype.workflow INFO:
+	 [Node] Finished "outputnode", elapsed time 0.00046s.
+230525-21:03:35,457 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_t1w" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_t1w".
+230525-21:03:35,457 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_t1w".
+230525-21:03:35,458 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_mask" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_mask".
+230525-21:03:35,459 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_mask".
+230525-21:03:35,459 nipype.workflow INFO:
+	 [Node] Executing "anat2std_t1w" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:35,461 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_dseg" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_dseg".
+230525-21:03:35,461 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_dseg".
+230525-21:03:35,462 nipype.workflow INFO:
+	 [Node] Executing "anat2std_mask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:35,463 nipype.workflow INFO:
+	 [Node] Executing "anat2std_dseg" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:37,464 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms0".
+230525-21:03:37,465 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_anat2std_tpms0".
+230525-21:03:37,467 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms1".
+230525-21:03:37,467 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_anat2std_tpms1".
+230525-21:03:37,468 nipype.workflow INFO:
+	 [Node] Executing "_anat2std_tpms0" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:37,469 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms2".
+230525-21:03:37,470 nipype.workflow INFO:
+	 [Node] Outdated cache found for "_anat2std_tpms2".
+230525-21:03:37,472 nipype.workflow INFO:
+	 [Node] Executing "_anat2std_tpms2" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:37,473 nipype.workflow INFO:
+	 [Node] Executing "_anat2std_tpms1" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+230525-21:03:52,281 nipype.workflow INFO:
+	 [Node] Finished "norm_rpt", elapsed time 22.839235s.
+230525-21:03:56,50 nipype.workflow INFO:
+	 [Node] Finished "_anat2std_tpms2", elapsed time 18.575443s.
+230525-21:03:56,285 nipype.workflow INFO:
+	 [Node] Finished "_anat2std_tpms0", elapsed time 18.816648999999998s.
+230525-21:03:56,466 nipype.workflow INFO:
+	 [Node] Finished "_anat2std_tpms1", elapsed time 18.991613s.
+230525-21:03:57,471 nipype.workflow INFO:
+	 [Node] Outdated cache found for "fmriprep_23_0_wf.single_subject_OAS30899_wf.anat_preproc_wf.anat_derivatives_wf.anat2std_tpms".
+230525-21:03:57,475 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms0" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms0".
+230525-21:03:57,476 nipype.workflow INFO:
+	 [Node] Cached "_anat2std_tpms0" - collecting precomputed outputs
+230525-21:03:57,477 nipype.workflow INFO:
+	 [Node] "_anat2std_tpms0" found cached.
+230525-21:03:57,477 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms1" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms1".
+230525-21:03:57,478 nipype.workflow INFO:
+	 [Node] Cached "_anat2std_tpms1" - collecting precomputed outputs
+230525-21:03:57,478 nipype.workflow INFO:
+	 [Node] "_anat2std_tpms1" found cached.
+230525-21:03:57,479 nipype.workflow INFO:
+	 [Node] Setting-up "_anat2std_tpms2" in "/work/fmriprep_23_0_wf/single_subject_OAS30899_wf/anat_preproc_wf/anat_derivatives_wf/_in_tuple_MNI152NLin2009cAsym.resnative/anat2std_tpms/mapflow/_anat2std_tpms2".
+230525-21:03:57,480 nipype.workflow INFO:
+	 [Node] Cached "_anat2std_tpms2" - collecting precomputed outputs
+230525-21:03:57,480 nipype.workflow INFO:
+	 [Node] "_anat2std_tpms2" found cached.
+230525-21:04:10,851 nipype.workflow INFO:
+	 [Node] Finished "anat2std_t1w", elapsed time 35.391031s.
+230525-21:04:44,945 nipype.workflow INFO:
+	 [Node] Finished "anat2std_mask", elapsed time 69.342507s.
+230525-21:04:45,110 nipype.interface WARNING:
+	 Changing /out/fmriprep-23.0.2/sub-OAS30899/ses-d0072/anat/sub-OAS30899_ses-d0072_space-MNI152NLin2009cAsym_desc-brain_mask.nii.gz dtype from float64 to uint8
+230525-21:04:49,861 nipype.workflow INFO:
+	 [Node] Finished "anat2std_dseg", elapsed time 74.396832s.
+230525-21:04:51,104 nipype.interface WARNING:
+	 Changing /out/fmriprep-23.0.2/sub-OAS30899/ses-d0072/anat/sub-OAS30899_ses-d0072_space-MNI152NLin2009cAsym_dseg.nii.gz dtype from float64 to int16
+230525-21:04:53,48 nipype.workflow IMPORTANT:
+	 fMRIPrep finished successfully!
+230525-21:04:53,53 nipype.workflow IMPORTANT:
+	 Works derived from this fMRIPrep execution should include the boilerplate text found in <OUTPUT_PATH>/logs/CITATION.md.

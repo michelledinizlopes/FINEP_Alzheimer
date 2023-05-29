@@ -3,3 +3,4 @@ max-line-length = 79
 # Ignore line too long errors
 ignore = E501
 exclude = .git, .mypy_cache, .tox, venv, .venv, _build, buck-out, build, dist
+per-file-ignores = __init__.py:F401
