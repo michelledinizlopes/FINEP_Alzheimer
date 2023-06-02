@@ -1,0 +1,8 @@
+version: "3.7"
+
+services:
+  science:
+    build: .
+    image: science
+    volumes:
+      - .:/app/
