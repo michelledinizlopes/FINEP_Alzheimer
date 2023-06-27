@@ -1,0 +1,10 @@
+version: "3.7"
+
+services:
+  finep:
+    build: .
+    image: science
+    ports:
+      - 5678:5678
+    volumes:
+      - .:/app/
