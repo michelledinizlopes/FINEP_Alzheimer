@@ -20,6 +20,8 @@ nilearn = "^0.10.1"
 opencv-python = "^4.7.0.72"
 mahotas = "^1.4.13"
 brainextractor = "^0.2.2"
+simpleitk = "^2.2.1"
+ipywidgets = "^8.0.6"
 
 
 [tool.poetry.group.dev.dependencies]
