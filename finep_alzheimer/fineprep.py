@@ -1,0 +1,263 @@
+import os
+import subprocess
+
+from finep_alzheimer.background_strip import background_strip
+from finep_alzheimer.bias_correction import bias_field_correction
+from finep_alzheimer.rois import segment_roi
+from finep_alzheimer.utils.denoise import denoise_method
+from finep_alzheimer.utils.nifti import mgz2nii, read_nifti_file, save
+from finep_alzheimer.utils.utils import get_subject
+
+
+class FINEPrep:
+    """
+    FINEPrep is a class that provides functionalities for preprocessing and running the FINEPrep pipeline.
+
+    Parameters
+    ----------
+    subject : str
+        The path to the subject's data.
+    output_path : str, optional
+        The output path for storing the preprocessed images and results.
+
+    Attributes
+    ----------
+    subject : str
+        The path to the subject's data.
+    output_path : str
+        The output path for storing the preprocessed images and results.
+    """
+
+    def __init__(self, subject: str, output_path: str = "") -> None:
+        self.subject = subject
+        self.output_path = output_path
+
+    def preprocess_image(
+        self,
+        subj: str,
+        method: str = "tv",
+        params: dict = {"weight": 3, "channel_axis": -1},
+    ) -> None:
+        """
+        Preprocesses the input image by applying background stripping,
+        bias field correction, and denoising.
+
+        Parameters
+        ----------
+        subj : str
+            The path to the input image.
+        method : str, optional
+            The denoising method to use. Defaults to "tv".
+        params : dict, optional
+            Additional parameters for the denoising method. Defaults to {"weight": 3, "channel_axis": -1}.
+        """
+        self.header, self.raw, self.affine = read_nifti_file(
+            src=subj, return_affine=True
+        )
+        self.no_bg, self.head_mask = background_strip(src=self.raw)
+        self.bias = bias_field_correction(
+            src=self.no_bg, head_mask=self.head_mask
+        )
+        self.denoised = denoise_method(src=self.bias, method=method, **params)
+
+        self.filename = self.subject.split("/")[-1]
+        self.subject_id = self.filename.split("_")[0]
+
+        if self.output_path == "":
+            if self.subject.startswith(str(os.sep)):
+                base_path = os.path.join(
+                    os.sep, *self.subject.split(str(os.sep))[:-1]
+                )
+                self.output_path = base_path
+            else:
+                base_path = os.path.join(*self.subject.split(str(os.sep))[:-1])
+                self.output_path = base_path
+        else:
+            self.output_path = os.path.join(self.output_path, self.subject_id)
+
+    def save_preprocessed_images(self, images: list[dict]) -> list[str]:
+        """
+        Saves the preprocessed images to the output path.
+
+        Parameters
+        ----------
+        images : list[dict]
+            The list of preprocessed images as dictionaries with keys "image" and "suffix".
+
+        Returns
+        -------
+        list[str]
+            The list of paths to the saved preprocessed images.
+        """
+        paths = []
+        for image in images:
+            img, suffix = image["image"], image["suffix"]
+            prep_subj = save(
+                src=img,
+                filename=self.filename,
+                header=self.header,
+                affine=self.affine,
+                suffix=suffix,
+                filepath=self.output_path,
+            )
+            paths.append(prep_subj)
+        return paths
+
+    @staticmethod
+    def convert_mgz_to_nii(output_dir, subject_id, session=None):
+        """
+        Converts the MGZ files to NIfTI format.
+
+        Parameters
+        ----------
+        output_dir : str
+            The output directory.
+        subject_id : str
+            The subject ID.
+        session : str, optional
+            The session ID. Defaults to None.
+        """
+        mri_dir = os.path.join(output_dir, subject_id, "mri")
+        with os.scandir(mri_dir) as scan:
+            for i in scan:
+                if i.is_file() and i.name.endswith(".mgz"):
+                    mgz2nii(
+                        mgz_path=i.path,
+                        output_path=i.path.split(f"/{i.name}")[0],
+                    )
+                    os.remove(i.path)
+
+    @staticmethod
+    def run_fastsurfer(
+        fastsurfer_script_path,
+        subject_dir,
+        output_dir,
+        t1w_file,
+        derivatives_dir,
+        fs_license_dir,
+        fs_license_name: str = "license.txt",
+    ):
+        """
+        Runs the FastSurfer pipeline.
+
+        Parameters
+        ----------
+        fastsurfer_script_path : str
+            The path to the FastSurfer script.
+        subject_dir : str
+            The subject directory.
+        output_dir : str
+            The output directory.
+        t1w_file : str
+            The T1-weighted image file.
+        derivatives_dir : str
+            The derivatives directory.
+        fs_license_dir : str
+            The FreeSurfer license directory.
+        fs_license_name : str, optional
+            The FreeSurfer license name. Defaults to "license.txt".
+        """
+        command = [
+            "bash",
+            fastsurfer_script_path,
+            "--subject_dir",
+            subject_dir,
+            "--output_dir",
+            output_dir,
+            "--fs_license_dir",
+            fs_license_dir,
+            "--fs_license_name",
+            fs_license_name,
+            "--t1w_file",
+            t1w_file,
+            "--subject_id",
+            derivatives_dir,
+        ]
+        subprocess.run(command)
+
+    def run(self):
+        """
+        Runs the FINEPrep pipeline.
+        """
+        self.preprocess_image(subj=self.subject)
+        images = [
+            {"image": self.head_mask, "suffix": "HeadMask"},
+            {"image": self.no_bg, "suffix": "NoBackground"},
+            {"image": self.bias, "suffix": "BiasFieldCorrected"},
+            {"image": self.denoised, "suffix": "Denoised"},
+        ]
+        paths = self.save_preprocessed_images(images)
+
+        splittedpath = paths[-1].split("/")
+        filename = splittedpath.pop()
+        session = filename.split("_")[1]
+        session = session.split("-")[-1]
+        derivatives = "fs_" + str(session)
+        filepath = os.path.join(os.sep, *splittedpath)
+
+        if os.path.exists("fastsurfer.sh"):
+            fastsurfer_script_path = "./fastsurfer.sh"
+            print(fastsurfer_script_path)
+        else:
+            ROOT_DIR = os.path.dirname(
+                os.path.dirname(os.path.abspath(__file__))
+            )
+            fastsurfer_script_path = os.path.join(ROOT_DIR, "fastsurfer.sh")
+            print(fastsurfer_script_path)
+
+        if os.path.exists("FreeSurfer_license.txt"):
+            fs_license_dir = "./"
+            print(fs_license_dir)
+        else:
+            ROOT_DIR = os.path.dirname(
+                os.path.dirname(os.path.abspath(__file__))
+            )
+            fs_license_dir = ROOT_DIR
+            print(fs_license_dir)
+
+        self.run_fastsurfer(
+            fastsurfer_script_path=fastsurfer_script_path,
+            subject_dir=filepath,
+            output_dir=self.output_path,
+            t1w_file=filename,
+            derivatives_dir=derivatives,
+            fs_license_name="FreeSurfer_license.txt",
+            fs_license_dir=fs_license_dir,
+        )
+
+        atlas_dir = os.path.join(
+            self.output_path,
+            derivatives,
+            "mri",
+        )
+        atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+        hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
+
+        for _roi in ["Hippocampus", "entorhinal"]:
+            for hemisphere in ["left", "right", "both"]:
+                roi, *_ = segment_roi(
+                    src=atlas, structure=_roi, hemisphere=hemisphere
+                )
+                save(
+                    src=roi,
+                    filename=(_roi + ".nii.gz"),
+                    header=hdr,
+                    affine=self.affine,
+                    suffix=hemisphere,
+                    filepath=atlas_dir,
+                )
+
+        # self.convert_mgz_to_nii(
+        #     output_dir=self.output_path, subject_id=derivatives
+        # )
+
+
+if __name__ == "__main__":
+    subject = get_subject(sub="30964")
+    output_path = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/"
+        + "finep_alzheimer/notebooks/data/output"
+    )
+    prep = FINEPrep(subject=subject, output_path=output_path)
+
+    prep.run()

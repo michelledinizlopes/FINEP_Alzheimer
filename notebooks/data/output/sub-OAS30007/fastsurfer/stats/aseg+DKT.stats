@@ -1,0 +1,155 @@
+# Title Segmentation Statistics
+#
+# generating_program segstats.py
+# cmdline /fastsurfer/FastSurferCNN/segstats.py --segfile /output/fastsurfer/mri/aparc.DKTatlas+aseg.deep.mgz --segstatsfile /output/fastsurfer/stats/aseg+DKT.stats --normfile /output/fastsurfer/mri/orig_nu.mgz --allow_root --empty --excludeid 0 --ids 2 4 5 7 8 10 11 12 13 14 15 16 17 18 24 26 28 31 41 43 44 46 47 49 50 51 52 53 54 58 60 63 77 251 252 253 254 255 1002 1003 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1034 1035 2002 2003 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028 2029 2030 2031 2034 2035 --lut /fastsurfer/FastSurferCNN/config/FreeSurferColorLUT.txt --threads 1
+# sysname  Linux
+# hostname 561673d5bec7
+# machine  x86_64
+# user       UNKNOWN
+# anatomy_type volume
+#
+# SegVolFile /output/fastsurfer/mri/aparc.DKTatlas+aseg.deep.mgz
+# SegVolFileTimestamp 2023/07/12 15:58:56
+# ColorTable /fastsurfer/FastSurferCNN/config/FreeSurferColorLUT.txt
+# ColorTableTimestamp 2023/06/02 08:37:07
+# PVVolFile /output/fastsurfer/mri/orig_nu.mgz
+# PVVolFileTimestamp 2023/07/12 15:59:19
+# Excluding Unknown
+# ExcludeSegId 0
+# compatibility with freesurfer's mri_segstats: fixed
+#
+# Only reporting non-empty segmentations
+# VoxelVolume_mm3 1.0
+# TableCol  1 ColHeader Index
+# TableCol  1 FieldName Index
+# TableCol  1 Units     NA
+# TableCol  2 ColHeader SegId
+# TableCol  2 FieldName Segmentation Id
+# TableCol  2 Units     NA
+# TableCol  3 ColHeader NVoxels
+# TableCol  3 FieldName Number of Voxels
+# TableCol  3 Units     NA
+# TableCol  4 ColHeader Volume_mm3
+# TableCol  4 FieldName Volume
+# TableCol  4 Units     mm^3
+# TableCol  5 ColHeader StructName
+# TableCol  5 FieldName Structure Name
+# TableCol  5 Units     NA
+# TableCol  6 ColHeader normMean
+# TableCol  6 FieldName Intensity normMean
+# TableCol  6 Units     MR
+# TableCol  7 ColHeader normStdDev
+# TableCol  7 FieldName Intensity normStdDev
+# TableCol  7 Units     MR
+# TableCol  8 ColHeader normMin
+# TableCol  8 FieldName Intensity normMin
+# TableCol  8 Units     MR
+# TableCol  9 ColHeader normMax
+# TableCol  9 FieldName Intensity normMax
+# TableCol  9 Units     MR
+# TableCol  10 ColHeader normRange
+# TableCol  10 FieldName Intensity normRange
+# TableCol  10 Units     MR
+# NRows 100
+# NTableCols 10
+# ColHeaders  Index SegId NVoxels Volume_mm3 StructName normMean normStdDev normMin normMax normRange
+ 1    2 201732 208223.449 Left-Cerebral-White-Matter      102.5045 10.6951  7.0000 136.0000 129.0000
+ 2    4  18883  19202.056 Left-Lateral-Ventricle           12.0543 11.8859  0.0000  70.0000  70.0000
+ 3    5   1437   1439.340 Left-Inf-Lat-Vent                28.1434 18.1513  0.0000  78.0000  78.0000
+ 4    7  12417  12912.101 Left-Cerebellum-White-Matter    102.1334 10.2644 45.0000 134.0000  89.0000
+ 5    8  51280  49652.897 Left-Cerebellum-Cortex           70.8140 14.3139  0.0000 113.0000 113.0000
+ 6   10   6112   5921.013 Left-Thalamus                    83.8505 10.9535 36.0000 109.0000  73.0000
+ 7   11   3507   3439.753 Left-Caudate                     75.6952 10.5908 39.0000 105.0000  66.0000
+ 8   12   4244   4145.816 Left-Putamen                     87.1878  8.0318 46.0000 111.0000  65.0000
+ 9   13   2058   2074.951 Left-Pallidum                   102.9281  9.4627 38.0000 128.0000  90.0000
+10   14   2149   2201.159 3rd-Ventricle                    19.0731 12.9429  0.0000  68.0000  68.0000
+11   15   1534   1703.059 4th-Ventricle                    29.8409 14.2419  0.0000  71.0000  71.0000
+12   16  20511  20346.925 Brain-Stem                       97.8559 12.7265 13.0000 132.0000 119.0000
+13   17   3754   3564.383 Left-Hippocampus                 69.5405 12.8744 10.0000 108.0000  98.0000
+14   18   1372   1376.151 Left-Amygdala                    76.7041  9.7591 21.0000 104.0000  83.0000
+15   24   1723   1652.991 CSF                              28.9147 13.1833  1.0000  83.0000  82.0000
+16   26    515    507.074 Left-Accumbens-area              78.9689  7.3859 33.0000  95.0000  62.0000
+17   28   3776   3667.393 Left-VentralDC                   97.5379 15.0083 40.0000 132.0000  92.0000
+18   31   1031    974.438 Left-choroid-plexus              39.8477 13.9803 11.0000  79.0000  68.0000
+19   41 202198 208714.117 Right-Cerebral-White-Matter     101.1282 10.1562 18.0000 131.0000 113.0000
+20   43  18571  18794.777 Right-Lateral-Ventricle          12.6546 12.1407  0.0000  69.0000  69.0000
+21   44    725    798.304 Right-Inf-Lat-Vent               34.3062 14.6286  0.0000  72.0000  72.0000
+22   46  12456  12788.849 Right-Cerebellum-White-Matter   102.6458  9.6950 49.0000 129.0000  80.0000
+23   47  50728  49150.702 Right-Cerebellum-Cortex          72.7185 13.3554  0.0000 110.0000 110.0000
+24   49   6607   6357.804 Right-Thalamus                   81.2295 11.2603 25.0000 108.0000  83.0000
+25   50   3542   3489.748 Right-Caudate                    75.1276 10.6746 35.0000  96.0000  61.0000
+26   51   4127   4080.073 Right-Putamen                    84.5573  6.5921 42.0000 105.0000  63.0000
+27   52   2018   2003.350 Right-Pallidum                  100.2934 10.2829 29.0000 122.0000  93.0000
+28   53   4365   4283.979 Right-Hippocampus                70.0891 10.3685 15.0000  99.0000  84.0000
+29   54   1808   1815.692 Right-Amygdala                   73.5520  9.0974 21.0000 100.0000  79.0000
+30   58    575    592.100 Right-Accumbens-area             75.8522  5.6852 42.0000  91.0000  49.0000
+31   60   3649   3544.261 Right-VentralDC                  95.3598 15.1582 32.0000 132.0000 100.0000
+32   63   1212   1141.685 Right-choroid-plexus             41.1823 12.2914 10.0000  79.0000  69.0000
+33   77   3766   3648.233 WM-hypointensities               66.9209 12.2548 34.0000  97.0000  63.0000
+34  251      0      0.000 CC_Posterior                      0.0000  0.0000  0.0000   0.0000   0.0000
+35  252      0      0.000 CC_Mid_Posterior                  0.0000  0.0000  0.0000   0.0000   0.0000
+36  253      0      0.000 CC_Central                        0.0000  0.0000  0.0000   0.0000   0.0000
+37  254      0      0.000 CC_Mid_Anterior                   0.0000  0.0000  0.0000   0.0000   0.0000
+38  255      0      0.000 CC_Anterior                       0.0000  0.0000  0.0000   0.0000   0.0000
+39 1002   2820   2763.078 ctx-lh-caudalanteriorcingulate   63.7348 10.8044 34.0000  89.0000  55.0000
+40 1003   5414   5137.572 ctx-lh-caudalmiddlefrontal       65.8652 10.8930 30.0000  92.0000  62.0000
+41 1005   4047   3666.473 ctx-lh-cuneus                    69.3220 12.0516 37.0000  95.0000  58.0000
+42 1006   1982   1779.068 ctx-lh-entorhinal                65.3638 10.4180 33.0000  99.0000  66.0000
+43 1007   7574   7058.507 ctx-lh-fusiform                  67.7070 10.0704 37.0000  93.0000  56.0000
+44 1008  10506  10092.822 ctx-lh-inferiorparietal          64.2005 10.4168 33.0000  91.0000  58.0000
+45 1009  13317  12816.192 ctx-lh-inferiortemporal          64.4534 10.5501 30.0000 102.0000  72.0000
+46 1010   2436   2290.508 ctx-lh-isthmuscingulate          66.6457 10.7760 37.0000 100.0000  63.0000
+47 1011  11005  10408.231 ctx-lh-lateraloccipital          68.6221 11.3184 33.0000  96.0000  63.0000
+48 1012   8241   7562.421 ctx-lh-lateralorbitofrontal      68.0058 11.7789 31.0000 100.0000  69.0000
+49 1013   5585   5153.040 ctx-lh-lingual                   69.7710 11.9125 36.0000  98.0000  62.0000
+50 1014   4639   4461.890 ctx-lh-medialorbitofrontal       65.9366 11.1514 27.0000 101.0000  74.0000
+51 1015  11188  10627.212 ctx-lh-middletemporal            66.7758 10.0413 37.0000  98.0000  61.0000
+52 1016   2575   2395.085 ctx-lh-parahippocampal           66.5883 11.5221 30.0000  97.0000  67.0000
+53 1017   3820   3554.810 ctx-lh-paracentral               74.3115 13.2606 37.0000 101.0000  64.0000
+54 1018   4381   4178.287 ctx-lh-parsopercularis           66.9760 11.4749 35.0000  93.0000  58.0000
+55 1019   2326   2163.474 ctx-lh-parsorbitalis             65.9437 11.2134 35.0000  92.0000  57.0000
+56 1020   4509   4256.582 ctx-lh-parstriangularis          66.4877 11.1523 35.0000  95.0000  60.0000
+57 1021   1576   1279.661 ctx-lh-pericalcarine             73.3972 13.3727 40.0000 103.0000  63.0000
+58 1022   8553   7767.107 ctx-lh-postcentral               68.9263 12.5214 33.0000  99.0000  66.0000
+59 1023   3051   2918.427 ctx-lh-posteriorcingulate        66.1177 10.9770 35.0000  97.0000  62.0000
+60 1024  10632   9805.599 ctx-lh-precentral                71.8331 13.3811 34.0000 105.0000  71.0000
+61 1025   8480   8162.085 ctx-lh-precuneus                 67.8853 11.0054 36.0000  96.0000  60.0000
+62 1026   3752   3758.441 ctx-lh-rostralanteriorcingulate  63.5432  9.8022 32.0000 102.0000  70.0000
+63 1027  10061   9707.567 ctx-lh-rostralmiddlefrontal      63.9850 10.5770 35.0000  94.0000  59.0000
+64 1028  22414  21718.004 ctx-lh-superiorfrontal           65.9328 11.4045 33.0000  96.0000  63.0000
+65 1029   8827   8324.767 ctx-lh-superiorparietal          67.7893 12.1481 36.0000  99.0000  63.0000
+66 1030  16857  15663.275 ctx-lh-superiortemporal          67.0564 11.8237 29.0000 101.0000  72.0000
+67 1031   9145   8749.165 ctx-lh-supramarginal             64.0120 10.5586 32.0000  92.0000  60.0000
+68 1034   1328   1201.868 ctx-lh-transversetemporal        74.2801 12.8769 39.0000 102.0000  63.0000
+69 1035   6468   6392.667 ctx-lh-insula                    66.8558 10.8804 34.0000  96.0000  62.0000
+70 2002   2433   2374.976 ctx-rh-caudalanteriorcingulate   63.1813 10.7674 31.0000 100.0000  69.0000
+71 2003   6539   6208.253 ctx-rh-caudalmiddlefrontal       67.1020 11.1592 35.0000  95.0000  60.0000
+72 2005   3495   3215.792 ctx-rh-cuneus                    70.1225 11.2866 40.0000  94.0000  54.0000
+73 2006   2128   1955.050 ctx-rh-entorhinal                69.7946  8.9110 37.0000  93.0000  56.0000
+74 2007   8547   8093.954 ctx-rh-fusiform                  68.3358  9.5905 31.0000  96.0000  65.0000
+75 2008  12152  11582.829 ctx-rh-inferiorparietal          65.6796  9.7736 36.0000  92.0000  56.0000
+76 2009  12671  12344.895 ctx-rh-inferiortemporal          66.0645  9.8759 26.0000  98.0000  72.0000
+77 2010   2415   2247.479 ctx-rh-isthmuscingulate          68.2865 10.8856 35.0000  98.0000  63.0000
+78 2011  12112  11513.623 ctx-rh-lateraloccipital          69.4606 10.6001 31.0000  96.0000  65.0000
+79 2012   8305   7688.660 ctx-rh-lateralorbitofrontal      63.9346 10.7238 33.0000  99.0000  66.0000
+80 2013   6243   5685.231 ctx-rh-lingual                   71.5251 11.2761 32.0000  98.0000  66.0000
+81 2014   4309   4173.486 ctx-rh-medialorbitofrontal       63.6182 10.5649 33.0000  98.0000  65.0000
+82 2015  12174  11288.401 ctx-rh-middletemporal            65.6831 10.1022 36.0000  94.0000  58.0000
+83 2016   2299   2121.471 ctx-rh-parahippocampal           67.6733  9.9325 31.0000  94.0000  63.0000
+84 2017   3876   3656.009 ctx-rh-paracentral               75.1863 12.7877 41.0000 104.0000  63.0000
+85 2018   5010   4869.494 ctx-rh-parsopercularis           65.1719 10.3687 35.0000  91.0000  56.0000
+86 2019   2314   2112.666 ctx-rh-parsorbitalis             64.1906 10.7037 33.0000  96.0000  63.0000
+87 2020   3264   3086.960 ctx-rh-parstriangularis          63.7243 10.5875 32.0000  90.0000  58.0000
+88 2021   1803   1566.636 ctx-rh-pericalcarine             73.2867 11.2813 43.0000  98.0000  55.0000
+89 2022   8007   7247.475 ctx-rh-postcentral               71.1975 12.4232 37.0000  98.0000  61.0000
+90 2023   2889   2790.421 ctx-rh-posteriorcingulate        67.3409 10.1806 37.0000  92.0000  55.0000
+91 2024  10398   9612.860 ctx-rh-precentral                72.0560 12.6025 36.0000 100.0000  64.0000
+92 2025   9862   9595.512 ctx-rh-precuneus                 68.5718 10.4272 39.0000  94.0000  55.0000
+93 2026   2595   2540.148 ctx-rh-rostralanteriorcingulate  63.4100 10.0786 31.0000 103.0000  72.0000
+94 2027   8807   8590.884 ctx-rh-rostralmiddlefrontal      63.0449 10.7476 33.0000  92.0000  59.0000
+95 2028  26077  25357.188 ctx-rh-superiorfrontal           66.0166 11.1434 33.0000  96.0000  63.0000
+96 2029   9439   8968.418 ctx-rh-superiorparietal          68.5316 11.7685 37.0000  98.0000  61.0000
+97 2030  16625  15416.969 ctx-rh-superiortemporal          67.8729 11.3196 35.0000  97.0000  62.0000
+98 2031   8873   8453.705 ctx-rh-supramarginal             67.5803 10.5806 32.0000  96.0000  64.0000
+99 2034    809    757.734 ctx-rh-transversetemporal        70.0544 12.0486 40.0000  99.0000  59.0000
+100 2035   6220   6164.906 ctx-rh-insula                    63.6627  9.7933 29.0000  89.0000  60.0000
