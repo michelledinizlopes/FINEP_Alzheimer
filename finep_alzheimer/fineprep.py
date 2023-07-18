@@ -1,5 +1,6 @@
 import os
 import subprocess
+from typing import Literal
 
 from finep_alzheimer.background_strip import background_strip
 from finep_alzheimer.bias_correction import bias_field_correction
@@ -28,9 +29,15 @@ class FINEPrep:
         The output path for storing the preprocessed images and results.
     """
 
-    def __init__(self, subject: str, output_path: str = "") -> None:
+    def __init__(
+        self,
+        subject: str,
+        output_path: str = "",
+        device_type: Literal["cpu", "gpu"] = "cpu",
+    ) -> None:
         self.subject = subject
         self.output_path = output_path
+        self.device_type = device_type
 
     def preprocess_image(
         self,
@@ -195,15 +202,34 @@ class FINEPrep:
         derivatives = "fs_" + str(session)
         filepath = os.path.join(os.sep, *splittedpath)
 
-        if os.path.exists("fastsurfer.sh"):
-            fastsurfer_script_path = "./fastsurfer.sh"
-            print(fastsurfer_script_path)
+        if self.device_type == "gpu":
+            if os.path.exists("fastsurfer_gpu.sh"):
+                fastsurfer_script_path = "./fastsurfer_gpu.sh"
+                print(fastsurfer_script_path)
+            else:
+                ROOT_DIR = os.path.dirname(
+                    os.path.dirname(os.path.abspath(__file__))
+                )
+                fastsurfer_script_path = os.path.join(
+                    ROOT_DIR, "fastsurfer_gpu.sh"
+                )
+                print(fastsurfer_script_path)
+        elif self.device_type == "cpu":
+            if os.path.exists("fastsurfer.sh"):
+                fastsurfer_script_path = "./fastsurfer.sh"
+                print(fastsurfer_script_path)
+            else:
+                ROOT_DIR = os.path.dirname(
+                    os.path.dirname(os.path.abspath(__file__))
+                )
+                fastsurfer_script_path = os.path.join(
+                    ROOT_DIR, "fastsurfer.sh"
+                )
+                print(fastsurfer_script_path)
         else:
-            ROOT_DIR = os.path.dirname(
-                os.path.dirname(os.path.abspath(__file__))
+            raise ValueError(
+                "device_type paramter must be one of ['cpu', 'gpu']"
             )
-            fastsurfer_script_path = os.path.join(ROOT_DIR, "fastsurfer.sh")
-            print(fastsurfer_script_path)
 
         if os.path.exists("FreeSurfer_license.txt"):
             fs_license_dir = "./"
@@ -253,7 +279,7 @@ class FINEPrep:
 
 
 if __name__ == "__main__":
-    subject = get_subject(sub="30964")
+    subject = get_subject(sub="30939")
     output_path = (
         "/home/andre/gitworkspace/ENACOM/FINEP/"
         + "finep_alzheimer/notebooks/data/output"
