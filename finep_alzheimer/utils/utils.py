@@ -1,0 +1,247 @@
+import os
+from copy import deepcopy
+from typing import Literal, Union
+
+import cv2
+import numpy as np
+import SimpleITK as sitk
+
+
+def sitk_to_ndarray(src: sitk.Image) -> np.ndarray:
+    """
+    Converts a SimpleITK Image to a NumPy array.
+
+    Parameters
+    ----------
+    src : sitk.Image
+        The input SimpleITK Image.
+
+    Returns
+    -------
+    np.ndarray
+        The converted NumPy array.
+    """
+    img = sitk.GetArrayFromImage(src)
+    print("min: ", img.min(), "max: ", img.max())
+    return img
+
+
+def ndarray_to_sitk(
+    src: Union[np.ndarray, sitk.Image], dtype=sitk.sitkFloat32
+) -> tuple[sitk.Image, sitk.Image]:
+    """
+    Converts a NumPy array or SimpleITK Image to SimpleITK Image.
+
+    Parameters
+    ----------
+    src : Union[np.ndarray, sitk.Image]
+        The input NumPy array or SimpleITK Image.
+    dtype : int or sitk.PixelIDValueEnum, optional
+        The desired pixel type of the output image.
+        Defaults to sitk.sitkFloat32.
+
+    Returns
+    -------
+    tuple[sitk.Image, sitk.Image]
+        A tuple of the input image and the converted image.
+
+    Raises
+    ------
+    ValueError
+        If the src image is not of types numpy.ndarray or SimpleITK.Image.
+    """
+    if isinstance(src, np.ndarray):
+        input_img = sitk.GetImageFromArray(src)
+        converted = sitk.Cast(input_img, dtype)
+    elif isinstance(src, sitk.Image):
+        input_img = deepcopy(src)
+        converted = sitk.Cast(src, dtype)
+    else:
+        raise ValueError(
+            "The src image must be of types numpy.ndarray or"
+            + "SimpleITK.Image "
+        )
+    return input_img, converted
+
+
+def normalize_neg1_to_1_float32(src: np.ndarray) -> np.ndarray:
+    """
+    Normalizes a NumPy array with values ranging from min to max to
+    the range -1 to 1.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input NumPy array.
+
+    Returns
+    -------
+    np.ndarray
+        The normalized NumPy array with values in the range -1 to 1.
+    """
+    min_value = np.min(src)
+    max_value = np.max(src)
+
+    normalized_array = 2 * (src - min_value) / (max_value - min_value) - 1
+
+    return normalized_array.astype(np.float32)
+
+
+def normalize_0_255_uint8(src: np.ndarray) -> np.ndarray:
+    """
+    Normalizes a NumPy array with values ranging from min to max
+    to the range 0 to 255.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input NumPy array.
+
+    Returns
+    -------
+    np.ndarray
+        The normalized NumPy array with values in the range 0 to 255.
+    """
+    res = cv2.normalize(
+        src,
+        None,
+        alpha=0,
+        beta=255,
+        norm_type=cv2.NORM_MINMAX,
+        dtype=cv2.CV_32F,
+    )
+    res = res.astype(np.uint8)
+    return res
+
+
+def rotate_slice(
+    src: np.ndarray, angle: float = 180, scale: float = 1.0
+) -> np.ndarray:
+    """
+    Rotates a 2D NumPy array.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input 2D NumPy array.
+    angle : float, optional
+        The rotation angle in degrees. Defaults to 180.
+    scale : float, optional
+        The scaling factor. Defaults to 1.0.
+
+    Returns
+    -------
+    np.ndarray
+        The rotated NumPy array.
+    """
+    (h, w) = src.shape[:2]
+    center = (w // 2, h // 2)
+    M = cv2.getRotationMatrix2D(center=center, angle=angle, scale=scale)
+    rotated = cv2.warpAffine(src=src, M=M, dsize=(w, h))
+
+    return rotated
+
+
+def add_suffix_to_filename(filename: str, suffix: str) -> str:
+    """
+    Takes a NIfTI filename and appends a suffix.
+
+    Parameters
+    ----------
+    filename : str
+        The NIfTI filename.
+    suffix : str
+        The suffix to append.
+
+    Returns
+    -------
+    str
+        The filename after appending the suffix.
+
+    Raises
+    ------
+    RuntimeError
+        If the filename has an unknown extension.
+    """
+    if filename.endswith(".nii"):
+        result = filename.replace(".nii", f"_{suffix}.nii")
+        return result
+    elif filename.endswith(".nii.gz"):
+        result = filename.replace(".nii.gz", f"_{suffix}.nii.gz")
+        return result
+    else:
+        raise RuntimeError("filename with unknown extension")
+
+
+def get_subject(
+    sub: Literal["30035", "30089", "30939", "30959", "30964"] = "30035",
+) -> str:
+    return {
+        "30035": (
+            "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+            + "dataset_oasis3_selected/sub-OAS30035/ses-d2218/"
+            + "anat/sub-OAS30035_ses-d2218_run-02_T1w.nii.gz"
+        ),
+        "30089": (
+            "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+            + "dataset_oasis3_selected/sub-OAS30899/ses-d1616/"
+            + "anat/sub-OAS30899_ses-d1616_T1w.nii.gz"
+        ),
+        "30939": (
+            "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+            + "dataset_oasis3_selected/sub-OAS30939/ses-d0483/"
+            + "anat/sub-OAS30939_ses-d0483_T1w.nii.gz"
+        ),
+        "30959": (
+            "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+            + "dataset_oasis3_selected/sub-OAS30959/ses-d4632/"
+            + "anat/sub-OAS30959_sess-d4632_T1w.nii.gz"
+        ),
+        "30964": (
+            "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+            + "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
+            + "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
+        ),
+    }[sub]
+
+
+if __name__ == "__main__":
+    import nibabel as nib
+
+    # import the BrainExtractor class
+    from brainextractor import BrainExtractor
+
+    output = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/"
+        + "finep_alzheimer/notebooks/data/output/thresh"
+    )
+    bias = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+        + "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
+        + "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
+    )
+    raw = get_subject(sub="30035")
+    raw_name = raw.split("/")[-1]
+    bias_name = bias.split("/")[-1]
+
+    # read in the image file first
+    input_img = nib.load(bias)
+
+    # create a BrainExtractor object using the input_img as input
+    # we just use the default arguments here, but look at the
+    # BrainExtractor class in the code for the full argument list
+    bet = BrainExtractor(img=input_img)
+
+    # run the brain extraction
+    # this will by default run for 1000 iterations
+    # I recommend looking at the run method to see how it works
+    bet.run(iterations=5000)
+
+    # save the computed mask out to file
+    bet.save_mask(
+        os.path.join(
+            output,
+            "5000",
+            "raw.nii.gz",
+        )
+    )

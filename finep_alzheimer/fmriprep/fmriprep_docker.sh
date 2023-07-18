@@ -7,7 +7,7 @@ get_utc_datetime() {
 }
 
 #User inputs:
-bids_root_dir=$HOME/gitworkspace/ENACOM/FINEP/DATASETS/dataset_oasis3_selected/sub-OAS30899/ses-d0072
+bids_root_dir=$HOME/gitworkspace/ENACOM/FINEP/DATASETS/dataset_oasis3_selected/sub-OAS30899/ses-d1616
 logs_root_dir=$HOME/gitworkspace/ENACOM/FINEP/logs
 export FS_LICENSE=$HOME/gitworkspace/ENACOM/FINEP/fMRIPrep/license.txt
 subj=OAS30899
@@ -64,6 +64,7 @@ docker run -it --rm --name fmriprep_container \
 	participant \
 	-w /work \
 	--skip-bids-validation \
+	--fs-no-reconall \
 	--fs-license-file /data/license.txt \
 	--anat-only \
 	--mem_mb $mem_mb \
