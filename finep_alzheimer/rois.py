@@ -10,9 +10,9 @@ def save_statistics(
     structure: str,
     hemisphere: str,
     volume: float,
-    width: float,
-    length: float,
-    height: float,
+    width: int,
+    length: int,
+    height: int,
     surface_area: float,
 ) -> None:
     """
@@ -26,11 +26,11 @@ def save_statistics(
         The hemisphere of the segmented structure.
     volume : float
         The volume of the segmented region.
-    width : float
+    width : int
         The width of the bounding box.
-    length : float
+    length : int
         The length of the bounding box.
-    height : float
+    height : int
         The height of the bounding box.
     surface_area : float
         The surface area of the segmented region.
@@ -40,7 +40,6 @@ def save_statistics(
     NotImplementedError
         If the function is not implemented yet.
     """
-    raise NotImplementedError("The function is not implemented yet")
 
 
 def calculate_roi_properties(
@@ -49,6 +48,7 @@ def calculate_roi_properties(
     faces: np.ndarray,
     structure: str,
     hemisphere: str,
+    voxel_spacing: tuple[int, int, int] = (1, 1, 1),
 ) -> tuple[float, int, int, int, float]:
     """
     Calculates the properties of the segmented region.
@@ -65,6 +65,8 @@ def calculate_roi_properties(
         The name of the segmented structure.
     hemisphere : str
         The hemisphere of the segmented structure.
+    voxel_spacing: tuple(int, int, int)
+        The voxel's spacing in x, y and z coordinates
 
     Returns
     -------
@@ -72,7 +74,7 @@ def calculate_roi_properties(
         The volume, width, length, height, and surface area of the segmented region.
     """
     # Calculate volume
-    volume = np.sum(roi)
+    volume = np.sum(roi) * np.prod(voxel_spacing)
 
     # Calculate bounding box dimensions
     min_coord = np.min(np.where(roi), axis=1)

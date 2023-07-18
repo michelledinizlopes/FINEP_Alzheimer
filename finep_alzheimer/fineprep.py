@@ -7,7 +7,7 @@ from finep_alzheimer.bias_correction import bias_field_correction
 from finep_alzheimer.rois import segment_roi
 from finep_alzheimer.utils.denoise import denoise_method
 from finep_alzheimer.utils.nifti import mgz2nii, read_nifti_file, save
-from finep_alzheimer.utils.utils import get_subject
+from finep_alzheimer.utils.utils import get_match_csv_line, get_subject
 
 
 class FINEPrep:
@@ -259,11 +259,31 @@ class FINEPrep:
         atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
         hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
 
+        data = dict()
         for _roi in ["Hippocampus", "entorhinal"]:
-            for hemisphere in ["left", "right", "both"]:
-                roi, *_ = segment_roi(
+            for hemisphere in ["left", "right"]:
+                (
+                    roi,
+                    verts,
+                    faces,
+                    normals,
+                    values,
+                    volume,
+                    width,
+                    length,
+                    height,
+                    surface_area,
+                ) = segment_roi(
                     src=atlas, structure=_roi, hemisphere=hemisphere
                 )
+                portion_data = {
+                    f"{_roi[:3].lower()}_vol_{hemisphere[0]}": volume,
+                    f"{_roi[:3].lower()}_wid_{hemisphere[0]}": width,
+                    f"{_roi[:3].lower()}_len_{hemisphere[0]}": length,
+                    f"{_roi[:3].lower()}_hei_{hemisphere[0]}": height,
+                    f"{_roi[:3].lower()}_area_{hemisphere[0]}": surface_area,
+                }
+                data.update(portion_data)
                 save(
                     src=roi,
                     filename=(_roi + ".nii.gz"),
@@ -272,7 +292,10 @@ class FINEPrep:
                     suffix=hemisphere,
                     filepath=atlas_dir,
                 )
-
+        row = get_match_csv_line()
+        data.update(
+            {"Age": row["Age"], "Gender": row["Gender"], "AD": row["dx1"]}
+        )
         # self.convert_mgz_to_nii(
         #     output_dir=self.output_path, subject_id=derivatives
         # )

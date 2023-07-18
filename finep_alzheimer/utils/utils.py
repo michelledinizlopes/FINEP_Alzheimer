@@ -4,6 +4,7 @@ from typing import Literal, Union
 
 import cv2
 import numpy as np
+import pandas as pd
 import SimpleITK as sitk
 
 
@@ -173,6 +174,29 @@ def add_suffix_to_filename(filename: str, suffix: str) -> str:
         raise RuntimeError("filename with unknown extension")
 
 
+def get_project_root() -> str:
+    current_dir = os.path.abspath(os.path.dirname(__file__))
+    root = os.path.abspath(os.path.join(current_dir, "..", ".."))
+    return root
+
+
+def read_csv_generator():
+    df = pd.read_csv(os.path.join(get_project_root(), "OASIS3_DATA.csv"))
+    for _, row in df.iterrows():
+        yield row
+
+
+def get_match_csv_line(target: str) -> pd.Series:
+    for row in read_csv_generator():
+        if row["MR ID"] == target:
+            return row
+
+
+# def get_match_csv_line(target: str):
+#     df = pd.read_csv(os.path.join(get_project_root(), "OASIS3_DATA.csv"))
+#     return df[df["MR ID"] == target]
+
+
 def get_subject(
     sub: Literal["30035", "30089", "30939", "30959", "30964"] = "30035",
 ) -> str:
@@ -206,42 +230,46 @@ def get_subject(
 
 
 if __name__ == "__main__":
-    import nibabel as nib
+    # import nibabel as nib
 
     # import the BrainExtractor class
-    from brainextractor import BrainExtractor
+    # from brainextractor import BrainExtractor
 
-    output = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/"
-        + "finep_alzheimer/notebooks/data/output/thresh"
-    )
-    bias = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-        + "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
-        + "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
-    )
-    raw = get_subject(sub="30035")
-    raw_name = raw.split("/")[-1]
-    bias_name = bias.split("/")[-1]
+    # output = (
+    #     "/home/andre/gitworkspace/ENACOM/FINEP/"
+    #     + "finep_alzheimer/notebooks/data/output/thresh"
+    # )
+    # bias = (
+    #     "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
+    #     + "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
+    #     + "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
+    # )
+    # raw = get_subject(sub="30035")
+    # raw_name = raw.split("/")[-1]
+    # bias_name = bias.split("/")[-1]
 
     # read in the image file first
-    input_img = nib.load(bias)
+    # input_img = nib.load(bias)
 
     # create a BrainExtractor object using the input_img as input
     # we just use the default arguments here, but look at the
     # BrainExtractor class in the code for the full argument list
-    bet = BrainExtractor(img=input_img)
+    # bet = BrainExtractor(img=input_img)
 
     # run the brain extraction
     # this will by default run for 1000 iterations
     # I recommend looking at the run method to see how it works
-    bet.run(iterations=5000)
+    # bet.run(iterations=5000)
 
     # save the computed mask out to file
-    bet.save_mask(
-        os.path.join(
-            output,
-            "5000",
-            "raw.nii.gz",
-        )
-    )
+    # bet.save_mask(
+    #     os.path.join(
+    #         output,
+    #         "5000",
+    #         "raw.nii.gz",
+    #     )
+    # )
+
+    value = get_match_csv_line(target="OAS30015_MR_d2004")
+    print(value)
+    print(type(value))
