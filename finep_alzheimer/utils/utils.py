@@ -175,21 +175,60 @@ def add_suffix_to_filename(filename: str, suffix: str) -> str:
 
 
 def get_project_root() -> str:
+    """
+    Gets the project's root directory.
+
+    Returns
+    -------
+    str
+        The absolute path to the project's root directory.
+    """
     current_dir = os.path.abspath(os.path.dirname(__file__))
     root = os.path.abspath(os.path.join(current_dir, "..", ".."))
     return root
 
 
 def read_csv_generator():
+    """
+    Generator function to read rows from the CSV file.
+
+    Yields
+    ------
+    pd.Series
+        A row from the CSV file as a pandas Series.
+    """
     df = pd.read_csv(os.path.join(get_project_root(), "OASIS3_DATA.csv"))
     for _, row in df.iterrows():
         yield row
 
 
 def get_match_csv_line(target: str) -> pd.Series:
+    """
+    Finds and returns the matching row from the CSV file based on the target MR ID.
+
+    Parameters
+    ----------
+    target : str
+        The MR ID to match.
+
+    Returns
+    -------
+    pd.Series
+        The matching row from the CSV file as a pandas Series.
+    """
     for row in read_csv_generator():
         if row["MR ID"] == target:
             return row
+
+
+def apply_mask(
+    src: Union[np.ndarray, sitk.Image], mask: Union[np.ndarray, sitk.Image]
+) -> np.ndarray:
+    # Todo: make this function works to sitk.Image and str types too
+    overlay = np.zeros_like(src)
+    overlay[mask > 0] = src[mask > 0]
+
+    return overlay
 
 
 # def get_match_csv_line(target: str):

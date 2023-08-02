@@ -1,45 +1,79 @@
+import csv
+import os
 from typing import Literal
 
 import numpy as np
+import pandas as pd
 from skimage import measure
 
 from finep_alzheimer.utils.labels import label_lookups
+from finep_alzheimer.utils.nifti import read_nifti_file, save
+from finep_alzheimer.utils.utils import get_project_root
 
 
 def save_statistics(
-    structure: str,
-    hemisphere: str,
-    volume: float,
-    width: int,
-    length: int,
-    height: int,
-    surface_area: float,
+    data: dict,
+    filename: str = "statistics_dataset.csv",
+    output_dir: str = get_project_root(),
 ) -> None:
     """
-    Saves the statistics of the segmented region.
+    Saves statistical data to a CSV file.
 
     Parameters
     ----------
-    structure : str
-        The name of the segmented structure.
-    hemisphere : str
-        The hemisphere of the segmented structure.
-    volume : float
-        The volume of the segmented region.
-    width : int
-        The width of the bounding box.
-    length : int
-        The length of the bounding box.
-    height : int
-        The height of the bounding box.
-    surface_area : float
-        The surface area of the segmented region.
+    data : dict
+        The statistical data to be saved. Should contain the following keys:
+        "hip_vol_l", "hip_wid_l", "hip_len_l", "hip_hei_l", "hip_area_l",
+        "hip_vol_r", "hip_wid_r", "hip_len_r", "hip_hei_r", "hip_area_r",
+        "age", "gender", and "AD".
+    filename : str, optional
+        The filename of the CSV file, by default "statistics_dataset.csv".
+    output_dir : str, optional
+        The output directory to save the CSV file, by default the project root.
 
-    Raises
-    ------
-    NotImplementedError
-        If the function is not implemented yet.
+    Returns
+    -------
+    None
+        Nothing is returned, data is saved to the specified CSV file.
     """
+    fields = [
+        "subject",
+        "session",
+        "age",
+        "gender",
+        "hip_vol_l",
+        "hip_wid_l",
+        "hip_len_l",
+        "hip_hei_l",
+        "hip_area_l",
+        "hip_vol_r",
+        "hip_wid_r",
+        "hip_len_r",
+        "hip_hei_r",
+        "hip_area_r",
+        "ent_vol_l",
+        "ent_wid_l",
+        "ent_len_l",
+        "ent_hei_l",
+        "ent_area_l",
+        "ent_vol_r",
+        "ent_wid_r",
+        "ent_len_r",
+        "ent_hei_r",
+        "ent_area_r",
+        "AD",
+    ]
+    if not os.path.exists(os.path.join(output_dir, filename)):
+        empty = pd.DataFrame(columns=fields)
+        empty.to_csv(os.path.join(output_dir, filename), index=False)
+        del empty
+
+    try:
+        with open(os.path.join(output_dir, filename), "a") as file:
+            row_writer = csv.DictWriter(file, fieldnames=fields)
+            row_writer.writerow(data)
+    except Exception as e:
+        print(e)
 
 
 def calculate_roi_properties(
@@ -71,7 +105,8 @@ def calculate_roi_properties(
     Returns
     -------
     tuple[float, int, int, int, float]
-        The volume, width, length, height, and surface area of the segmented region.
+        The volume, width, length, height, and surface area of the
+        segmented region.
     """
     # Calculate volume
     volume = np.sum(roi) * np.prod(voxel_spacing)
@@ -132,11 +167,12 @@ def segment_roi(
     -------
     tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, int, int, int, float]
         A tuple containing the segmented ROI, vertices, faces, normals, values,
-        volume, width, length, height, and surface area of the segmented region.
+        volume, width, length, height, and surface area of the segmentedregion.
     """
     label = label_lookups(structure, hemisphere)
     test_cond = np.in1d(src, label).reshape(src.shape)
     roi = np.where(test_cond, 1, 0)
+    print(roi.max(), roi.min())
     verts, faces, normals, values = measure.marching_cubes(
         volume=roi, level=0, spacing=(1, 1, 1)
     )
@@ -169,16 +205,63 @@ def segment_roi(
     )
 
 
-# def segment_roi(
-#     src: np.ndarray,
-#     structure: str,
-#     hemisphere: Literal["left", "right", "both"],
-# ):
-#     label = label_lookups(structure, hemisphere)
-#     test_cond = np.in1d(src, label).reshape(src.shape)
-#     roi = np.where(test_cond, 1, 0)
-#     verts, faces, normals, values = measure.marching_cubes(
-#         volume=roi, level=0, spacing=(1, 1, 1)
-#     )
+def extract_rois_and_infos(
+    src: np.ndarray,
+    atlas_dir: str,
+    header,
+    affine: np.ndarray = None,
+    hemispheres: list[str] = ["left", "right"],
+    labels: list[str] = ["entorhinal", "Hippocampus", "parahippocampal"],
+):
+    data = dict()
+    for _roi in labels:
+        for hemisphere in hemispheres:
+            try:
+                (
+                    roi,
+                    verts,
+                    faces,
+                    normals,
+                    values,
+                    volume,
+                    width,
+                    length,
+                    height,
+                    surface_area,
+                ) = segment_roi(src=src, structure=_roi, hemisphere=hemisphere)
+                portion_data = {
+                    f"{_roi[:3].lower()}_vol_{hemisphere[0]}": volume,
+                    f"{_roi[:3].lower()}_area_{hemisphere[0]}": surface_area,
+                }
+                data.update(portion_data)
+                # save(
+                #     src=roi,
+                #     filename=("aseg" + _roi + ".nii.gz"),
+                #     header=header,
+                #     affine=affine,
+                #     suffix=hemisphere,
+                #     filepath=atlas_dir,
+                # )
+                print(data)
+            except Exception as e:
+                print(e)
+                continue
 
-#     return roi, verts, faces, normals, values
+
+if __name__ == "__main__":
+    atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+    # atlas_name = "aseg.auto_noCCseg.mgz"
+    atlas_dir = (
+        "/home/andre/gitworkspace/ENACOM/FINEP"
+        "/finep_alzheimer/notebooks/data/output/sub-OAS30035/fs_d2218/mri"
+    )
+    full_path = src = os.path.join(atlas_dir, atlas_name)
+    # hdr, atlas, affine = read_nifti_file(
+    #     src=os.path.join(atlas_dir, atlas_name), return_affine=True
+    # )
+    hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
+    # extract_rois_and_infos(src=atlas, atlas_dir=atlas_dir, header=hdr)
+    import nibabel as nib
+
+    res = nib.freesurfer.io.read_annot(full_path)
+    print(res)
