@@ -48,7 +48,7 @@ def clahe_threshold(src: np.ndarray) -> np.ndarray:
     clahe_slices = [clahe.apply(slice_2d) for slice_2d in img]
 
     # stack = np.stack(clahe_slices, axis=0)
-    stack = np.stack(img, axis=0)
+    stack = np.stack(clahe_slices, axis=0)
 
     return stack
 
@@ -59,10 +59,6 @@ def calc_gaussian_intersection(means, weights, covars, x_axis):
     median_mean_id = [
         i for i in (0, 1, 2) if i not in (max_mean_id, min_mean_id)
     ]
-
-    print(
-        f"\nabaixo: {min_mean_id}\nacima: {max_mean_id}\nmeio: {median_mean_id}"
-    )
 
     interseccao1 = (
         np.argwhere(
@@ -104,8 +100,6 @@ def calc_gaussian_intersection(means, weights, covars, x_axis):
 
     inters1 = x_axis[interseccao1]
     inters2 = x_axis[interseccao2]
-
-    print(f"Intersection: {[inters1, inters2]}")
 
     return inters1, inters2
 

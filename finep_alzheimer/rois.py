@@ -236,7 +236,7 @@ def extract_rois_and_infos(
                 data.update(portion_data)
                 # save(
                 #     src=roi,
-                #     filename=("aseg" + _roi + ".nii.gz"),
+                #     filename=(_roi + ".nii.gz"),
                 #     header=header,
                 #     affine=affine,
                 #     suffix=hemisphere,
@@ -249,19 +249,48 @@ def extract_rois_and_infos(
 
 
 if __name__ == "__main__":
-    atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
-    # atlas_name = "aseg.auto_noCCseg.mgz"
-    atlas_dir = (
-        "/home/andre/gitworkspace/ENACOM/FINEP"
-        "/finep_alzheimer/notebooks/data/output/sub-OAS30035/fs_d2218/mri"
-    )
-    full_path = src = os.path.join(atlas_dir, atlas_name)
-    # hdr, atlas, affine = read_nifti_file(
-    #     src=os.path.join(atlas_dir, atlas_name), return_affine=True
-    # )
-    hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
-    # extract_rois_and_infos(src=atlas, atlas_dir=atlas_dir, header=hdr)
-    import nibabel as nib
+    from copy import deepcopy
 
-    res = nib.freesurfer.io.read_annot(full_path)
-    print(res)
+    from finep_alzheimer.utils.labels import labels
+
+    atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+    root_dir = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/"
+        + "finep_alzheimer/notebooks/data/output"
+    )
+    # atlas_name = "aseg.auto_noCCseg.mgz"
+    atlas_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/FastSurfer/sub-OAS30212/fs_d4255/mri"
+    data = []
+    for root, dirs, files in os.walk(root_dir):
+        for name in files:
+            if name == atlas_name:
+                cut = root.split(os.sep)[-3:]
+                file = os.path.join(root, name)
+                subject = cut[0].split("-")[-1]
+                session = int(cut[1].split("_")[-1].split("d")[-1])
+                data.append(
+                    {
+                        "subject": subject,
+                        "session": session,
+                        "file": file,
+                        "root": root,
+                    }
+                )
+
+    full_path = src = os.path.join(atlas_dir, atlas_name)
+    hdr, atlas, affine = read_nifti_file(
+        src=os.path.join(atlas_dir, atlas_name), return_affine=True
+    )
+    hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
+
+    lbs = ["parahippocampal"]
+    # lbs = deepcopy(labels)
+    # for lb in ["entorhinal", "Hippocampus"]:
+    #     lbs.remove(lb)
+
+    extract_rois_and_infos(
+        src=atlas,
+        atlas_dir=atlas_dir,
+        header=hdr,
+        labels=lbs,
+    )

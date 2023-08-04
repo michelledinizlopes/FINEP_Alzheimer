@@ -44,6 +44,9 @@ class FINEPrep:
         self.output_dir = output_dir
         self.device_type = device_type
 
+    def init_variables() -> None:
+        ...
+
     def preprocess_image(
         self,
         subj: str,

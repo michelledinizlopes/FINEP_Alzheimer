@@ -23,7 +23,6 @@ def sitk_to_ndarray(src: sitk.Image) -> np.ndarray:
         The converted NumPy array.
     """
     img = sitk.GetArrayFromImage(src)
-    print("min: ", img.min(), "max: ", img.max())
     return img
 
 
@@ -60,7 +59,7 @@ def ndarray_to_sitk(
     else:
         raise ValueError(
             "The src image must be of types numpy.ndarray or"
-            + "SimpleITK.Image "
+            "SimpleITK.Image "
         )
     return input_img, converted
 
