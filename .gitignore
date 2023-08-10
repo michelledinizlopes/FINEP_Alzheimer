@@ -195,3 +195,7 @@ pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python,visualstudiocode
 docker-compose.yml
+
+# project dirs and files
+notebooks/data
+notebooks/data/*

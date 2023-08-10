@@ -24,6 +24,9 @@ simpleitk = "^2.2.1"
 ipywidgets = "^8.0.6"
 scikit-image = "^0.21.0"
 intersect = "^1.2"
+xgboost = "^1.7.6"
+scikit-plot = "^0.3.7"
+tqdm = "^4.65.0"
 
 
 [tool.poetry.group.dev.dependencies]

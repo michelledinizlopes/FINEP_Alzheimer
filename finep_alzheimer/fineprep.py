@@ -4,10 +4,15 @@ from typing import Literal
 
 from finep_alzheimer.background_strip import background_strip
 from finep_alzheimer.bias_correction import bias_field_correction
-from finep_alzheimer.rois import segment_roi
+from finep_alzheimer.rois import save_statistics, segment_roi
 from finep_alzheimer.utils.denoise import denoise_method
+from finep_alzheimer.utils.labels import labels
 from finep_alzheimer.utils.nifti import mgz2nii, read_nifti_file, save
-from finep_alzheimer.utils.utils import get_subject
+from finep_alzheimer.utils.utils import (
+    get_match_csv_line,
+    get_project_root,
+    get_subject,
+)
 
 
 class FINEPrep:
@@ -18,26 +23,29 @@ class FINEPrep:
     ----------
     subject : str
         The path to the subject's data.
-    output_path : str, optional
+    output_dir : str, optional
         The output path for storing the preprocessed images and results.
 
     Attributes
     ----------
     subject : str
         The path to the subject's data.
-    output_path : str
+    output_dir : str
         The output path for storing the preprocessed images and results.
     """
 
     def __init__(
         self,
         subject: str,
-        output_path: str = "",
+        output_dir: str = "",
         device_type: Literal["cpu", "gpu"] = "cpu",
     ) -> None:
         self.subject = subject
-        self.output_path = output_path
+        self.output_dir = output_dir
         self.device_type = device_type
+
+    def init_variables() -> None:
+        ...
 
     def preprocess_image(
         self,
@@ -70,7 +78,7 @@ class FINEPrep:
         self.filename = self.subject.split("/")[-1]
         self.subject_id = self.filename.split("_")[0]
 
-        if self.output_path == "":
+        if self.output_dir == "":
             if self.subject.startswith(str(os.sep)):
                 base_path = os.path.join(
                     os.sep, *self.subject.split(str(os.sep))[:-1]
@@ -80,7 +88,7 @@ class FINEPrep:
                 base_path = os.path.join(*self.subject.split(str(os.sep))[:-1])
                 self.output_path = base_path
         else:
-            self.output_path = os.path.join(self.output_path, self.subject_id)
+            self.output_path = os.path.join(self.output_dir, self.subject_id)
 
     def save_preprocessed_images(self, images: list[dict]) -> list[str]:
         """
@@ -111,7 +119,9 @@ class FINEPrep:
         return paths
 
     @staticmethod
-    def convert_mgz_to_nii(output_dir, subject_id, session=None):
+    def convert_mgz_to_nii(
+        output_dir, subject_id, session=None, replace: bool = False
+    ):
         """
         Converts the MGZ files to NIfTI format.
 
@@ -121,8 +131,8 @@ class FINEPrep:
             The output directory.
         subject_id : str
             The subject ID.
-        session : str, optional
-            The session ID. Defaults to None.
+        replace : bool, optional
+            If set as True will remove the original mgz files. Defaults to False.
         """
         mri_dir = os.path.join(output_dir, subject_id, "mri")
         with os.scandir(mri_dir) as scan:
@@ -132,7 +142,8 @@ class FINEPrep:
                         mgz_path=i.path,
                         output_path=i.path.split(f"/{i.name}")[0],
                     )
-                    os.remove(i.path)
+                    if replace:
+                        os.remove(i.path)
 
     @staticmethod
     def run_fastsurfer(
@@ -203,32 +214,18 @@ class FINEPrep:
         filepath = os.path.join(os.sep, *splittedpath)
 
         if self.device_type == "gpu":
-            if os.path.exists("fastsurfer_gpu.sh"):
-                fastsurfer_script_path = "./fastsurfer_gpu.sh"
-                print(fastsurfer_script_path)
-            else:
-                ROOT_DIR = os.path.dirname(
-                    os.path.dirname(os.path.abspath(__file__))
-                )
-                fastsurfer_script_path = os.path.join(
-                    ROOT_DIR, "fastsurfer_gpu.sh"
-                )
-                print(fastsurfer_script_path)
+            fastsurfer_script_path = os.path.join(
+                get_project_root(), "./fastsurfer_gpu.sh"
+            )
+
         elif self.device_type == "cpu":
-            if os.path.exists("fastsurfer.sh"):
-                fastsurfer_script_path = "./fastsurfer.sh"
-                print(fastsurfer_script_path)
-            else:
-                ROOT_DIR = os.path.dirname(
-                    os.path.dirname(os.path.abspath(__file__))
-                )
-                fastsurfer_script_path = os.path.join(
-                    ROOT_DIR, "fastsurfer.sh"
-                )
-                print(fastsurfer_script_path)
+            fastsurfer_script_path = os.path.join(
+                get_project_root(), "./fastsurfer.sh"
+            )
+
         else:
             raise ValueError(
-                "device_type paramter must be one of ['cpu', 'gpu']"
+                "device_type parameter must be one of ['cpu', 'gpu']"
             )
 
         if os.path.exists("FreeSurfer_license.txt"):
@@ -257,33 +254,82 @@ class FINEPrep:
             "mri",
         )
         atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+        # atlas_name = "aseg.auto_noCCseg.mgz"
         hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
 
-        for _roi in ["Hippocampus", "entorhinal"]:
-            for hemisphere in ["left", "right", "both"]:
-                roi, *_ = segment_roi(
-                    src=atlas, structure=_roi, hemisphere=hemisphere
-                )
-                save(
-                    src=roi,
-                    filename=(_roi + ".nii.gz"),
-                    header=hdr,
-                    affine=self.affine,
-                    suffix=hemisphere,
-                    filepath=atlas_dir,
-                )
+        data = dict()
+        for _roi in labels:
+            for hemisphere in ["left", "right"]:
+                try:
+                    (
+                        roi,
+                        verts,
+                        faces,
+                        normals,
+                        values,
+                        volume,
+                        width,
+                        length,
+                        height,
+                        surface_area,
+                    ) = segment_roi(
+                        src=atlas, structure=_roi, hemisphere=hemisphere
+                    )
+                    portion_data = {
+                        f"{_roi[:3].lower()}_vol_{hemisphere[0]}": volume,
+                        f"{_roi[:3].lower()}_wid_{hemisphere[0]}": width,
+                        f"{_roi[:3].lower()}_len_{hemisphere[0]}": length,
+                        f"{_roi[:3].lower()}_hei_{hemisphere[0]}": height,
+                        f"{_roi[:3].lower()}_area_{hemisphere[0]}": surface_area,
+                    }
+                    data.update(portion_data)
+                    save(
+                        src=roi,
+                        filename=(_roi + ".nii.gz"),
+                        header=hdr,
+                        affine=self.affine,
+                        suffix=hemisphere,
+                        filepath=atlas_dir,
+                    )
+                except Exception as e:
+                    print(e)
+                    continue
+        subj_id = filename.split("_")[0]
+        subj_id = subj_id.split("-")[-1]
+        row = get_match_csv_line(target=f"{subj_id}_MR_{session}")
+        data.update(
+            {
+                "subject": subj_id,
+                "session": int(session.split("d")[-1]),
+                "age": row["Age"],
+                "gender": row["Gender"],
+                "AD": row["dx1"],
+            }
+        )
 
-        # self.convert_mgz_to_nii(
-        #     output_dir=self.output_path, subject_id=derivatives
-        # )
+        save_statistics(data=data, output_dir=self.output_dir)
+        self.convert_mgz_to_nii(
+            output_dir=self.output_path, subject_id=derivatives, replace=False
+        )
 
 
 if __name__ == "__main__":
-    subject = get_subject(sub="30939")
-    output_path = (
+    subject = get_subject(sub="30964")
+
+    output_dir = (
         "/home/andre/gitworkspace/ENACOM/FINEP/"
         + "finep_alzheimer/notebooks/data/output"
     )
-    prep = FINEPrep(subject=subject, output_path=output_path)
+
+    prep = FINEPrep(subject=subject, output_dir=output_dir)
 
     prep.run()
+    # prep.run_fastsurfer(
+    #     fastsurfer_script_path="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/fastsurfer.sh",
+    #     subject_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+    #     output_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+    #     t1w_file="sub-OAS30007_ses-d0061_run-01_T1w.nii.gz",
+    #     derivatives_dir="fs_d0061",
+    #     fs_license_name="FreeSurfer_license.txt",
+    #     fs_license_dir="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer",
+    # )

@@ -182,3 +182,13 @@ def save(
         print(f"Done. {filename} stored at {filepath}")
 
     return full_img_path
+
+
+if __name__ == "__main__":
+    for root, folders, files in os.walk(
+        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+        topdown=True,
+    ):
+        for file in files:
+            if file.endswith(".mgz"):
+                mgz2nii(mgz_path=os.path.join(root, file), output_path=root)
