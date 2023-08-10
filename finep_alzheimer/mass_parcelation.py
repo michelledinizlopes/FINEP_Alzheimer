@@ -3,7 +3,6 @@ from copy import deepcopy
 
 import cv2
 import matplotlib.pyplot as plt
-import nibabel as nib
 import numpy as np
 from scipy.stats import norm
 from skimage.measure import marching_cubes
@@ -11,15 +10,6 @@ from sklearn.mixture import GaussianMixture as GMM
 
 from finep_alzheimer.utils.nifti import save
 from finep_alzheimer.utils.utils import apply_mask
-
-img = nib.load(
-    "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/output/sub-OAS30007/fs_d0061/mri/parahippocampal_left.nii.gz"
-)
-affine = img.affine
-img = img.get_fdata()
-mask = nib.load(
-    "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/output/sub-OAS30007/fs_d0061/mri/mask.mgz"
-).get_fdata()
 
 
 def cut_roi_from_segmented_file(src: np.ndarray) -> np.ndarray:

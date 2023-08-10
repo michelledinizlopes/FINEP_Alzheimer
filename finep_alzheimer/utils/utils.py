@@ -1,4 +1,5 @@
 import os
+import re
 from copy import deepcopy
 from typing import Literal, Union
 
@@ -6,6 +7,118 @@ import cv2
 import numpy as np
 import pandas as pd
 import SimpleITK as sitk
+
+
+def regex_path_match(path: str) -> tuple:
+    """
+    Extracts information from a given path using regular expressions.
+
+    Parameters
+    ----------
+    path : str
+        The path to extract information from.
+
+    Returns
+    -------
+    tuple
+        A tuple containing the extracted Subject ID, Session, and Run Number.
+    """
+    # Extract Subject ID
+    subject_id_match = re.search(r"/sub-(OAS\d+)", path)
+    if subject_id_match:
+        subject_id = subject_id_match.group(1)
+
+    # Extract Session
+    session_match = re.search(r"/ses-d(\d+)|/fs_d(\d+)/", path)
+    if session_match:
+        session = session_match.group(1) or session_match.group(2)
+    else:
+        session = None
+
+    # Extract Run Number
+    run_number_match = re.search(r"_run-(\d{2})|/run-(\d{2})/", path)
+    if run_number_match:
+        run_number = run_number_match.group(1) or run_number_match.group(2)
+    else:
+        run_number = None
+
+    return subject_id, session, run_number
+
+
+def get_paths_and_params_from_subject_file(
+    subj_path: str,
+    output_dir: Union[str, None] = None,
+    create_subdirs: bool = False,
+) -> dict:
+    """
+    Extracts paths and parameters from a subject file path.
+
+    Parameters
+    ----------
+    subj_path : str
+        The path to the subject file.
+    output_dir : Union[str, None], optional
+        The output directory, by default None.
+    create_subdirs : bool, optional
+        Whether to create subdirectories, by default False.
+
+    Returns
+    -------
+    dict
+        A dictionary containing extracted paths and parameters.
+
+    Raises
+    ------
+    ValueError
+        If the input image is not a T1w Nifti file.
+    """
+    subj_abspath = os.path.abspath(subj_path)
+    splitted = subj_abspath.split(os.sep)
+    filename = splitted[-1]
+
+    subj_id, session, run = regex_path_match(subj_path)
+    dsession = "d" + session if session else None
+
+    if output_dir:
+        output_dir = output_dir
+    else:
+        if f"/sub-{subj_id}/fs_{dsession}/" in subj_abspath:
+            output_dir = subj_abspath.split(f"/sub-{subj_id}/fs_{dsession}/")[
+                0
+            ]
+        else:
+            output_dir = os.path.join(os.sep, *splitted[:-1])
+
+    output_subj_dir = os.path.join(output_dir, f"sub-{subj_id}")
+    output_dsession_dir = os.path.join(output_subj_dir, f"fs_{dsession}")
+    output_mri_dir = os.path.join(output_dsession_dir, "mri")
+    output_rois_dir = os.path.join(output_dsession_dir, "rois")
+    output_hpcr_dir = os.path.join(output_dsession_dir, "hpcr")
+
+    if create_subdirs:
+        for __dir in [
+            output_subj_dir,
+            output_dsession_dir,
+            output_mri_dir,
+            output_rois_dir,
+            output_hpcr_dir,
+        ]:
+            os.makedirs(__dir, exist_ok=True)
+
+    return {
+        "subj_path": subj_path,
+        "output_dir": output_dir,
+        "filename": filename,
+        "subj_id": subj_id,
+        "session": session,
+        "dsession": dsession,
+        "run": run,
+        "output_subj_dir": output_subj_dir,
+        "output_dsession_dir": output_dsession_dir,
+        "output_mri_dir": output_mri_dir,
+        "output_rois_dir": output_rois_dir,
+        "output_hpcr_dir": output_hpcr_dir,
+    }
 
 
 def sitk_to_ndarray(src: sitk.Image) -> np.ndarray:
@@ -241,28 +354,28 @@ def get_subject(
     return {
         "30035": (
             "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-            + "dataset_oasis3_selected/sub-OAS30035/ses-d2218/"
-            + "anat/sub-OAS30035_ses-d2218_run-02_T1w.nii.gz"
+            "dataset_oasis3_selected/sub-OAS30035/ses-d2218/"
+            "anat/sub-OAS30035_ses-d2218_run-02_T1w.nii.gz"
         ),
         "30089": (
             "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-            + "dataset_oasis3_selected/sub-OAS30899/ses-d1616/"
-            + "anat/sub-OAS30899_ses-d1616_T1w.nii.gz"
+            "dataset_oasis3_selected/sub-OAS30899/ses-d1616/"
+            "anat/sub-OAS30899_ses-d1616_T1w.nii.gz"
         ),
         "30939": (
             "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-            + "dataset_oasis3_selected/sub-OAS30939/ses-d0483/"
-            + "anat/sub-OAS30939_ses-d0483_T1w.nii.gz"
+            "dataset_oasis3_selected/sub-OAS30939/ses-d0483/"
+            "anat/sub-OAS30939_ses-d0483_T1w.nii.gz"
         ),
         "30959": (
             "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-            + "dataset_oasis3_selected/sub-OAS30959/ses-d4632/"
-            + "anat/sub-OAS30959_sess-d4632_T1w.nii.gz"
+            "dataset_oasis3_selected/sub-OAS30959/ses-d4632/"
+            "anat/sub-OAS30959_sess-d4632_T1w.nii.gz"
         ),
         "30964": (
             "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/"
-            + "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
-            + "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
+            "dataset_oasis3_selected/sub-OAS30964/ses-d3870/"
+            "anat/sub-OAS30964_ses-d3870_T1w.nii.gz"
         ),
     }[sub]
 
@@ -308,6 +421,12 @@ if __name__ == "__main__":
     #     )
     # )
 
-    value = get_match_csv_line(target="OAS30015_MR_d2004")
-    print(value)
-    print(type(value))
+    # value = get_match_csv_line(target="OAS30015_MR_d2004")
+    # print(value)
+    # print(type(value))
+
+    values = get_paths_and_params_from_subject_file(
+        subj_path="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/output/sub-OAS30007/fs_d0061/mri/aparc.DKTatlas+aseg.deep.mgz",
+        output_dir="/home/andre/OUTPUT",
+    )
+    print(values)

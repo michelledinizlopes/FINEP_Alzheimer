@@ -1,4 +1,6 @@
 import logging
+import os
+from typing import Union
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,6 +22,9 @@ def plot_gmm_histogram(
     weights: np.ndarray,
     covars: np.ndarray,
     x_axis: np.ndarray,
+    only_save: bool = True,
+    hemisphere: Union[str, None] = None,
+    output_dir: Union[str, None] = None,
 ) -> None:
     # Histogram plot
     plt.figure(figsize=(10, 5))
@@ -44,11 +49,25 @@ def plot_gmm_histogram(
             c=color,
         )
     plt.grid()
+    if hemisphere:
+        plt.title(f"Hippocampus region, {hemisphere.lower()} white matter")
+    else:
+        plt.title("Hippocampus region white matter")
+    if only_save:
+        if not output_dir:
+            plt.savefig(f"gmm_clustering_{hemisphere}.jpg")
+            plt.close()
+        else:
+            plt.savefig(
+                os.path.join(output_dir, f"gmm_clustering_{hemisphere}.jpg")
+            )
+            plt.close()
+        return
     plt.show()
 
 
 @logger_call()
-def gmm_segmentation(src: np.ndarray, plot: bool = False):
+def gmm_segmentation(src: np.ndarray):
     zero_mask = src != 0
     clean_img = src[zero_mask]
 
@@ -62,13 +81,6 @@ def gmm_segmentation(src: np.ndarray, plot: bool = False):
 
     x_axis = src.flatten()
     x_axis = np.sort(x_axis)
-    if plot:
-        plot_gmm_histogram(
-            means=means,
-            weights=weights,
-            covars=covars,
-            x_axis=x_axis,
-        )
 
     params = {
         "means": means,
@@ -122,12 +134,13 @@ def wm_hpcr_noise_cleanup(src: np.ndarray):
         insideValue=1,
         outsideValue=0,
     )
-    closed = sitk.BinaryMorphologicalClosing(
-        image1=binary_cleaned_image,
-        kernelRadius=(3, 3, 3),
-    )
+    # closed = sitk.BinaryMorphologicalClosing(
+    #     image1=binary_cleaned_image,
+    #     kernelRadius=(3, 3, 3),
+    # )
 
-    final_img = sitk_to_ndarray(closed)
+    # final_img = sitk_to_ndarray(closed)
+    final_img = sitk_to_ndarray(binary_cleaned_image)
     return final_img
 
 
@@ -135,11 +148,12 @@ if __name__ == "__main__":
     import nibabel as nib
 
     setup_logger(filename="logger.log")
+    output_dir = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/"
+        "data/output/sub-OAS30007/fs_d0061/mri/hpcr"
+    )
     uncus_raw_data = nib.load(
-        (
-            "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/"
-            "data/output/sub-OAS30007/fs_d0061/mri/uncus_left.nii.gz"
-        )
+        os.path.join(output_dir, "hpc_region_right.nii.gz")
     )
     affine = uncus_raw_data.affine
     uncus_raw = uncus_raw_data.get_fdata()
@@ -161,7 +175,12 @@ if __name__ == "__main__":
 
     # applyed = clahe * isolated
 
-    params = gmm_segmentation(src=isolated, plot=False)
+    params = gmm_segmentation(src=isolated)
+    plot_gmm_histogram(
+        **params,
+        hemisphere="right",
+        output_dir=output_dir,
+    )
     img, mask = extract_wm_from_hpcr(src=isolated, **params)
 
     final = wm_hpcr_noise_cleanup(img)
@@ -172,7 +191,7 @@ if __name__ == "__main__":
         img=nifti,
         filename=(
             "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/"
-            "notebooks/data/output/sub-OAS30007/fs_d0061/mri/"
-            "uncus_wm_segmentation_left_clahe_01.nii.gz"
+            "notebooks/data/output/sub-OAS30007/fs_d0061/mri/hpcr/"
+            "hpcr_wm_segmentation_right_01.nii.gz"
         ),
     )

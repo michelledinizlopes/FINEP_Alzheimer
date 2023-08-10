@@ -6,10 +6,12 @@ import pandas as pd
 import SimpleITK as sitk
 from skimage import measure
 
+from finep_alzheimer.logger import logger_call, setup_logger
 from finep_alzheimer.utils.nifti import save
 from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 
 
+@logger_call()
 def join_rois(rois_files: list[str]) -> np.ndarray:
     rois_data = []
     affine = None
@@ -23,6 +25,7 @@ def join_rois(rois_files: list[str]) -> np.ndarray:
     return rois_sum, affine
 
 
+@logger_call()
 def fill_rois_sum_mask(src: np.ndarray) -> np.ndarray:
     _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)
     closing = sitk.BinaryMorphologicalClosing(
@@ -32,40 +35,27 @@ def fill_rois_sum_mask(src: np.ndarray) -> np.ndarray:
     return closed
 
 
-def extract_wm_from_filled_rois(
-    img1: np.ndarray,
-    img2: np.ndarray,
-) -> np.ndarray:
-    diff = img1 - img2
-    _, img = ndarray_to_sitk(src=diff, dtype=sitk.sitkUInt8)
-    # opening = sitk.BinaryMorphologicalOpening(
-    #     image1=img, kernelRadius=(1, 1, 1)
-    # )
-    wm = sitk_to_ndarray(src=img)
-    # try:
-    #     save(
-    #         src=wm,
-    #         filename="uncus_wm.nii.gz",
-    #         header=None,
-    #         affine=affine,
-    #         filepath=filepath,
-    #     )
-    # except Exception as e:
-    #     print(e)
-    return wm
-
-
+@logger_call()
 def calc_volume_and_area(src: np.ndarray):
-    verts, faces, normals, values = measure.marching_cubes(
-        volume=src, level=0, spacing=(1, 1, 1)
-    )
     volume = np.sum(src) * np.prod((1, 1, 1))
-    surface_area = measure.mesh_surface_area(verts, faces)
+    surface_area = np.nan
+    try:
+        verts, faces, normals, values = measure.marching_cubes(
+            volume=src, level=0, spacing=(1, 1, 1)
+        )
+        surface_area = measure.mesh_surface_area(verts, faces)
+    except Exception as e:
+        print(e)
+
     return volume, surface_area
 
 
 if __name__ == "__main__":
-    root_dir = "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/output/sub-OAS30007/fs_d0061/mri"
+    setup_logger(filename="logger.log")
+    root_dir = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/"
+        "notebooks/data/output/sub-OAS30007/fs_d0061/mri"
+    )
 
     # root_dir = (
     #     "/home/andre/gitworkspace/ENACOM/FINEP/"
@@ -104,6 +94,9 @@ if __name__ == "__main__":
 
     # df_final = pd.DataFrame(columns)
 
+    if not os.path.exists(os.path.join(root_dir, "hpcr")):
+        os.makedirs(os.path.join(root_dir, "hpcr"), exist_ok=True)
+
     for index, row in grouped_data.iterrows():
         subject = row["subject"]
         session = row["session"]
@@ -112,43 +105,24 @@ if __name__ == "__main__":
         lt_rois = [roi for roi in file_list if "left" in roi]
         rt_rois = [roi for roi in file_list if "right" in roi]
 
-        # calc left portion
-        join, affine = join_rois(rois_files=lt_rois)
-        fill = fill_rois_sum_mask(src=join)
-        wm = extract_wm_from_filled_rois(img1=fill, img2=join)
-        try:
-            lt_volume, lt_area = calc_volume_and_area(src=wm)
-            save(
-                src=fill,
-                filename="uncus.nii.gz",
-                header=None,
-                affine=affine,
-                suffix="left",
-                filepath=output_dir,
-            )
+        # calc left and right portions
+        for portion in [{"left": lt_rois}, {"right": rt_rois}]:
+            join, affine = join_rois(rois_files=list(portion.values())[0])
+            fill = fill_rois_sum_mask(src=join)
+            try:
+                lt_volume, lt_area = calc_volume_and_area(src=fill)
+                save(
+                    src=fill,
+                    filename="hpc_region.nii.gz",
+                    header=None,
+                    affine=affine,
+                    suffix=str(list(portion.keys())[0]),
+                    filepath=os.path.join(output_dir, "hpcr"),
+                )
 
-        except Exception as e:
-            print(e)
-            lt_volume, lt_area = np.nan, np.nan
-
-        # calc right portion
-        join, affine = join_rois(rois_files=rt_rois)
-        fill = fill_rois_sum_mask(src=join)
-        wm = extract_wm_from_filled_rois(img1=fill, img2=join)
-        try:
-            rt_volume, rt_area = calc_volume_and_area(src=wm)
-            save(
-                src=fill,
-                filename="uncus.nii.gz",
-                header=None,
-                affine=affine,
-                suffix="right",
-                filepath=output_dir,
-            )
-        except Exception as e:
-            print(e)
-
-            rt_volume, rt_area = np.nan, np.nan
+            except Exception as e:
+                print(e)
+                lt_volume, lt_area = np.nan, np.nan
 
     #     new_row = pd.DataFrame(
     #         {

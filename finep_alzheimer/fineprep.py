@@ -253,8 +253,8 @@ class FINEPrep:
             derivatives,
             "mri",
         )
-        # atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
-        atlas_name = "aseg.auto_noCCseg.mgz"
+        atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+        # atlas_name = "aseg.auto_noCCseg.mgz"
         hdr, atlas = read_nifti_file(src=os.path.join(atlas_dir, atlas_name))
 
         data = dict()
@@ -324,3 +324,12 @@ if __name__ == "__main__":
     prep = FINEPrep(subject=subject, output_dir=output_dir)
 
     prep.run()
+    # prep.run_fastsurfer(
+    #     fastsurfer_script_path="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/fastsurfer.sh",
+    #     subject_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+    #     output_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+    #     t1w_file="sub-OAS30007_ses-d0061_run-01_T1w.nii.gz",
+    #     derivatives_dir="fs_d0061",
+    #     fs_license_name="FreeSurfer_license.txt",
+    #     fs_license_dir="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer",
+    # )

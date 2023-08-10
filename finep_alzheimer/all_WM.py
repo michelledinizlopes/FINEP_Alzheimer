@@ -15,8 +15,6 @@ from finep_alzheimer.WM import (
     join_rois,
 )
 
-root_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/FastSurfer"
-
 # import logging
 
 # # Configure the logging system
@@ -38,19 +36,19 @@ root_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/FastSurfer"
 # # Close the logging system when done (optional)
 # logging.shutdown()
 
-logging.basicConfig(
-    level=logging.INFO,
-    format=(
-        "%(asctime)s - %(levelname)s - %(filename)s"
-        + " - Line %(lineno)d - %(message)s"
-    ),
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler(
-            os.path.join(root_dir, "processamento_wm.log"), mode="w"
-        ),
-    ],
-)
+# logging.basicConfig(
+#     level=logging.INFO,
+#     format=(
+#         "%(asctime)s - %(levelname)s - %(filename)s"
+#         + " - Line %(lineno)d - %(message)s"
+#     ),
+#     handlers=[
+#         logging.StreamHandler(),
+#         logging.FileHandler(
+#             os.path.join(root_dir, "processamento_wm.log"), mode="w"
+#         ),
+#     ],
+# )
 
 
 def process_file(row):
@@ -107,6 +105,7 @@ def process_file(row):
 
 
 if __name__ == "__main__":
+    root_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/FastSurfer"
     csv_header = [
         "Date Time",
         "Level",
