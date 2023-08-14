@@ -94,6 +94,7 @@ def get_paths_and_params_from_subject_file(
     output_mri_dir = os.path.join(output_dsession_dir, "mri")
     output_rois_dir = os.path.join(output_dsession_dir, "rois")
     output_hpcr_dir = os.path.join(output_dsession_dir, "hpcr")
+    outpur_preproc_dir = os.path.join(output_dsession_dir, "preproc")
 
     if create_subdirs:
         for __dir in [
@@ -102,22 +103,24 @@ def get_paths_and_params_from_subject_file(
             output_mri_dir,
             output_rois_dir,
             output_hpcr_dir,
+            outpur_preproc_dir,
         ]:
             os.makedirs(__dir, exist_ok=True)
 
     return {
-        "subj_path": subj_path,
-        "output_dir": output_dir,
-        "filename": filename,
-        "subj_id": subj_id,
-        "session": session,
-        "dsession": dsession,
-        "run": run,
-        "output_subj_dir": output_subj_dir,
-        "output_dsession_dir": output_dsession_dir,
-        "output_mri_dir": output_mri_dir,
-        "output_rois_dir": output_rois_dir,
-        "output_hpcr_dir": output_hpcr_dir,
+        "SUBJ_PATH": subj_path,
+        "OUTPUT_DIR": output_dir,
+        "FILENAME": filename,
+        "SUBJ_ID": subj_id,
+        "SESSION": session,
+        "DSESSION": dsession,
+        "RUN": run,
+        "OUTPUT_SUBJ_DIR": output_subj_dir,
+        "OUTPUT_DSESSION_DIR": output_dsession_dir,
+        "OUTPUT_MRI_DIR": output_mri_dir,
+        "OUTPUT_ROIS_DIR": output_rois_dir,
+        "OUTPUT_HPCR_DIR": output_hpcr_dir,
+        "OUTPUT_PREPROC_DIR": outpur_preproc_dir,
     }
 
 

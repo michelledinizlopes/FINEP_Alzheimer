@@ -186,7 +186,7 @@ def save(
 
 if __name__ == "__main__":
     for root, folders, files in os.walk(
-        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
+        "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/30899",
         topdown=True,
     ):
         for file in files:

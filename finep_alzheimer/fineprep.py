@@ -2,10 +2,24 @@ import os
 import subprocess
 from typing import Literal
 
-from finep_alzheimer.background_strip import background_strip
-from finep_alzheimer.bias_correction import bias_field_correction
-from finep_alzheimer.rois import save_statistics, segment_roi
-from finep_alzheimer.utils.denoise import denoise_method
+import numpy as np
+
+from finep_alzheimer.config import load_config
+from finep_alzheimer.engine import Engine
+from finep_alzheimer.posproc.rois import save_statistics, segment_roi
+from finep_alzheimer.preproc.background_stripping import background_stripping
+from finep_alzheimer.preproc.bias_correction import bias_field_correction
+from finep_alzheimer.preproc.denoise import denoise_method
+from finep_alzheimer.processes import (
+    call_background_stripping,
+    call_denoise_method,
+    call_fastsurfer,
+    call_n4_bias_field_correction,
+    call_rois_segmentation,
+)
+from finep_alzheimer.utils import (
+    get_paths_and_params_from_subject_file as get_params,
+)
 from finep_alzheimer.utils.labels import labels
 from finep_alzheimer.utils.nifti import mgz2nii, read_nifti_file, save
 from finep_alzheimer.utils.utils import (
@@ -38,14 +52,27 @@ class FINEPrep:
         self,
         subject: str,
         output_dir: str = "",
+        settings_file: str = "",
         device_type: Literal["cpu", "gpu"] = "cpu",
     ) -> None:
         self.subject = subject
         self.output_dir = output_dir
         self.device_type = device_type
+        self.config = load_config(settings_file)
+        self.config["pipeline"].update(
+            get_params(
+                subj_path=self.subject,
+                output_dir=self.output_dir,
+                create_subdirs=True,
+            )
+        )
 
-    def init_variables() -> None:
-        ...
+    def load_image(self, subject_path):
+        header, img, affine = read_nifti_file(
+            src=subject_path, return_affine=True
+        )
+        mask = np.zeros_like(img)
+        return header, img, affine, mask
 
     def preprocess_image(
         self,
@@ -69,7 +96,7 @@ class FINEPrep:
         self.header, self.raw, self.affine = read_nifti_file(
             src=subj, return_affine=True
         )
-        self.no_bg, self.head_mask = background_strip(src=self.raw)
+        self.no_bg, self.head_mask = background_stripping(src=self.raw)
         self.bias = bias_field_correction(
             src=self.no_bg, head_mask=self.head_mask
         )
@@ -312,18 +339,46 @@ class FINEPrep:
             output_dir=self.output_path, subject_id=derivatives, replace=False
         )
 
+    def run_alt(self):
+        config = self.config
+        pipe_settings = config["pipeline"]
+        header, img, affine, mask = self.load_image(subject_path=self.subject)
+        engine = Engine(pipeline_settings=pipe_settings)
+        engine.stored_result = (img, mask)
+        engine.affine = affine
+        # Preproc step
+        engine.execute(
+            func=call_background_stripping,
+            process_settings=config["background-stripping"],
+        )
+        engine.execute(
+            func=call_n4_bias_field_correction,
+            process_settings=config["bias-field-correction"],
+        )
+        engine.execute(
+            func=call_denoise_method, process_settings=config["denoise"]
+        )
+        # Skull stripping, parcelation and segmentation steps
+        engine.execute(
+            func=call_fastsurfer, process_settings=config["fast-surfer"]
+        )
+
 
 if __name__ == "__main__":
-    subject = get_subject(sub="30964")
+    subject = (
+        "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/data/"
+        "sub-OAS31139/ses-d0533/anat/"
+        "sub-OAS31139_ses-d0533_T1w.nii.gz"
+    )
 
     output_dir = (
         "/home/andre/gitworkspace/ENACOM/FINEP/"
-        + "finep_alzheimer/notebooks/data/output"
+        "finep_alzheimer/notebooks/data/output"
     )
 
-    prep = FINEPrep(subject=subject, output_dir=output_dir)
+    prep = FINEPrep(subject=subject)
 
-    prep.run()
+    prep.run_alt()
     # prep.run_fastsurfer(
     #     fastsurfer_script_path="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/fastsurfer.sh",
     #     subject_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",

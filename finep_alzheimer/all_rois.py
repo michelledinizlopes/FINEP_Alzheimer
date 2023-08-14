@@ -6,7 +6,7 @@ from datetime import datetime
 
 import numpy as np
 
-from finep_alzheimer.rois import segment_roi
+from finep_alzheimer.posproc.rois import segment_roi
 from finep_alzheimer.utils.labels import labels
 from finep_alzheimer.utils.nifti import read_nifti_file, save
 

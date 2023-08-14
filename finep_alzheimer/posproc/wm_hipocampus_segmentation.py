@@ -9,7 +9,7 @@ from scipy.stats import norm
 from sklearn.mixture import GaussianMixture as GMM
 
 from finep_alzheimer.logger import logger_call, setup_logger
-from finep_alzheimer.mass_parcelation import (
+from finep_alzheimer.posproc.mass_parcelation import (
     calc_gaussian_intersection,
     clahe_threshold,
 )

@@ -6,18 +6,18 @@ import numpy as np
 import pandas as pd
 
 from finep_alzheimer.logger import logger_call, setup_logger
-from finep_alzheimer.utils import get_paths_and_params_from_subject_file
-from finep_alzheimer.utils.nifti import save
-from finep_alzheimer.WM import (
+from finep_alzheimer.posproc.WM import (
     calc_volume_and_area,
     fill_rois_sum_mask,
     join_rois,
 )
-from finep_alzheimer.wm_hipocampus_segmentation import (
+from finep_alzheimer.posproc.wm_hipocampus_segmentation import (
     extract_wm_from_hpcr,
     gmm_segmentation,
     wm_hpcr_noise_cleanup,
 )
+from finep_alzheimer.utils import get_paths_and_params_from_subject_file
+from finep_alzheimer.utils.nifti import save
 
 
 @logger_call()

@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from finep_alzheimer.utils.nifti import save
-from finep_alzheimer.WM import (
+from finep_alzheimer.posproc.WM import (
     calc_volume_and_area,
     extract_wm_from_filled_rois,
     fill_rois_sum_mask,
     join_rois,
 )
+from finep_alzheimer.utils.nifti import save
 
 # import logging
 

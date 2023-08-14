@@ -7,7 +7,7 @@ import numpy as np
 from skimage.restoration import denoise_tv_chambolle
 from sklearn.mixture import GaussianMixture
 
-from finep_alzheimer.utils.denoise import denoise_method as denoise_mtd_func
+from finep_alzheimer.preproc.denoise import denoise_method as denoise_mtd_func
 from finep_alzheimer.utils.deprecated.skull_strip_axial import (
     brain_mask,
     brain_mask_correction,

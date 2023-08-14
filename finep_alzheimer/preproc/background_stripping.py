@@ -6,7 +6,7 @@ import SimpleITK as sitk
 from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 
 
-def background_strip(
+def background_stripping(
     src: Union[np.ndarray, sitk.Image]
 ) -> tuple[np.ndarray, np.ndarray]:
     """
