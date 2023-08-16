@@ -23,6 +23,8 @@ def validate_primitives(value):
                 logging.critical(f"The lambda function raised the error: {e}")
                 raise
         else:
+            if "|" in value:
+                return value.replace(" ", "").split("|")
             try:
                 if isinstance(eval(value), dict):
                     return eval(value)

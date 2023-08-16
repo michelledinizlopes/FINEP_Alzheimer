@@ -4,6 +4,7 @@ from typing import Union
 
 import numpy as np
 
+from finep_alzheimer.posproc.rois import multi_rois_extractor
 from finep_alzheimer.preproc import (
     background_stripping,
     bias_field_correction,
@@ -11,7 +12,7 @@ from finep_alzheimer.preproc import (
     run_fastsurfer,
 )
 from finep_alzheimer.utils import add_suffix_to_filename, get_project_root
-from finep_alzheimer.utils.nifti import save
+from finep_alzheimer.utils.nifti import read_nifti_file, save
 
 
 class CastError(Exception):
@@ -48,7 +49,7 @@ def call_background_stripping(
     CAST: Union[None, callable],
     AFFINE: np.ndarray,
 ):
-    if not ENABLED:
+    if ENABLED is False:
         if CAST:
             result = cast_func(
                 stored=stored,
@@ -66,10 +67,10 @@ def call_background_stripping(
             CAST=CAST,
             SAVE=SAVE,
         )
-
+        stored = result
     if SAVE:
         ...
-    return result
+    return stored
 
 
 def call_n4_bias_field_correction(
@@ -81,7 +82,7 @@ def call_n4_bias_field_correction(
     CAST: Union[None, callable],
     AFFINE: np.ndarray,
 ):
-    if not ENABLED:
+    if ENABLED is False:
         if CAST:
             result = cast_func(
                 stored=stored,
@@ -118,7 +119,7 @@ def call_denoise_method(
     CAST: Union[None, callable],
     AFFINE: np.ndarray,
 ):
-    if not ENABLED:
+    if ENABLED is False:
         if CAST:
             result = cast_func(
                 stored=stored,
@@ -192,5 +193,53 @@ def call_fastsurfer(
     return stored
 
 
-def call_rois_segmentation():
-    ...
+def call_rois_extraction(
+    stored: np.ndarray,
+    pipeline_settings: dict,
+    ENABLED: bool,
+    ROIS: Union[str, list],
+    HEMISPHERE: Union[str, list],
+    SAVE: bool,
+    CAST: Union[None, callable],
+    AFFINE: np.ndarray,
+):
+    if ENABLED is False:
+        if CAST:
+            result = cast_func(
+                stored=stored,
+                name=call_rois_extraction.__name__,
+                CAST=CAST,
+                SAVE=SAVE,
+            )
+            stored = result
+        return stored
+
+    atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
+    hdr, atlas, affine = read_nifti_file(
+        src=os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], atlas_name),
+        return_affine=True,
+    )
+    stored = multi_rois_extractor(
+        atlas=atlas, structure=ROIS, hemisphere=HEMISPHERE
+    )
+    if CAST:
+        result = cast_func(
+            stored=stored,
+            name=call_rois_extraction.__name__,
+            CAST=CAST,
+            SAVE=SAVE,
+        )
+        stored = result
+    if SAVE:
+        for s in stored:
+            print(s.structure, s.hemisphere, s.data.shape)
+        # here use only async save for every data present in stored
+        # save(
+        #     src=stored,
+        #     filename=pipeline_settings["FILENAME"],
+        #     header=None,
+        #     affine=affine,
+        #     suffix="denoise",
+        #     filepath=pipeline_settings["OUTPUT_PREPROC_DIR"],
+        # )
+    return stored

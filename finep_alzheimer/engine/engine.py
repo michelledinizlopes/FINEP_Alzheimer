@@ -39,20 +39,22 @@ class Engine:
             )
 
             self.stored_result = result
+
             if isinstance(result, tuple):
                 self.logger.info(
                     (
                         f"Function executed: {func.__name__}, "
-                        "Result: tuple of numpy ndarrays with shape"
-                        f"{result[0].shape, result[1].shape}"
+                        "Result: tuple of "
+                        f"{', '.join(type(r).__name__ for r in result)}"
                     )
                 )
             else:
+                shape_info = getattr(result, "shape", "unknown")
                 self.logger.info(
                     (
                         f"Function executed: {func.__name__}, "
-                        "Result: numpy ndarray with shape"
-                        f"{result.shape}"
+                        f"Result: {type(result).__name__} with shape "
+                        f"{shape_info}"
                     )
                 )
 

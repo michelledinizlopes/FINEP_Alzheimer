@@ -15,7 +15,7 @@ from finep_alzheimer.processes import (
     call_denoise_method,
     call_fastsurfer,
     call_n4_bias_field_correction,
-    call_rois_segmentation,
+    call_rois_extraction,
 )
 from finep_alzheimer.utils import (
     get_paths_and_params_from_subject_file as get_params,
@@ -361,6 +361,11 @@ class FINEPrep:
         # Skull stripping, parcelation and segmentation steps
         engine.execute(
             func=call_fastsurfer, process_settings=config["fast-surfer"]
+        )
+        # Rois extraction
+        engine.execute(
+            func=call_rois_extraction,
+            process_settings=config["rois-extraction"],
         )
 
 
