@@ -1,9 +1,14 @@
+import asyncio
 import logging
 import os
+from copy import deepcopy
 from typing import Union
 
 import numpy as np
 
+from finep_alzheimer.posproc.hpcr_image_extraction import hpcr_image_extractor
+from finep_alzheimer.posproc.hpcr_mask_extraction import hpcr_mask_extractor
+from finep_alzheimer.posproc.hpcr_wm_extraction import hpcr_wm_extractor
 from finep_alzheimer.posproc.rois import multi_rois_extractor
 from finep_alzheimer.preproc import (
     background_stripping,
@@ -12,43 +17,19 @@ from finep_alzheimer.preproc import (
     run_fastsurfer,
 )
 from finep_alzheimer.utils import add_suffix_to_filename, get_project_root
-from finep_alzheimer.utils.nifti import read_nifti_file, save
-
-
-class CastError(Exception):
-    ...
-
-
-async def async_save():
-    ...
-
-
-def cast_func(
-    stored: Union[np.ndarray, tuple],
-    name: str,
-    CAST: Union[callable, None] = None,
-    SAVE: bool = False,
-):
-    try:
-        if isinstance(stored, tuple):
-            result = CAST(*stored)
-        else:
-            result = CAST(stored)
-    except Exception as e:
-        logging.critical(f"Error at '{name}' CAST function: {e}")
-        raise CastError()
-    else:
-        return result
+from finep_alzheimer.utils.nifti import read_nifti_file, save, save_async
+from finep_alzheimer.utils.posproc import cast_func, read_stored_or_files
 
 
 def call_background_stripping(
-    stored: Union[list, tuple],
-    pipeline_settings: dict,
+    engine: object,
     ENABLED: bool,
     SAVE: bool,
     CAST: Union[None, callable],
-    AFFINE: np.ndarray,
 ):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
     if ENABLED is False:
         if CAST:
             result = cast_func(
@@ -69,56 +50,78 @@ def call_background_stripping(
         )
         stored = result
     if SAVE:
-        ...
+        for data, suffix in zip(stored, ["NoBackground", "HeadMask"]):
+            asyncio.run(
+                save_async(
+                    src=data,
+                    filename=pipeline_settings["FILENAME"],
+                    header=None,
+                    affine=engine.raw_affine,
+                    suffix=suffix,
+                    filepath=pipeline_settings["OUTPUT_PREPROC_DIR"],
+                )
+            )
     return stored
 
 
 def call_n4_bias_field_correction(
-    stored: Union[list, tuple],
-    pipeline_settings: dict,
+    engine: object,
     ENABLED: bool,
     ITERATIONS: int,
     SAVE: bool,
     CAST: Union[None, callable],
-    AFFINE: np.ndarray,
 ):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
     if ENABLED is False:
         if CAST:
-            result = cast_func(
+            stored = cast_func(
                 stored=stored,
                 name=call_n4_bias_field_correction.__name__,
                 CAST=CAST,
                 SAVE=SAVE,
             )
-            stored = result
         return stored
+    head_mask = stored[1]
+    stored = stored[0]
     for _ in range(int(ITERATIONS)):
         stored = bias_field_correction(
-            src=stored[0], head_mask=stored[1], shrinkFactor=4
+            src=stored, head_mask=head_mask, shrinkFactor=4
         )
+
     if CAST:
-        result = cast_func(
+        stored = cast_func(
             stored=stored,
             name=call_n4_bias_field_correction.__name__,
             CAST=CAST,
             SAVE=SAVE,
         )
-        stored = result
     if SAVE:
-        ...
+        asyncio.run(
+            save_async(
+                src=stored[0],
+                filename=pipeline_settings["FILENAME"],
+                header=None,
+                affine=engine.raw_affine,
+                suffix="N4BiasFieldCorrection",
+                filepath=pipeline_settings["OUTPUT_PREPROC_DIR"],
+            )
+        )
     return stored
 
 
 def call_denoise_method(
-    stored: np.ndarray,
-    pipeline_settings: dict,
+    engine: object,
     ENABLED: bool,
     METHOD: str,
     PARAMS: dict,
     SAVE: bool,
     CAST: Union[None, callable],
-    AFFINE: np.ndarray,
 ):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
     if ENABLED is False:
         if CAST:
             result = cast_func(
@@ -143,7 +146,7 @@ def call_denoise_method(
             src=stored,
             filename=pipeline_settings["FILENAME"],
             header=None,
-            affine=AFFINE,
+            affine=engine.raw_affine,
             suffix="denoise",
             filepath=pipeline_settings["OUTPUT_PREPROC_DIR"],
         )
@@ -151,14 +154,15 @@ def call_denoise_method(
 
 
 def call_fastsurfer(
-    stored: np.ndarray,
-    pipeline_settings: dict,
+    engine: object,
     ENABLED: bool,
     DEVICE: str,
     FREESURFER_LICENSE: dict,
     CAST: Union[None, callable],
-    AFFINE: np.ndarray,
 ):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
     if ENABLED:
         FILENAME = pipeline_settings["FILENAME"]
         OUTPUT_PREPROC_DIR = pipeline_settings["OUTPUT_PREPROC_DIR"]
@@ -194,15 +198,16 @@ def call_fastsurfer(
 
 
 def call_rois_extraction(
-    stored: np.ndarray,
-    pipeline_settings: dict,
+    engine: object,
     ENABLED: bool,
     ROIS: Union[str, list],
     HEMISPHERE: Union[str, list],
     SAVE: bool,
     CAST: Union[None, callable],
-    AFFINE: np.ndarray,
 ):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
     if ENABLED is False:
         if CAST:
             result = cast_func(
@@ -219,6 +224,8 @@ def call_rois_extraction(
         src=os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], atlas_name),
         return_affine=True,
     )
+    engine.affine, engine.header = affine, hdr
+
     stored = multi_rois_extractor(
         atlas=atlas, structure=ROIS, hemisphere=HEMISPHERE
     )
@@ -231,15 +238,282 @@ def call_rois_extraction(
         )
         stored = result
     if SAVE:
-        for s in stored:
-            print(s.structure, s.hemisphere, s.data.shape)
-        # here use only async save for every data present in stored
-        # save(
-        #     src=stored,
-        #     filename=pipeline_settings["FILENAME"],
-        #     header=None,
-        #     affine=affine,
-        #     suffix="denoise",
-        #     filepath=pipeline_settings["OUTPUT_PREPROC_DIR"],
-        # )
+        for roi in stored:
+            asyncio.run(
+                save_async(
+                    src=roi.data,
+                    filename=(roi.structure + ".nii.gz"),
+                    header=engine.header,
+                    affine=engine.affine,
+                    suffix=roi.hemisphere,
+                    filepath=pipeline_settings["OUTPUT_ROIS_DIR"],
+                )
+            )
+
+    return stored
+
+
+def call_hpcr_mask_extraction(
+    engine: object,
+    ENABLED: bool,
+    ITERATIONS: int,
+    KERNELRADIUS: int,
+    SAVE: bool,
+    CAST: Union[None, callable],
+):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
+    if ENABLED is False:
+        if CAST:
+            result = cast_func(
+                stored=stored,
+                name=call_rois_extraction.__name__,
+                CAST=CAST,
+                SAVE=SAVE,
+            )
+            stored = result
+        return stored
+
+    # Gets rois from stored param, this data needs to be a RoiStructure object
+    try:
+        data = {"left": [], "right": [], "both": []}
+        for _roi in stored:
+            if any(
+                n in _roi.structure
+                for n in ["entorhinal", "Hippocampus", "parahippocampal"]
+            ):
+                if _roi.hemisphere == "left":
+                    data["left"].append(_roi.data)
+                elif _roi.hemisphere == "right":
+                    data["right"].append(_roi.data)
+                else:
+                    data["both"].append(_roi.data)
+
+    # Gets rois from saved files into rois directory
+    except Exception:
+        data = {"left": [], "right": [], "both": []}
+        try:
+            for root, _, files in os.walk(
+                pipeline_settings["OUTPUT_ROIS_DIR"]
+            ):
+                for name in files:
+                    if any(
+                        n in name
+                        for n in [
+                            "entorhinal",
+                            "Hippocampus",
+                            "parahippocampal",
+                        ]
+                    ):
+                        if "left" in name:
+                            _, _roi = read_nifti_file(
+                                src=os.path.join(root, name)
+                            )
+                            data["left"].append(_roi)
+                        elif "left" in name:
+                            _, _roi = read_nifti_file(
+                                src=os.path.join(root, name)
+                            )
+                            data["right"].append(_roi)
+                        else:
+                            _, _roi = read_nifti_file(
+                                src=os.path.join(root, name)
+                            )
+                            data["both"].append(_roi)
+        except Exception:
+            raise FileNotFoundError(
+                "No Rois files found at "
+                f"{pipeline_settings['OUTPUT_ROIS_DIR']}"
+            )
+    finally:
+        stored = hpcr_mask_extractor(
+            rois=data, iterations=ITERATIONS, kernel_radius=KERNELRADIUS
+        )
+
+    if CAST:
+        result = cast_func(
+            stored=stored,
+            name=call_rois_extraction.__name__,
+            CAST=CAST,
+            SAVE=SAVE,
+        )
+        stored = result
+    if SAVE:
+        for roi in stored:
+            asyncio.run(
+                save_async(
+                    src=roi.data,
+                    filename=(roi.structure + ".nii.gz"),
+                    header=engine.header,
+                    affine=engine.affine,
+                    suffix=roi.hemisphere,
+                    filepath=pipeline_settings["OUTPUT_HPCR_DIR"],
+                )
+            )
+    return stored
+
+
+def call_hpcr_image_extraction(
+    engine: object,
+    ENABLED: bool,
+    SAVE: bool,
+    CAST: Union[None, callable],
+):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
+    if ENABLED is False:
+        if CAST:
+            result = cast_func(
+                stored=stored,
+                name=call_rois_extraction.__name__,
+                CAST=CAST,
+                SAVE=SAVE,
+            )
+            stored = result
+        return stored
+
+    data = read_stored_or_files(
+        stored=stored,
+        target_files="mask",
+        target_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+    )
+    _, orig = read_nifti_file(
+        src=os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], "orig_nu.mgz")
+    )
+    stored = hpcr_image_extractor(src=orig, masks=data)
+
+    if CAST:
+        result = cast_func(
+            stored=stored,
+            name=call_rois_extraction.__name__,
+            CAST=CAST,
+            SAVE=SAVE,
+        )
+        stored = result
+    if SAVE:
+        for roi in stored:
+            asyncio.run(
+                save_async(
+                    src=roi.data,
+                    filename=(roi.structure + ".nii.gz"),
+                    header=engine.header,
+                    affine=engine.affine,
+                    suffix=roi.hemisphere,
+                    filepath=pipeline_settings["OUTPUT_HPCR_DIR"],
+                )
+            )
+    return stored
+
+
+def call_hpcr_wm_extraction(
+    engine: object,
+    ENABLED: bool,
+    SAVE: bool,
+    SAVE_HISTOGRAM: bool,
+    CAST: Union[None, callable],
+):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
+    if ENABLED is False:
+        if CAST:
+            result = cast_func(
+                stored=stored,
+                name=call_rois_extraction.__name__,
+                CAST=CAST,
+                SAVE=SAVE,
+            )
+            stored = result
+        return stored
+
+    data = read_stored_or_files(
+        stored=stored,
+        target_files="image",
+        target_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+    )
+
+    stored = hpcr_wm_extractor(
+        src=data,
+        save_hist=SAVE_HISTOGRAM,
+        output_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+    )
+
+    if CAST:
+        result = cast_func(
+            stored=stored,
+            name=call_rois_extraction.__name__,
+            CAST=CAST,
+            SAVE=SAVE,
+        )
+        stored = result
+    if SAVE:
+        for roi in stored:
+            asyncio.run(
+                save_async(
+                    src=roi.data,
+                    filename=(roi.structure + ".nii.gz"),
+                    header=engine.header,
+                    affine=engine.affine,
+                    suffix=roi.hemisphere,
+                    filepath=pipeline_settings["OUTPUT_HPCR_DIR"],
+                )
+            )
+    return stored
+
+
+def call_stats_extraction(
+    engine: object,
+    ENABLED: bool,
+    SAVE: bool,
+    SAVE_HISTOGRAM: bool,
+    CAST: Union[None, callable],
+):
+    stored = deepcopy(engine.stored_result)
+    pipeline_settings = deepcopy(engine.pipeline_settings)
+
+    if ENABLED is False:
+        if CAST:
+            result = cast_func(
+                stored=stored,
+                name=call_rois_extraction.__name__,
+                CAST=CAST,
+                SAVE=SAVE,
+            )
+            stored = result
+        return stored
+
+    data = read_stored_or_files(
+        stored=stored,
+        target_files="image",
+        target_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+    )
+
+    stored = hpcr_wm_extractor(
+        src=data,
+        save_hist=SAVE_HISTOGRAM,
+        output_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+    )
+
+    if CAST:
+        result = cast_func(
+            stored=stored,
+            name=call_rois_extraction.__name__,
+            CAST=CAST,
+            SAVE=SAVE,
+        )
+        stored = result
+    if SAVE:
+        for roi in stored:
+            asyncio.run(
+                save_async(
+                    src=roi.data,
+                    filename=(roi.structure + ".nii.gz"),
+                    header=engine.header,
+                    affine=engine.affine,
+                    suffix=roi.hemisphere,
+                    filepath=pipeline_settings["OUTPUT_HPCR_DIR"],
+                )
+            )
     return stored

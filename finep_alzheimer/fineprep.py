@@ -14,8 +14,12 @@ from finep_alzheimer.processes import (
     call_background_stripping,
     call_denoise_method,
     call_fastsurfer,
+    call_hpcr_image_extraction,
+    call_hpcr_mask_extraction,
+    call_hpcr_wm_extraction,
     call_n4_bias_field_correction,
     call_rois_extraction,
+    call_stats_extraction,
 )
 from finep_alzheimer.utils import (
     get_paths_and_params_from_subject_file as get_params,
@@ -367,6 +371,24 @@ class FINEPrep:
             func=call_rois_extraction,
             process_settings=config["rois-extraction"],
         )
+        # Hippocampus region (hpcr) extractions
+        engine.execute(
+            func=call_hpcr_mask_extraction,
+            process_settings=config["hpcr-mask-extraction"],
+        )
+        engine.execute(
+            func=call_hpcr_image_extraction,
+            process_settings=config["hpcr-image-extraction"],
+        )
+        engine.execute(
+            func=call_hpcr_wm_extraction,
+            process_settings=config["hpcr-wm-extraction"],
+        )
+        # Statiscs extraction
+        engine.execute(
+            func=call_stats_extraction,
+            process_settings=config["stats-extraction"],
+        )
 
 
 if __name__ == "__main__":
@@ -378,10 +400,10 @@ if __name__ == "__main__":
 
     output_dir = (
         "/home/andre/gitworkspace/ENACOM/FINEP/"
-        "finep_alzheimer/notebooks/data/output"
+        "finep_alzheimer/notebooks/data"
     )
 
-    prep = FINEPrep(subject=subject)
+    prep = FINEPrep(subject=subject, output_dir=output_dir)
 
     prep.run_alt()
     # prep.run_fastsurfer(

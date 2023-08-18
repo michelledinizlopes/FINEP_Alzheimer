@@ -1,7 +1,6 @@
 import logging
 import multiprocessing
 import threading
-from copy import deepcopy
 
 
 class Engine:
@@ -13,7 +12,10 @@ class Engine:
         self.lock = threading.Lock()  # For thread-safety
         self.logger = self._setup_logger()
         self.pipeline_settings = pipeline_settings
+        self.raw_affine = None
+        self.raw_header = None
         self.affine = None
+        self.header = None
 
     def _setup_logger(self):
         logger = logging.getLogger("FunctionEngine")
@@ -31,12 +33,7 @@ class Engine:
 
     def _execute_function(self, func, kwargs):
         with self.lock:
-            result = func(
-                deepcopy(self.stored_result),
-                pipeline_settings=self.pipeline_settings,
-                AFFINE=self.affine,
-                **kwargs,
-            )
+            result = func(self, **kwargs)
 
             self.stored_result = result
 

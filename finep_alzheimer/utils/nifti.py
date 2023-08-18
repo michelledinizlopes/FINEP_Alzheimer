@@ -184,6 +184,73 @@ def save(
     return full_img_path
 
 
+async def save_async(
+    src: Union[np.ndarray, sitk.Image],
+    filename: str,
+    header: nib.Nifti1Header,
+    affine: np.ndarray,
+    suffix: str = None,
+    filepath: str = None,
+) -> str:
+    """
+    Saves a NumPy array or SimpleITK Image as a NIfTI file.
+
+    Parameters
+    ----------
+    src : Union[np.ndarray, sitk.Image]
+        The input NumPy array or SimpleITK Image.
+    filename : str
+        The name of the output file.
+    header : nib.Nifti1Header
+        The NIfTI header.
+    affine : np.ndarray
+        The affine transformation matrix.
+    suffix : str, optional
+        The suffix to append to the filename. Defaults to None.
+    filepath : str, optional
+        The output directory to save the file. Defaults to None.
+
+    Returns
+    -------
+    str
+        The path to the saved NIfTI file.
+
+    Raises
+    ------
+    ValueError
+        If the src is not of types np.ndarray or sitk.Image.
+    """
+    if filepath:
+        if not os.path.exists(filepath):
+            os.makedirs(filepath, exist_ok=True)
+
+    if isinstance(src, sitk.Image):
+        nifti = nib.Nifti1Image(
+            sitk_to_ndarray(src), header=header, affine=affine
+        )
+    elif isinstance(src, np.ndarray):
+        nifti = nib.Nifti1Image(src, header=header, affine=affine)
+    else:
+        raise ValueError("src must be of types np.ndarray or sitk.Image")
+
+    if suffix:
+        filename = add_suffix_to_filename(filename=filename, suffix=suffix)
+
+    if filepath:
+        full_img_path = os.path.join(filepath, filename)
+    else:
+        full_img_path = filename
+
+    try:
+        nib.save(img=nifti, filename=full_img_path)
+    except Exception as e:
+        print(e)
+    else:
+        print(f"Done. {filename} stored at {filepath}")
+
+    return full_img_path
+
+
 if __name__ == "__main__":
     for root, folders, files in os.walk(
         "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/30899",
