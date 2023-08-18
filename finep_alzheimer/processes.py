@@ -1,4 +1,5 @@
 import asyncio
+import csv
 import logging
 import os
 from copy import deepcopy
@@ -16,6 +17,7 @@ from finep_alzheimer.preproc import (
     denoise_method,
     run_fastsurfer,
 )
+from finep_alzheimer.stats.stats import stats_extractor
 from finep_alzheimer.utils import add_suffix_to_filename, get_project_root
 from finep_alzheimer.utils.nifti import read_nifti_file, save, save_async
 from finep_alzheimer.utils.posproc import cast_func, read_stored_or_files
@@ -466,54 +468,42 @@ def call_hpcr_wm_extraction(
 def call_stats_extraction(
     engine: object,
     ENABLED: bool,
-    SAVE: bool,
-    SAVE_HISTOGRAM: bool,
-    CAST: Union[None, callable],
+    FILENAME: bool,
 ):
-    stored = deepcopy(engine.stored_result)
+    if ENABLED is False:
+        return
+
     pipeline_settings = deepcopy(engine.pipeline_settings)
 
-    if ENABLED is False:
-        if CAST:
-            result = cast_func(
-                stored=stored,
-                name=call_rois_extraction.__name__,
-                CAST=CAST,
-                SAVE=SAVE,
-            )
-            stored = result
-        return stored
+    metadata = [
+        "# Segmentation Statistics",
+        f"# Subject = {pipeline_settings['SUBJ_ID']}",
+        f"# Session = {pipeline_settings['SESSION']}",
+    ]
 
-    data = read_stored_or_files(
-        stored=stored,
-        target_files="image",
-        target_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
-    )
+    header = [
+        "NVoxels",
+        "Hemisphere",
+        "SurfaceArea",
+        "StructName",
+    ]
 
-    stored = hpcr_wm_extractor(
-        src=data,
-        save_hist=SAVE_HISTOGRAM,
-        output_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
-    )
+    with open(
+        os.path.join(pipeline_settings["OUTPUT_DSESSION_DIR"], FILENAME),
+        mode="w",
+    ) as file:
+        for line in metadata:
+            file.write(line + "\n")
 
-    if CAST:
-        result = cast_func(
-            stored=stored,
-            name=call_rois_extraction.__name__,
-            CAST=CAST,
-            SAVE=SAVE,
+        writer = csv.writer(file, delimiter="\t")
+        writer.writerow(header)
+
+        dict_writer = csv.DictWriter(file, fieldnames=header, delimiter="\t")
+        stats_extractor(
+            root_dirs=[
+                pipeline_settings["OUTPUT_ROIS_DIR"],
+                pipeline_settings["OUTPUT_HPCR_DIR"],
+            ],
+            dict_writer=dict_writer,
         )
-        stored = result
-    if SAVE:
-        for roi in stored:
-            asyncio.run(
-                save_async(
-                    src=roi.data,
-                    filename=(roi.structure + ".nii.gz"),
-                    header=engine.header,
-                    affine=engine.affine,
-                    suffix=roi.hemisphere,
-                    filepath=pipeline_settings["OUTPUT_HPCR_DIR"],
-                )
-            )
-    return stored
+    return
