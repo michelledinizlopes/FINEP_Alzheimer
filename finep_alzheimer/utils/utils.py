@@ -24,6 +24,7 @@ def regex_path_match(path: str) -> tuple:
         A tuple containing the extracted Subject ID, Session, and Run Number.
     """
     # Extract Subject ID
+    subject_id = None
     subject_id_match = re.search(r"/sub-(OAS\d+)", path)
     if subject_id_match:
         subject_id = subject_id_match.group(1)

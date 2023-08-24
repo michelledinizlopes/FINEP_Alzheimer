@@ -392,26 +392,16 @@ class FINEPrep:
 
 
 if __name__ == "__main__":
-    subject = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/data/"
-        "sub-OAS31139/ses-d0533/anat/"
-        "sub-OAS31139_ses-d0533_T1w.nii.gz"
-    )
+    subject = "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/presentation/"
+    sub1 = "sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
+    sub2 = "sub-OAS30027_ses-d2394_T1w.nii.gz"
+
+    subject = subject + sub1
 
     output_dir = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/"
-        "finep_alzheimer/notebooks/data"
+        "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/presentation/outputs"
     )
 
     prep = FINEPrep(subject=subject, output_dir=output_dir)
 
     prep.run_alt()
-    # prep.run_fastsurfer(
-    #     fastsurfer_script_path="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/fastsurfer.sh",
-    #     subject_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
-    #     output_dir="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007",
-    #     t1w_file="sub-OAS30007_ses-d0061_run-01_T1w.nii.gz",
-    #     derivatives_dir="fs_d0061",
-    #     fs_license_name="FreeSurfer_license.txt",
-    #     fs_license_dir="/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer",
-    # )

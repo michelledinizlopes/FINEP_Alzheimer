@@ -1,3 +1,4 @@
+import concurrent.futures
 import csv
 import logging
 import os
@@ -8,7 +9,7 @@ import pandas as pd
 from pydantic import BaseModel
 from skimage import measure
 
-from finep_alzheimer.utils.labels import label_lookups
+from finep_alzheimer.utils.labels import label_lookups, labels
 from finep_alzheimer.utils.nifti import read_nifti_file, save
 from finep_alzheimer.utils.utils import get_project_root
 
@@ -21,6 +22,10 @@ class RoiStructure(BaseModel):
     class Config:
         # Used to allow np.ndarray type
         arbitrary_types_allowed = True
+
+
+class RoiCanNotBeExtracted(Exception):
+    ...
 
 
 def save_statistics(
@@ -284,10 +289,20 @@ def roi_extractor(
     """
     label = label_lookups(structure, hemisphere)
     test_cond = np.in1d(src, label).reshape(src.shape)
-    roi = np.where(test_cond, 1, 0)
-    roi_info = RoiStructure(
-        structure=structure, hemisphere=hemisphere, data=roi
-    )
+    try:
+        roi = np.where(test_cond, 1, 0)
+    except Exception:
+        del label, test_cond, roi
+        raise RoiCanNotBeExtracted(
+            (
+                "The region of interesting precentral in portion "
+                "right could not be extracted"
+            )
+        )
+    else:
+        roi_info = RoiStructure(
+            structure=structure, hemisphere=hemisphere, data=roi
+        )
     return roi_info
 
 
@@ -295,6 +310,7 @@ def multi_rois_extractor(
     atlas: np.ndarray,
     structure: Union[str, list],
     hemisphere: Literal["left", "right", "both"],
+    num_workers: int = 4,
 ) -> None:
     if isinstance(structure, str):
         if structure in ["all", "All"]:
@@ -308,22 +324,41 @@ def multi_rois_extractor(
             hemisphere = [hemisphere]
 
     rois = []
-    for _roi in structure:
-        for hemi in hemisphere:
-            try:
-                rois.append(
-                    roi_extractor(src=atlas, structure=_roi, hemisphere=hemi)
+    with concurrent.futures.ProcessPoolExecutor(
+        max_workers=num_workers
+    ) as executor:
+        futures = []
+        for _roi in structure:
+            for hemi in hemisphere:
+                future = executor.submit(
+                    roi_extractor,
+                    src=atlas,
+                    structure=_roi,
+                    hemisphere=hemi,
                 )
-                logging.info(
-                    f"The region of interesting {_roi} in portion "
-                    f"{hemi} was extracted successfully"
-                )
-            except Exception as e:
-                logging.critical(
-                    f"The region of interesting {_roi} in portion "
-                    f"{hemi} could not be extracted"
-                )
-                logging.debug(f"With error: {e}")
+
+                futures.append(future)
+
+            for future in concurrent.futures.as_completed(futures):
+                try:
+                    # rois.append(
+                    #     roi_extractor(src=atlas, structure=_roi, hemisphere=hemi)
+                    # )
+                    roi = future.result()
+                except Exception as e:
+                    print(e)
+                    logging.critical(
+                        f"The region of interesting {_roi} in portion "
+                        f"{hemi} could not be extracted"
+                    )
+                    logging.debug(f"With error: {e}")
+                else:
+                    rois.append(roi)
+                    logging.info(
+                        f"The region of interesting {_roi} in portion "
+                        f"{hemi} was extracted successfully"
+                    )
+
     return rois
 
 

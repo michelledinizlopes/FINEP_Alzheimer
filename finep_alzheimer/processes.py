@@ -134,7 +134,7 @@ def call_denoise_method(
             )
             stored = result
         return stored
-    stored = denoise_method(src=stored, method=METHOD, **PARAMS)
+    stored = denoise_method(src=stored, METHOD=METHOD, **PARAMS)
     if CAST:
         result = cast_func(
             stored=stored,
