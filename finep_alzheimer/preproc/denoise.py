@@ -112,7 +112,7 @@ def wavelet(
 
 def denoise_method(
     src,
-    method: Literal["tv", "bilateral", "wavelet"] = "tv",
+    METHOD: Literal["tv", "bilateral", "wavelet"] = "tv",
     *args,
     **kwargs,
 ):
@@ -140,5 +140,5 @@ def denoise_method(
         "bilateral": bilateral,
         "wavelet": wavelet,
     }[
-        method
+        METHOD
     ](src, *args, **kwargs)

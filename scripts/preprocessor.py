@@ -1,9 +1,9 @@
 import os
 import subprocess
 
-from finep_alzheimer.background_strip import background_strip
-from finep_alzheimer.bias_correction import bias_field_correction
-from finep_alzheimer.utils.denoise import denoise_method
+from finep_alzheimer.preproc.background_stripping import background_strip
+from finep_alzheimer.preproc.bias_correction import bias_field_correction
+from finep_alzheimer.preproc.denoise import denoise_method
 from finep_alzheimer.utils.nifti import mgz2nii, read_nifti_file, save
 from finep_alzheimer.utils.utils import get_subject
 

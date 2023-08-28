@@ -1,14 +1,31 @@
+import concurrent.futures
 import csv
+import logging
 import os
-from typing import Literal
+from typing import Literal, Union
 
 import numpy as np
 import pandas as pd
+from pydantic import BaseModel
 from skimage import measure
 
-from finep_alzheimer.utils.labels import label_lookups
+from finep_alzheimer.utils.labels import label_lookups, labels
 from finep_alzheimer.utils.nifti import read_nifti_file, save
 from finep_alzheimer.utils.utils import get_project_root
+
+
+class RoiStructure(BaseModel):
+    structure: str
+    hemisphere: str
+    data: np.ndarray
+
+    class Config:
+        # Used to allow np.ndarray type
+        arbitrary_types_allowed = True
+
+
+class RoiCanNotBeExtracted(Exception):
+    ...
 
 
 def save_statistics(
@@ -246,6 +263,103 @@ def extract_rois_and_infos(
             except Exception as e:
                 print(e)
                 continue
+
+
+def roi_extractor(
+    src: np.ndarray,
+    structure: str,
+    hemisphere: Literal["left", "right", "both"],
+) -> RoiStructure:
+    """
+    Extract a region of interest (ROI) from the source image.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source image.
+    structure : str
+        The name of the segmented structure.
+    hemisphere : Literal["left", "right", "both"]
+        The hemisphere of the segmented structure.
+
+    Returns
+    -------
+    RoiStructure object, this object is a pydantic class BaseModel,
+        with values structure:str, hemisphere:str and data:np.ndarray
+    """
+    label = label_lookups(structure, hemisphere)
+    test_cond = np.in1d(src, label).reshape(src.shape)
+    try:
+        roi = np.where(test_cond, 1, 0)
+    except Exception:
+        del label, test_cond, roi
+        raise RoiCanNotBeExtracted(
+            (
+                "The region of interesting precentral in portion "
+                "right could not be extracted"
+            )
+        )
+    else:
+        roi_info = RoiStructure(
+            structure=structure, hemisphere=hemisphere, data=roi
+        )
+    return roi_info
+
+
+def multi_rois_extractor(
+    atlas: np.ndarray,
+    structure: Union[str, list],
+    hemisphere: Literal["left", "right", "both"],
+    num_workers: int = 4,
+) -> None:
+    if isinstance(structure, str):
+        if structure in ["all", "All"]:
+            structure = labels
+        else:
+            structure = [structure]
+    if isinstance(hemisphere, str):
+        if hemisphere in ["all", "All"]:
+            hemisphere = ["right", "left", "both"]
+        else:
+            hemisphere = [hemisphere]
+
+    rois = []
+    with concurrent.futures.ProcessPoolExecutor(
+        max_workers=num_workers
+    ) as executor:
+        futures = []
+        for _roi in structure:
+            for hemi in hemisphere:
+                future = executor.submit(
+                    roi_extractor,
+                    src=atlas,
+                    structure=_roi,
+                    hemisphere=hemi,
+                )
+
+                futures.append(future)
+
+            for future in concurrent.futures.as_completed(futures):
+                try:
+                    # rois.append(
+                    #     roi_extractor(src=atlas, structure=_roi, hemisphere=hemi)
+                    # )
+                    roi = future.result()
+                except Exception as e:
+                    print(e)
+                    logging.critical(
+                        f"The region of interesting {_roi} in portion "
+                        f"{hemi} could not be extracted"
+                    )
+                    logging.debug(f"With error: {e}")
+                else:
+                    rois.append(roi)
+                    logging.info(
+                        f"The region of interesting {_roi} in portion "
+                        f"{hemi} was extracted successfully"
+                    )
+
+    return rois
 
 
 if __name__ == "__main__":

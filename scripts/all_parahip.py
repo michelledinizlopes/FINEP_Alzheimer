@@ -3,10 +3,10 @@ import os
 
 import pandas as pd
 
-from finep_alzheimer.logger import logger_call, setup_logger
+from finep_alzheimer.core.logger import logger_call, setup_logger
+from finep_alzheimer.posproc.WM import calc_volume_and_area
 from finep_alzheimer.utils import get_paths_and_params_from_subject_file
 from finep_alzheimer.utils.nifti import read_nifti_file
-from finep_alzheimer.WM import calc_volume_and_area
 
 csv_header = [
     "subject",
