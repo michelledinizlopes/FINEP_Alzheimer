@@ -2,8 +2,8 @@ from typing import Literal
 
 import numpy as np
 
-from finep_alzheimer.config import load_config
-from finep_alzheimer.engine import Engine
+from finep_alzheimer.core.config import load_config
+from finep_alzheimer.core.engine import Engine
 from finep_alzheimer.processes import (
     call_background_stripping,
     call_denoise_method,

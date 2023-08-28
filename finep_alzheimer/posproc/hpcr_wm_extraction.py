@@ -9,7 +9,7 @@ import SimpleITK as sitk
 from scipy.stats import norm
 from sklearn.mixture import GaussianMixture as GMM
 
-from finep_alzheimer.logger import logger_call
+from finep_alzheimer.core.logger import logger_call
 from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 
 

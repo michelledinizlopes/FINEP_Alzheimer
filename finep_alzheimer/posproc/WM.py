@@ -6,7 +6,7 @@ import pandas as pd
 import SimpleITK as sitk
 from skimage import measure
 
-from finep_alzheimer.logger import logger_call, setup_logger
+from finep_alzheimer.core.logger import logger_call, setup_logger
 from finep_alzheimer.utils.nifti import save
 from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 

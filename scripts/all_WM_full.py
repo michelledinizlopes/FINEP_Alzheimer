@@ -5,7 +5,7 @@ import nibabel as nib
 import numpy as np
 import pandas as pd
 
-from finep_alzheimer.logger import logger_call, setup_logger
+from finep_alzheimer.core.logger import logger_call, setup_logger
 from finep_alzheimer.posproc.WM import (
     calc_volume_and_area,
     fill_rois_sum_mask,
