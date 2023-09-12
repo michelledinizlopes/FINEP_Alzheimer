@@ -30,11 +30,15 @@ def regex_path_match(path: str) -> tuple:
         subject_id = subject_id_match.group(1)
 
     # Extract Session
-    session_match = re.search(r"/ses-d(\d+)|/fs_d(\d+)/", path)
+    # session_match = re.search(r"/ses-d(\d+)|/fs_d(\d+)/", path)
+    # if session_match:
+    #     session = session_match.group(1) or session_match.group(2)
+    # else:
+    #     session = None
+    session_match = re.search(r"_ses(s{0,2})-([A-Za-z0-9]+)_", path)
     if session_match:
-        session = session_match.group(1) or session_match.group(2)
-    else:
-        session = None
+        session = session_match.group(2) if session_match else None
+        session = session.replace("d", "") if "d" in session else session
 
     # Extract Run Number
     run_number_match = re.search(r"_run-(\d{2})|/run-(\d{2})/", path)
@@ -78,7 +82,7 @@ def get_paths_and_params_from_subject_file(
     filename = splitted[-1]
 
     subj_id, session, run = regex_path_match(subj_path)
-    dsession = "d" + session if session else None
+    dsession = "d" + session
 
     if output_dir:
         output_dir = output_dir
