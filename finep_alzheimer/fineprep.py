@@ -146,8 +146,7 @@ class FINEPrep:
 
 if __name__ == "__main__":
     subject = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/"
-        "OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
+        "/home/enacom/Nifti_ID44/ID44_T1W/OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
     )
 
     prep = FINEPrep(subject=subject)
@@ -157,10 +156,11 @@ if __name__ == "__main__":
     # If you want to pass an output dir, comment the code above,
     # uncomment and try the code below
 
-    # output_dir = (
-    #     "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/presentation/outputs"
-    # )
+    #output_dir = (
+     #   "/home/enacom/Downloads/teste_fs_pipeline"
+    #)
 
-    # prep = FINEPrep(subject=subject, output_dir=output_dir)
+    #prep = FINEPrep(subject=subject, output_dir=output_dir)
 
-    # prep.run()
+    #prep.run()
+

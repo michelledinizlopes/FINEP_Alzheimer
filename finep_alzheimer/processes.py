@@ -1,5 +1,6 @@
 import asyncio
 import csv
+import json
 import logging
 import os
 from copy import deepcopy
@@ -465,20 +466,31 @@ def call_hpcr_wm_extraction(
     return stored
 
 
-def call_stats_extraction(
-    engine: object,
-    ENABLED: bool,
-    FILENAME: bool,
-):
+def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
     if ENABLED is False:
         return
 
     pipeline_settings = deepcopy(engine.pipeline_settings)
 
+    # json_path = "/home/enacom/Nifti_ID44/ID44_T1W/OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.json"
+    # with open(json_path) as f:
+    #     json_data = json.load(f)
+
     metadata = [
         "# Segmentation Statistics",
         f"# Subject = {pipeline_settings['SUBJ_ID']}",
         f"# Session = {pipeline_settings['SESSION']}",
+        f"# Sexo Biológico = Unknown",  # Default to Unknown
+        f"# Lateralidade = Unknown",  # Default to Unknown
+        f"# Escolaridade = Unknown",  # Default to Unknown
+        f"# Etnia = Unknown",  # Default to Unknown
+        f"# Idade = Unknown",
+        f"# Equipamento = Unknown",
+        f"# Intensidade Equipamento = Unknown",
+        f"# Modelo Equipamento = Unknown",
+        f"# Sequência = Unknown",
+        f"# Espessura  = Unknown",
+        f"# Varredura = Unknown",
     ]
 
     header = [
@@ -487,6 +499,81 @@ def call_stats_extraction(
         "SurfaceArea",
         "StructName",
     ]
+
+    # Find the CSV file in the root of the "FINEP-Alzheimer" folder
+    project_root = get_project_root()
+    csv_filename = "OASIS3_demographics.csv"
+    csv_path = os.path.join(project_root, csv_filename)
+
+    if os.path.exists(csv_path):
+        # Read the CSV table containing subject information
+        with open(csv_path, mode="r") as csv_file:
+            csv_reader = csv.DictReader(csv_file)
+            subject_info = None
+            subj_id = pipeline_settings["SUBJ_ID"]
+
+            # Find the row with matching subject ID
+            for row in csv_reader:
+                if row["OASISID"] == subj_id:
+                    subject_info = row
+                    break
+
+        if subject_info:
+            if subject_info["GENDER"] == "1":
+                metadata[3] = f"# Sexo Biológico = Female"
+            elif subject_info["GENDER"] == "2":
+                metadata[3] = f"# Sexo Biológico = Male"
+
+            metadata[4] = f"# Lateralidade = {subject_info['HAND']}"
+            metadata[5] = f"# Escolaridade = {subject_info['EDUC']}"
+            metadata[6] = f"# Etnia = {subject_info['race']}"
+            metadata[
+                7
+            ] = f"# Idade = {int(float(subject_info['AgeatEntry']) + int(pipeline_settings['SESSION']) // 365)}"
+
+    # Find the second CSV file in the root of the "FINEP-Alzheimer" folder
+    # csv_filename_sujeitos = "OASIS3_Completo.csv"
+    # csv_path_sujeitos = os.path.join(project_root, csv_filename_sujeitos)
+
+    # if os.path.exists(csv_path_sujeitos):
+    #     # Read the second CSV table
+    #     with open(csv_path_sujeitos, mode="r") as csv_file_sujeitos:
+    #         csv_reader_sujeitos = csv.DictReader(csv_file_sujeitos)
+
+    #         # Match subject and session day to find the corresponding row
+    #         for row in csv_reader_sujeitos:
+    #             if (
+    #                 row["OASIS_session_label"]
+    #                 == f"{pipeline_settings['SUBJ_ID']}_UDSb4_d{pipeline_settings['SESSION']}"
+    #             ):
+    #                 metadata[7] = f"# Idade = {row['age']}"
+
+    #                 break
+    csv_filename_json = "OASIS3_MR_json.csv"
+    csv_path_json = os.path.join(project_root, csv_filename_json)
+
+    if os.path.exists(csv_path_json):
+        # Read the second CSV table
+        with open(csv_path_json, mode="r") as csv_file_json:
+            csv_reader_json = csv.DictReader(csv_file_json)
+
+            # Match subject and session day to find the corresponding row
+            for row in csv_reader_json:
+                if (
+                    row["label"]
+                    == f"{pipeline_settings['SUBJ_ID']}_MR_d{pipeline_settings['SESSION']}"
+                ):
+                    metadata[8] = f"# Equipamento = {row['Manufacturer']}"
+                    metadata[
+                        9
+                    ] = f"# Intensidade Campo Magnético = {row['MagneticFieldStrength']} "
+                    metadata[
+                        10
+                    ] = f"# Modelo Equipamento = {row['ManufacturersModelName']}"
+                    metadata[11] = f"# Sequência = {row['SequenceVariant']}"
+                    metadata[12] = f"# Espessura = {row['SliceThickness']}"
+                    metadata[13] = f"# Varredura = {row['scan category']}"
+                    break
 
     with open(
         os.path.join(pipeline_settings["OUTPUT_DSESSION_DIR"], FILENAME),
@@ -506,4 +593,5 @@ def call_stats_extraction(
             ],
             dict_writer=dict_writer,
         )
+
     return
