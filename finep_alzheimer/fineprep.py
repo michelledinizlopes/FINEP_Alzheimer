@@ -15,9 +15,7 @@ from finep_alzheimer.processes import (
     call_rois_extraction,
     call_stats_extraction,
 )
-from finep_alzheimer.utils import (
-    get_paths_and_params_from_subject_file as get_params,
-)
+from finep_alzheimer.utils import get_paths_and_params_from_subject_file as get_params
 from finep_alzheimer.utils.nifti import read_nifti_file
 
 
@@ -95,7 +93,7 @@ class FINEPrep:
         config = self.config
         pipe_settings = config["pipeline"]
         header, img, affine, mask = self.load_image(subject_path=self.subject)
-        engine = Engine(pipeline_settings=pipe_settings)
+        engine = Engine(pipeline_settings=pipe_settings, header=header)
         engine.stored_result = (img, mask)
         engine.affine = affine
 
@@ -146,8 +144,7 @@ class FINEPrep:
 
 if __name__ == "__main__":
     subject = (
-        "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/"
-        "OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
+        "/home/enacom/Nifti_ID44/ID44_T1W/OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
     )
 
     prep = FINEPrep(subject=subject)
@@ -157,10 +154,11 @@ if __name__ == "__main__":
     # If you want to pass an output dir, comment the code above,
     # uncomment and try the code below
 
-    # output_dir = (
-    #     "/home/andre/gitworkspace/ENACOM/FINEP/TESTES/presentation/outputs"
-    # )
+    #output_dir = (
+     #   "/home/enacom/Downloads/teste_fs_pipeline"
+    #)
 
-    # prep = FINEPrep(subject=subject, output_dir=output_dir)
+    #prep = FINEPrep(subject=subject, output_dir=output_dir)
 
-    # prep.run()
+    #prep.run()
+
