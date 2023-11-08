@@ -467,30 +467,41 @@ def call_hpcr_wm_extraction(
 
 
 def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
+    def header_check(header):
+        try:
+            print(header)
+            zooms = header.get_zooms()
+        except Exception as e:
+            print(e)
+            return None
+        else:
+            return zooms
+
     if ENABLED is False:
         return
 
     pipeline_settings = deepcopy(engine.pipeline_settings)
-
-    # json_path = "/home/enacom/Nifti_ID44/ID44_T1W/OAS30007/sub-OAS30007_ses-d0061_run-01_T1w.json"
-    # with open(json_path) as f:
-    #     json_data = json.load(f)
+    header = deepcopy(engine.header)
+    voxels = header_check(header)
 
     metadata = [
         "# Segmentation Statistics",
         f"# Subject = {pipeline_settings['SUBJ_ID']}",
         f"# Session = {pipeline_settings['SESSION']}",
-        f"# Sexo Biológico = Unknown",  # Default to Unknown
-        f"# Lateralidade = Unknown",  # Default to Unknown
-        f"# Escolaridade = Unknown",  # Default to Unknown
-        f"# Etnia = Unknown",  # Default to Unknown
-        f"# Idade = Unknown",
-        f"# Equipamento = Unknown",
-        f"# Intensidade Equipamento = Unknown",
-        f"# Modelo Equipamento = Unknown",
-        f"# Sequência = Unknown",
-        f"# Espessura  = Unknown",
-        f"# Varredura = Unknown",
+        "# Biological_Sex = None",  # Default to None
+        "# Laterality = None",  # Default to None
+        "# Educational_Level = None",  # Default to None
+        "# Race = None",  # Default to None
+        "# Age = None",
+        "# Magnetic_Field_Strength = None",
+        f"# Voxel = {voxels}",
+        f"# Voxel_Size = {(voxels[0])*(voxels[1])*(voxels[2]) if voxels else None}",
+        f"# Slice_Thickness = {voxels[-1] if voxels else None}",
+        "# Sequence_Variant = None",
+        "# Scan_Category = None",
+        "# Echotime = None",
+        f"# Repetition_Time = None",
+        f"# Phase_Encoding = None"
     ]
 
     header = [
@@ -520,35 +531,17 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
 
         if subject_info:
             if subject_info["GENDER"] == "1":
-                metadata[3] = f"# Sexo Biológico = Female"
+                metadata[3] = f"# Biological_Sex = Female"
             elif subject_info["GENDER"] == "2":
-                metadata[3] = f"# Sexo Biológico = Male"
+                metadata[3] = f"# Biological_Sex = Male"
 
-            metadata[4] = f"# Lateralidade = {subject_info['HAND']}"
-            metadata[5] = f"# Escolaridade = {subject_info['EDUC']}"
-            metadata[6] = f"# Etnia = {subject_info['race']}"
+            metadata[4] = f"# Laterality = {subject_info['HAND']}"
+            metadata[5] = f"# Educational_Level = {subject_info['EDUC']}"
+            metadata[6] = f"# Race = {subject_info['race']}"
             metadata[
                 7
-            ] = f"# Idade = {int(float(subject_info['AgeatEntry']) + int(pipeline_settings['SESSION']) // 365)}"
+            ] = f"# Age = {int(float(subject_info['AgeatEntry']) + int(pipeline_settings['SESSION']) // 365)}"
 
-    # Find the second CSV file in the root of the "FINEP-Alzheimer" folder
-    # csv_filename_sujeitos = "OASIS3_Completo.csv"
-    # csv_path_sujeitos = os.path.join(project_root, csv_filename_sujeitos)
-
-    # if os.path.exists(csv_path_sujeitos):
-    #     # Read the second CSV table
-    #     with open(csv_path_sujeitos, mode="r") as csv_file_sujeitos:
-    #         csv_reader_sujeitos = csv.DictReader(csv_file_sujeitos)
-
-    #         # Match subject and session day to find the corresponding row
-    #         for row in csv_reader_sujeitos:
-    #             if (
-    #                 row["OASIS_session_label"]
-    #                 == f"{pipeline_settings['SUBJ_ID']}_UDSb4_d{pipeline_settings['SESSION']}"
-    #             ):
-    #                 metadata[7] = f"# Idade = {row['age']}"
-
-    #                 break
     csv_filename_json = "OASIS3_MR_json.csv"
     csv_path_json = os.path.join(project_root, csv_filename_json)
 
@@ -563,16 +556,15 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
                     row["label"]
                     == f"{pipeline_settings['SUBJ_ID']}_MR_d{pipeline_settings['SESSION']}"
                 ):
-                    metadata[8] = f"# Equipamento = {row['Manufacturer']}"
                     metadata[
-                        9
-                    ] = f"# Intensidade Campo Magnético = {row['MagneticFieldStrength']} "
-                    metadata[
-                        10
-                    ] = f"# Modelo Equipamento = {row['ManufacturersModelName']}"
-                    metadata[11] = f"# Sequência = {row['SequenceVariant']}"
-                    metadata[12] = f"# Espessura = {row['SliceThickness']}"
-                    metadata[13] = f"# Varredura = {row['scan category']}"
+                        8
+                    ] = f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
+
+                    metadata[12] = f"# Sequence_Variant = {row['SequenceVariant']}"
+                    metadata[13] = f"# Scan_Category = {row['scan category']}"
+                    metadata[14] = f"# Echotime = {row['EchoTime']}"
+                    metadata[15] = f"# Repetition_Time = {row['RepetitionTime']}"
+                    metadata[16] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
                     break
 
     with open(

@@ -15,9 +15,7 @@ from finep_alzheimer.processes import (
     call_rois_extraction,
     call_stats_extraction,
 )
-from finep_alzheimer.utils import (
-    get_paths_and_params_from_subject_file as get_params,
-)
+from finep_alzheimer.utils import get_paths_and_params_from_subject_file as get_params
 from finep_alzheimer.utils.nifti import read_nifti_file
 
 
@@ -95,7 +93,7 @@ class FINEPrep:
         config = self.config
         pipe_settings = config["pipeline"]
         header, img, affine, mask = self.load_image(subject_path=self.subject)
-        engine = Engine(pipeline_settings=pipe_settings)
+        engine = Engine(pipeline_settings=pipe_settings, header=header)
         engine.stored_result = (img, mask)
         engine.affine = affine
 
