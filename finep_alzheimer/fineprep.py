@@ -97,7 +97,7 @@ class FINEPrep:
         header, img, affine, mask = self.load_image(subject_path=self.subject)
         engine = Engine(pipeline_settings=pipe_settings, header=header)
         engine.stored_result = (img, mask)
-        engine.affine = affine
+        engine.raw_affine = affine
 
         # Preprocessing steps
         engine.execute(

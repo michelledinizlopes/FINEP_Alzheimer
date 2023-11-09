@@ -220,11 +220,11 @@ def call_rois_extraction(
         return stored
 
     atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
-    fast_hdr, atlas, fast_affine = read_nifti_file(
+    hdr, atlas, affine = read_nifti_file(
         src=os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], atlas_name),
         return_affine=True,
     )
-    engine.fast_affine, engine.fast_header = fast_affine, fast_hdr
+    engine.affine, engine.header = affine, hdr
 
     stored = multi_rois_extractor(
         atlas=atlas, structure=ROIS, hemisphere=HEMISPHERE
@@ -244,7 +244,7 @@ def call_rois_extraction(
                     src=roi.data,
                     filename=(roi.structure + ".nii.gz"),
                     header=engine.header,
-                    affine=engine.fast_affine,
+                    affine=engine.affine,
                     suffix=roi.hemisphere,
                     filepath=pipeline_settings["OUTPUT_ROIS_DIR"],
                 )
@@ -477,7 +477,7 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
         return
 
     pipeline_settings = deepcopy(engine.pipeline_settings)
-    header = deepcopy(engine.header)
+    header = deepcopy(engine.raw_header)
     voxels = header_check(header)
 
     metadata = [
@@ -500,7 +500,7 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
         "# Phase_Encoding = None",
     ]
 
-    header = [
+    csv_header = [
         "NVoxels",
         "Hemisphere",
         "SurfaceArea",
@@ -517,9 +517,11 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
             file.write(line + "\n")
 
         writer = csv.writer(file, delimiter="\t")
-        writer.writerow(header)
+        writer.writerow(csv_header)
 
-        dict_writer = csv.DictWriter(file, fieldnames=header, delimiter="\t")
+        dict_writer = csv.DictWriter(
+            file, fieldnames=csv_header, delimiter="\t"
+        )
         stats_extractor(
             root_dirs=[
                 pipeline_settings["OUTPUT_ROIS_DIR"],

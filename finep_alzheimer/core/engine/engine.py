@@ -14,11 +14,9 @@ class Engine:
         self.logger = self._setup_logger()
         self.pipeline_settings = pipeline_settings
         self.raw_affine = None
-        self.raw_header = None
+        self.raw_header = header
         self.affine = None
-        self.fast_affine = None
-        self.header = header
-        self.fast_affine = None
+        self.header = None
 
     def _setup_logger(self):
         logger = logging.getLogger("FunctionEngine")
