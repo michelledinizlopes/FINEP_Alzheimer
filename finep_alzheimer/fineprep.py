@@ -145,7 +145,7 @@ class FINEPrep:
 
 
 if __name__ == "__main__":
-    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30035/sub-OAS30035_ses-d2218_run-01_T1w.nii.gz"
+    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
 
