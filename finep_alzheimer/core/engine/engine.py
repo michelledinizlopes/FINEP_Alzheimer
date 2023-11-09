@@ -6,8 +6,8 @@ import threading
 class Engine:
     def __init__(
         self,
-        pipeline_settings: dict, 
-        header = None,
+        pipeline_settings: dict,
+        header=None,
     ):
         self.stored_result = (None, None)
         self.lock = threading.Lock()  # For thread-safety
@@ -16,7 +16,9 @@ class Engine:
         self.raw_affine = None
         self.raw_header = None
         self.affine = None
+        self.fast_affine = None
         self.header = header
+        self.fast_affine = None
 
     def _setup_logger(self):
         logger = logging.getLogger("FunctionEngine")

@@ -1,3 +1,4 @@
+import csv
 import os
 import re
 from copy import deepcopy
@@ -95,6 +96,10 @@ def get_paths_and_params_from_subject_file(
             output_dir = os.path.join(os.sep, *splitted[:-1])
 
     output_subj_dir = os.path.join(output_dir, f"sub-{subj_id}")
+    if run:
+        output_subj_dir = os.path.join(
+            output_dir, f"sub-{subj_id}", f"run_{run}"
+        )
     output_dsession_dir = os.path.join(output_subj_dir, f"fs_{dsession}")
     output_mri_dir = os.path.join(output_dsession_dir, "mri")
     output_rois_dir = os.path.join(output_dsession_dir, "rois")
@@ -349,6 +354,72 @@ def apply_mask(
     overlay[mask > 0] = src[mask > 0]
 
     return overlay
+
+
+def populate_metadata(metadata: list, settings: dict):
+    # Find the CSV file in the root of the "FINEP-Alzheimer" folder
+    project_root = get_project_root()
+    csv_filename = "OASIS3_demographics.csv"
+    csv_path = os.path.join(project_root, csv_filename)
+
+    if os.path.exists(csv_path):
+        # Read the CSV table containing subject information
+        with open(csv_path, mode="r") as csv_file:
+            csv_reader = csv.DictReader(csv_file)
+            subject_info = None
+            subj_id = settings["SUBJ_ID"]
+
+            # Find the row with matching subject ID
+            for row in csv_reader:
+                if row["OASISID"] == subj_id:
+                    subject_info = row
+                    break
+
+        if subject_info:
+            if subject_info["GENDER"] == "1":
+                metadata[3] = "# Biological_Sex = Female"
+            elif subject_info["GENDER"] == "2":
+                metadata[3] = "# Biological_Sex = Male"
+
+            metadata[4] = f"# Laterality = {subject_info['HAND']}"
+            metadata[5] = f"# Educational_Level = {subject_info['EDUC']}"
+            metadata[6] = f"# Race = {subject_info['race']}"
+            metadata[
+                7
+            ] = f"# Age = {int(float(subject_info['AgeatEntry']) + int(settings['SESSION']) // 365)}"
+
+    csv_filename_json = "OASIS3_MR_json.csv"
+    csv_path_json = os.path.join(project_root, csv_filename_json)
+
+    if os.path.exists(csv_path_json):
+        # Read the second CSV table
+        with open(csv_path_json, mode="r") as csv_file_json:
+            csv_reader_json = csv.DictReader(csv_file_json)
+
+            # Match subject and session day to find the corresponding row
+            for row in csv_reader_json:
+                if (
+                    row["label"]
+                    == f"{settings['SUBJ_ID']}_MR_d{settings['SESSION']}"
+                ):
+                    metadata[
+                        8
+                    ] = f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
+
+                    metadata[
+                        12
+                    ] = f"# Sequence_Variant = {row['SequenceVariant']}"
+                    metadata[13] = f"# Scan_Category = {row['scan category']}"
+                    metadata[14] = f"# Echotime = {row['EchoTime']}"
+                    metadata[
+                        15
+                    ] = f"# Repetition_Time = {row['RepetitionTime']}"
+                    metadata[
+                        16
+                    ] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
+                    break
+
+    return metadata
 
 
 # def get_match_csv_line(target: str):

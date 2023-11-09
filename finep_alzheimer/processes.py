@@ -1,12 +1,8 @@
 import asyncio
 import csv
-import json
-import logging
 import os
 from copy import deepcopy
 from typing import Union
-
-import numpy as np
 
 from finep_alzheimer.posproc.hpcr_image_extraction import hpcr_image_extractor
 from finep_alzheimer.posproc.hpcr_mask_extraction import hpcr_mask_extractor
@@ -22,6 +18,7 @@ from finep_alzheimer.stats.stats import stats_extractor
 from finep_alzheimer.utils import add_suffix_to_filename, get_project_root
 from finep_alzheimer.utils.nifti import read_nifti_file, save, save_async
 from finep_alzheimer.utils.posproc import cast_func, read_stored_or_files
+from finep_alzheimer.utils.utils import populate_metadata
 
 
 def call_background_stripping(
@@ -223,11 +220,11 @@ def call_rois_extraction(
         return stored
 
     atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
-    hdr, atlas, affine = read_nifti_file(
+    fast_hdr, atlas, fast_affine = read_nifti_file(
         src=os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], atlas_name),
         return_affine=True,
     )
-    engine.affine, engine.header = affine, hdr
+    engine.fast_affine, engine.fast_header = fast_affine, fast_hdr
 
     stored = multi_rois_extractor(
         atlas=atlas, structure=ROIS, hemisphere=HEMISPHERE
@@ -247,7 +244,7 @@ def call_rois_extraction(
                     src=roi.data,
                     filename=(roi.structure + ".nii.gz"),
                     header=engine.header,
-                    affine=engine.affine,
+                    affine=engine.fast_affine,
                     suffix=roi.hemisphere,
                     filepath=pipeline_settings["OUTPUT_ROIS_DIR"],
                 )
@@ -469,7 +466,6 @@ def call_hpcr_wm_extraction(
 def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
     def header_check(header):
         try:
-            print(header)
             zooms = header.get_zooms()
         except Exception as e:
             print(e)
@@ -488,10 +484,10 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
         "# Segmentation Statistics",
         f"# Subject = {pipeline_settings['SUBJ_ID']}",
         f"# Session = {pipeline_settings['SESSION']}",
-        "# Biological_Sex = None",  # Default to None
-        "# Laterality = None",  # Default to None
-        "# Educational_Level = None",  # Default to None
-        "# Race = None",  # Default to None
+        "# Biological_Sex = None",
+        "# Laterality = None",
+        "# Educational_Level = None",
+        "# Race = None",
         "# Age = None",
         "# Magnetic_Field_Strength = None",
         f"# Voxel = {voxels}",
@@ -511,67 +507,7 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
         "StructName",
     ]
 
-    # Find the CSV file in the root of the "FINEP-Alzheimer" folder
-    project_root = get_project_root()
-    csv_filename = "OASIS3_demographics.csv"
-    csv_path = os.path.join(project_root, csv_filename)
-
-    if os.path.exists(csv_path):
-        # Read the CSV table containing subject information
-        with open(csv_path, mode="r") as csv_file:
-            csv_reader = csv.DictReader(csv_file)
-            subject_info = None
-            subj_id = pipeline_settings["SUBJ_ID"]
-
-            # Find the row with matching subject ID
-            for row in csv_reader:
-                if row["OASISID"] == subj_id:
-                    subject_info = row
-                    break
-
-        if subject_info:
-            if subject_info["GENDER"] == "1":
-                metadata[3] = "# Biological_Sex = Female"
-            elif subject_info["GENDER"] == "2":
-                metadata[3] = "# Biological_Sex = Male"
-
-            metadata[4] = f"# Laterality = {subject_info['HAND']}"
-            metadata[5] = f"# Educational_Level = {subject_info['EDUC']}"
-            metadata[6] = f"# Race = {subject_info['race']}"
-            metadata[
-                7
-            ] = f"# Age = {int(float(subject_info['AgeatEntry']) + int(pipeline_settings['SESSION']) // 365)}"
-
-    csv_filename_json = "OASIS3_MR_json.csv"
-    csv_path_json = os.path.join(project_root, csv_filename_json)
-
-    if os.path.exists(csv_path_json):
-        # Read the second CSV table
-        with open(csv_path_json, mode="r") as csv_file_json:
-            csv_reader_json = csv.DictReader(csv_file_json)
-
-            # Match subject and session day to find the corresponding row
-            for row in csv_reader_json:
-                if (
-                    row["label"]
-                    == f"{pipeline_settings['SUBJ_ID']}_MR_d{pipeline_settings['SESSION']}"
-                ):
-                    metadata[
-                        8
-                    ] = f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
-
-                    metadata[
-                        12
-                    ] = f"# Sequence_Variant = {row['SequenceVariant']}"
-                    metadata[13] = f"# Scan_Category = {row['scan category']}"
-                    metadata[14] = f"# Echotime = {row['EchoTime']}"
-                    metadata[
-                        15
-                    ] = f"# Repetition_Time = {row['RepetitionTime']}"
-                    metadata[
-                        16
-                    ] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
-                    break
+    metadata = populate_metadata(metadata=metadata, settings=pipeline_settings)
 
     with open(
         os.path.join(pipeline_settings["OUTPUT_DSESSION_DIR"], FILENAME),
