@@ -500,8 +500,8 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
         "# Sequence_Variant = None",
         "# Scan_Category = None",
         "# Echotime = None",
-        f"# Repetition_Time = None",
-        f"# Phase_Encoding = None"
+        "# Repetition_Time = None",
+        "# Phase_Encoding = None",
     ]
 
     header = [
@@ -531,9 +531,9 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
 
         if subject_info:
             if subject_info["GENDER"] == "1":
-                metadata[3] = f"# Biological_Sex = Female"
+                metadata[3] = "# Biological_Sex = Female"
             elif subject_info["GENDER"] == "2":
-                metadata[3] = f"# Biological_Sex = Male"
+                metadata[3] = "# Biological_Sex = Male"
 
             metadata[4] = f"# Laterality = {subject_info['HAND']}"
             metadata[5] = f"# Educational_Level = {subject_info['EDUC']}"
@@ -560,11 +560,17 @@ def call_stats_extraction(engine: object, ENABLED: bool, FILENAME: bool):
                         8
                     ] = f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
 
-                    metadata[12] = f"# Sequence_Variant = {row['SequenceVariant']}"
+                    metadata[
+                        12
+                    ] = f"# Sequence_Variant = {row['SequenceVariant']}"
                     metadata[13] = f"# Scan_Category = {row['scan category']}"
                     metadata[14] = f"# Echotime = {row['EchoTime']}"
-                    metadata[15] = f"# Repetition_Time = {row['RepetitionTime']}"
-                    metadata[16] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
+                    metadata[
+                        15
+                    ] = f"# Repetition_Time = {row['RepetitionTime']}"
+                    metadata[
+                        16
+                    ] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
                     break
 
     with open(
