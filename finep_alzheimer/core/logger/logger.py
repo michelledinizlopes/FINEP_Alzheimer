@@ -15,7 +15,7 @@ def summarize_numpy_array(arr):
 
 def setup_logger(filename=None):
     logging.basicConfig(
-        format="%(asctime)s %(name)s [%(levelname)s]:\n\t %(message)s",
+        format="[%(asctime)s %(name)s %(levelname)s]: %(message)s",
         datefmt="%y/%m/%d-%H:%M:%S",
         level=logging.DEBUG,
         filename=filename,
@@ -23,7 +23,7 @@ def setup_logger(filename=None):
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.DEBUG)
     formatter = logging.Formatter(
-        "%(asctime)s %(name)s [%(levelname)s]:\n\t%(message)s"
+        "[%(asctime)s %(name)s %(levelname)s]: %(message)s"
     )
     console_handler.setFormatter(formatter)
     logging.getLogger("").addHandler(console_handler)
