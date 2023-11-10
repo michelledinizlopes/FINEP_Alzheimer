@@ -1,5 +1,4 @@
 import csv
-import logging
 import os
 
 from finep_alzheimer.core.logger import setup_logger
@@ -14,28 +13,29 @@ def run_pipeline(image_path, output_dir):
 
 
 # Function to process a directory and update CSV
-def process_directory(root_dir, output_dir, csv_path, csv_writer):
-    for subdir, _, files in os.walk(root_dir):
-        for file in files:
-            if file.endswith("T1w.nii.gz"):
-                image_path = os.path.join(subdir, file)
+def process_directory(root_dir, output_dir, csv_path):
+    with open(csv_path, mode="a", newline="") as csv_file:
+        csv_writer = csv.writer(csv_file)
 
-                # Skip if image path is already in CSV
-                if image_path_in_csv(image_path, csv_path):
-                    continue
+        for subdir, _, files in os.walk(root_dir):
+            for file in files:
+                if file.endswith("T1w.nii.gz"):
+                    image_path = os.path.join(subdir, file)
 
-                try:
-                    run_pipeline(image_path, output_dir)
-                    status = 1  # Success
-                    error = ""
-                    logging.debug(f"{image_path} (OK)")
-                except Exception as e:
-                    status = 0  # Failure
-                    error = str(e)
-                    logging.debug(f"{image_path} (ERROR) - {error}")
+                    # Skip if image path is already in CSV
+                    if image_path_in_csv(image_path, csv_path):
+                        continue
 
-                # Write to CSV
-                csv_writer.write([image_path, status, error])
+                    try:
+                        run_pipeline(image_path, output_dir)
+                        status = 1  # Success
+                        error = ""
+                    except Exception as e:
+                        status = 0  # Failure
+                        error = str(e)
+
+                    # Write to CSV
+                    csv_writer.writerow([image_path, status, error])
 
 
 # Function to check if image path is in the CSV
@@ -66,9 +66,5 @@ if os.path.exists(csv_file_path) is False:
         csv_writer.writerow(["image_path", "status", "error"])
 
 
-with open(csv_file_path, mode="a") as csv_file:
-    csv_writer = csv.writer(csv_file)
-    # Process the directory and update CSV
-    process_directory(
-        root_directory, output_directory, csv_file_path, csv_writer
-    )
+# Process the directory and update CSV
+process_directory(root_directory, output_directory, csv_file_path)
