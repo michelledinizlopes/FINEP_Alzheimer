@@ -1,6 +1,7 @@
 import csv
 import os
 
+from finep_alzheimer.core.logger import setup_logger
 from finep_alzheimer.fineprep import FINEPrep
 
 
@@ -54,9 +55,12 @@ def image_path_in_csv(image_path, csv_path):
 root_directory = "/path/to/root_directory"
 output_directory = "/home/user/output"
 csv_file_path = os.path.join(root_directory, "run_status.csv")
+logging_file_path = os.path.join(root_directory, "logging.log")
+
+setup_logger(filename=logging_file_path)
 
 # Create CSV file if not exists
-if not os.path.exists(csv_file_path):
+if os.path.exists(csv_file_path) is False:
     with open(csv_file_path, mode="w", newline="") as csv_file:
         csv_writer = csv.writer(csv_file)
         csv_writer.writerow(["image_path", "status", "error"])
