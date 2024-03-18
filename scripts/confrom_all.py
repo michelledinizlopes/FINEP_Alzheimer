@@ -7,11 +7,13 @@ import numpy as np
 from finep_alzheimer.utils.utils import get_paths_and_params_from_subject_file
 
 
-def conform_image(image_path, output_dir, target_shape=(256, 256, 256)):
-    params = get_paths_and_params_from_subject_file(
-        subj_path=image_path, output_dir=output_dir, create_subdirs=False
-    )
-    print(params["FILENAME"])
+def conform_image(
+    image_path, file_name, output_dir, target_shape=(256, 256, 256)
+):
+    # params = get_paths_and_params_from_subject_file(
+    #     subj_path=image_path, output_dir=output_dir, create_subdirs=False
+    # )
+    # print(params["FILENAME"])
     # Load the image
     img = nib.load(image_path)
     data = img.get_fdata()
@@ -28,8 +30,8 @@ def conform_image(image_path, output_dir, target_shape=(256, 256, 256)):
 
     # Create a new Nifti image with the padded and conformed data
     conformed_img = nib.Nifti1Image(padded_data, img.affine, img.header)
-    os.makedirs(params["OUTPUT_SUBJ_DIR"], exist_ok=True)
-    output = os.path.join(params["OUTPUT_SUBJ_DIR"], params["FILENAME"])
+    os.makedirs(output_dir, exist_ok=True)
+    output = os.path.join(output_dir, file_name)
     print(output)
     nib.save(
         conformed_img,
@@ -47,10 +49,15 @@ for root, dirs, files in os.walk(root_dir):
             data.append(os.path.join(root, file))
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor() as executor:
-        futures = [
-            executor.submit(conform_image, file_data, output_dir=output_dir)
-            for file_data in data
-        ]
-        for future in as_completed(futures):
-            future.result()
+    # with ThreadPoolExecutor() as executor:
+    #     futures = [
+    #         executor.submit(conform_image, file_data, output_dir=output_dir)
+    #         for file_data in data
+    #     ]
+    #     for future in as_completed(futures):
+    #         future.result()
+    conform_image(
+        image_path="/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/flanker_dataset/sub-25/anat/sub-25_T1w.nii.gz",
+        file_name="sub-25_T1w.nii.gz",
+        output_dir="/home/andre/gitworkspace",
+    )
