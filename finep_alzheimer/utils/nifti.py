@@ -1,11 +1,17 @@
+import logging
 import os
 from typing import Literal, Union
 
 import nibabel as nib
 import numpy as np
 import SimpleITK as sitk
+from nibabel.processing import conform
 
-from finep_alzheimer.utils.utils import add_suffix_to_filename, sitk_to_ndarray
+from finep_alzheimer.utils.utils import (
+    add_suffix_to_filename,
+    normalize_0_255_uint8,
+    sitk_to_ndarray,
+)
 
 
 def read_nifti_file(src: str, return_affine: bool = False):
@@ -84,6 +90,31 @@ def read_nifti_slice(
             slice_img = src[:, :, target_slice]
 
     return slice_img
+
+
+def conform_and_normalize_nifti_image(
+    filepath: str, filename: str, subject_id: str, output_base_dir: str
+):
+    try:
+        raw_data = nib.load(filepath)
+        norm_voxel = conform(raw_data, order=0)
+
+        img = norm_voxel.get_fdata()
+        norm_img = normalize_0_255_uint8(src=img)
+
+        new_dir_path = os.path.join(output_base_dir, subject_id)
+        os.makedirs(new_dir_path, exist_ok=True)
+
+        nft_image = nib.Nifti1Image(norm_img, affine=norm_voxel.affine)
+
+        image_final_path = os.path.join(new_dir_path, filename)
+        nib.save(nft_image, image_final_path)
+
+        logging.info(f"The file {filename} is OK")
+
+    except Exception as e:
+        logging.warning(f"The file {filename} raised the error")
+        logging.error(e)
 
 
 def mgz2nii(mgz_path: str, output_path: str = ".") -> str:
