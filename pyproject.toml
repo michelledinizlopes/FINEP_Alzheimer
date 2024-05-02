@@ -28,6 +28,9 @@ xgboost = "^1.7.6"
 scikit-plot = "^0.3.7"
 tqdm = "^4.65.0"
 pydantic = "^2.1.1"
+medpy = "^0.5.1"
+umap-learn = "^0.5.6"
+pywavelets = "^1.6.0"
 
 
 [tool.poetry.group.dev.dependencies]

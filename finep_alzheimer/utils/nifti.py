@@ -14,7 +14,27 @@ from finep_alzheimer.utils.utils import (
 )
 
 
-def read_nifti_file(src: str, return_affine: bool = False):
+def conform_and_normalize_nifti_image(src: nib.Nifti1Image):
+    try:
+        norm_voxel = conform(src, order=0)
+        img = norm_voxel.get_fdata()
+        norm_img = normalize_0_255_uint8(src=img)
+        nft_image = nib.Nifti1Image(norm_img, affine=norm_voxel.affine)
+
+    except Exception as e:
+        logging.warning("The conform process raised the error")
+        logging.error(e)
+
+    else:
+        logging.info(
+            "The image was conformed in dimensions 256x256x256 and normalized beteween 0-255 uint8"
+        )
+        return nft_image
+
+
+def read_nifti_file(
+    src: str, return_affine: bool = False, normalize: bool = True
+) -> tuple:
     """
     Reads a NIfTI file and returns the header and image data.
 
@@ -24,6 +44,8 @@ def read_nifti_file(src: str, return_affine: bool = False):
         The path to the NIfTI file.
     return_affine : bool, optional
         Whether to return the affine matrix or not. Defaults to False.
+    normalize : bool, optional
+        Whether to normalize the image or not. Defaults to True.
 
     Returns
     -------
@@ -32,12 +54,17 @@ def read_nifti_file(src: str, return_affine: bool = False):
         If return_affine is True, the tuple also contains the affine matrix.
     """
     raw = nib.load(src)
-    raw_header = raw.header
-    raw_img = raw.get_fdata()
+    if normalize:
+        normalized = conform_and_normalize_nifti_image(src=raw)
+        header, img = normalized.header, normalized.get_fdata()
+        affine = normalized.affine
+    else:
+        header, img = raw.header, raw.get_fdata()
+        affine = raw.affine
 
     if return_affine:
-        return (raw_header, raw_img, raw.affine)
-    return (raw_header, raw_img)
+        return header, img, affine
+    return header, img
 
 
 def read_nifti_slice(
@@ -90,31 +117,6 @@ def read_nifti_slice(
             slice_img = src[:, :, target_slice]
 
     return slice_img
-
-
-def conform_and_normalize_nifti_image(
-    filepath: str, filename: str, subject_id: str, output_base_dir: str
-):
-    try:
-        raw_data = nib.load(filepath)
-        norm_voxel = conform(raw_data, order=0)
-
-        img = norm_voxel.get_fdata()
-        norm_img = normalize_0_255_uint8(src=img)
-
-        new_dir_path = os.path.join(output_base_dir, subject_id)
-        os.makedirs(new_dir_path, exist_ok=True)
-
-        nft_image = nib.Nifti1Image(norm_img, affine=norm_voxel.affine)
-
-        image_final_path = os.path.join(new_dir_path, filename)
-        nib.save(nft_image, image_final_path)
-
-        logging.info(f"The file {filename} is OK")
-
-    except Exception as e:
-        logging.warning(f"The file {filename} raised the error")
-        logging.error(e)
 
 
 def mgz2nii(mgz_path: str, output_path: str = ".") -> str:

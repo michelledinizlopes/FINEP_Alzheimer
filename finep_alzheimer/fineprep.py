@@ -1,9 +1,12 @@
+import os
 from typing import Literal
 
+import nibabel as nib
 import numpy as np
 
 from finep_alzheimer.core.config import load_config
 from finep_alzheimer.core.engine import Engine
+from finep_alzheimer.preproc import validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
     call_denoise_method,
@@ -59,8 +62,9 @@ class FINEPrep:
                 create_subdirs=True,
             )
         )
+        self.preproc_subject = None
 
-    def load_image(self, subject_path):
+    def load_image(self, subject_path: str, save: bool = True):
         """
         Loads an image and returns header, image data, affine, and a mask.
 
@@ -75,8 +79,19 @@ class FINEPrep:
             A tuple containing the header, image data, affine, and a mask.
         """
         header, img, affine = read_nifti_file(
-            src=subject_path, return_affine=True
+            src=subject_path, return_affine=True, normalize=True
         )
+
+        if save:
+            pipe_settings = self.config["pipeline"]
+            save_path = pipe_settings["OUTPUT_PREPROC_DIR"]
+            filename = os.path.basename(self.subject)
+            filename_out = os.path.join(save_path, f"Preproc_{filename}")
+            self.preproc_subject = filename_out
+
+            nifti_img = nib.Nifti1Image(img, affine, header=header)
+            nib.save(nifti_img, filename_out)
+
         mask = np.zeros_like(img)
         return header, img, affine, mask
 
@@ -94,10 +109,15 @@ class FINEPrep:
         """
         config = self.config
         pipe_settings = config["pipeline"]
-        header, img, affine, mask = self.load_image(subject_path=self.subject)
+        header, img, affine, mask = self.load_image(
+            subject_path=self.subject, save=True
+        )
         engine = Engine(pipeline_settings=pipe_settings, header=header)
         engine.stored_result = (img, mask)
         engine.raw_affine = affine
+
+        # Validation
+        validation_dsmri(src=self.preproc_subject, pipe_settings=pipe_settings)
 
         # Preprocessing steps
         engine.execute(
@@ -145,7 +165,10 @@ class FINEPrep:
 
 
 if __name__ == "__main__":
-    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
+    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
+    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
+    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w_conformed/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
+    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30040/sub-OAS30040_ses-d4230_run-02_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
 
@@ -154,7 +177,8 @@ if __name__ == "__main__":
     # If you want to pass an output dir, comment the code above,
     # uncomment and try the code below
 
-    output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/test"
+    # output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/test"
+    output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/ALZHEIMER/FINEP-Alzheimer/notebooks/data/teste_dsmri_3"
 
     prep = FINEPrep(subject=subject, output_dir=output_dir)
 

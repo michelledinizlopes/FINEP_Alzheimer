@@ -104,7 +104,8 @@ def get_paths_and_params_from_subject_file(
     output_mri_dir = os.path.join(output_dsession_dir, "mri")
     output_rois_dir = os.path.join(output_dsession_dir, "rois")
     output_hpcr_dir = os.path.join(output_dsession_dir, "hpcr")
-    outpur_preproc_dir = os.path.join(output_dsession_dir, "preproc")
+    output_preproc_dir = os.path.join(output_dsession_dir, "preproc")
+    output_validation_dir = os.path.join(output_dsession_dir, "validation")
 
     if create_subdirs:
         for __dir in [
@@ -113,7 +114,8 @@ def get_paths_and_params_from_subject_file(
             output_mri_dir,
             output_rois_dir,
             output_hpcr_dir,
-            outpur_preproc_dir,
+            output_preproc_dir,
+            output_validation_dir,
         ]:
             os.makedirs(__dir, exist_ok=True)
 
@@ -130,7 +132,8 @@ def get_paths_and_params_from_subject_file(
         "OUTPUT_MRI_DIR": output_mri_dir,
         "OUTPUT_ROIS_DIR": output_rois_dir,
         "OUTPUT_HPCR_DIR": output_hpcr_dir,
-        "OUTPUT_PREPROC_DIR": outpur_preproc_dir,
+        "OUTPUT_PREPROC_DIR": output_preproc_dir,
+        "OUTPUT_VALIDATION_DIR": output_validation_dir,
     }
 
 
@@ -384,9 +387,9 @@ def populate_metadata(metadata: list, settings: dict):
             metadata[4] = f"# Laterality = {subject_info['HAND']}"
             metadata[5] = f"# Educational_Level = {subject_info['EDUC']}"
             metadata[6] = f"# Race = {subject_info['race']}"
-            metadata[
-                7
-            ] = f"# Age = {int(float(subject_info['AgeatEntry']) + int(settings['SESSION']) // 365)}"
+            metadata[7] = (
+                f"# Age = {int(float(subject_info['AgeatEntry']) + int(settings['SESSION']) // 365)}"
+            )
 
     csv_filename_json = "OASIS3_MR_json.csv"
     csv_path_json = os.path.join(project_root, csv_filename_json)
@@ -402,21 +405,21 @@ def populate_metadata(metadata: list, settings: dict):
                     row["label"]
                     == f"{settings['SUBJ_ID']}_MR_d{settings['SESSION']}"
                 ):
-                    metadata[
-                        8
-                    ] = f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
+                    metadata[8] = (
+                        f"# Magnetic_Field_Strength = {row['MagneticFieldStrength']} "
+                    )
 
-                    metadata[
-                        12
-                    ] = f"# Sequence_Variant = {row['SequenceVariant']}"
+                    metadata[12] = (
+                        f"# Sequence_Variant = {row['SequenceVariant']}"
+                    )
                     metadata[13] = f"# Scan_Category = {row['scan category']}"
                     metadata[14] = f"# Echotime = {row['EchoTime']}"
-                    metadata[
-                        15
-                    ] = f"# Repetition_Time = {row['RepetitionTime']}"
-                    metadata[
-                        16
-                    ] = f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
+                    metadata[15] = (
+                        f"# Repetition_Time = {row['RepetitionTime']}"
+                    )
+                    metadata[16] = (
+                        f"# Phase_Encoding = {row['AcquisitionMatrixPE']}"
+                    )
                     break
 
     return metadata
