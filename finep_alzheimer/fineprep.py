@@ -9,6 +9,7 @@ from finep_alzheimer.core.engine import Engine
 from finep_alzheimer.preproc import validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
+    call_choroidal_rois_extraction,
     call_denoise_method,
     call_fastsurfer,
     call_hpcr_image_extraction,
@@ -135,6 +136,12 @@ class FINEPrep:
         # Skull stripping, parcelation, and segmentation steps
         engine.execute(
             func=call_fastsurfer, process_settings=config["fast-surfer"]
+        )
+
+        # Choroidal ROIs extraction
+        engine.execute(
+            func=call_choroidal_rois_extraction,
+            process_settings=config["choroidal-rois-extraction"],
         )
 
         # ROIs extraction

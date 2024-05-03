@@ -284,6 +284,33 @@ async def save_async(
     return full_img_path
 
 
+def find_first_white_slice(data):
+    # Iterate through slices
+    for i in range(data.shape[2]):
+        # Extract the slice
+        slice_data = data[:, :, i]
+
+        # Check if the slice has any white region (assuming white as value 1)
+        if np.any(slice_data > 1):
+            return (
+                i  # Returning the index of the first slice with a white region
+            )
+    return None  # Return None if no slice with a white region is found
+
+
+def find_last_white_slice(data):
+
+    # Iterate through slices in reverse
+    for i in range(data.shape[2] - 1, -1, -1):
+        # Extract the slice
+        slice_data = data[:, :, i]
+
+        # Check if the slice has any value greater than 1
+        if np.any(slice_data > 1):
+            return i  # Returning the index of the last slice with a value greater than 1
+    return None  # Return None if no slice with a value greater than 1 is found
+
+
 if __name__ == "__main__":
     for root, folders, files in os.walk(
         "/home/andre/gitworkspace/ENACOM/FINEP/finep_alzheimer/notebooks/data/30899",
