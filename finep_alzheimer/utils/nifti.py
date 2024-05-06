@@ -33,7 +33,7 @@ def conform_and_normalize_nifti_image(src: nib.Nifti1Image):
 
 
 def read_nifti_file(
-    src: str, return_affine: bool = False, normalize: bool = True
+    src: str, return_affine: bool = False, normalize: bool = False
 ) -> tuple:
     """
     Reads a NIfTI file and returns the header and image data.
@@ -282,6 +282,33 @@ async def save_async(
         print(f"Done. {filename} stored at {filepath}")
 
     return full_img_path
+
+
+def find_first_white_slice(data):
+    # Iterate through slices
+    for i in range(data.shape[2]):
+        # Extract the slice
+        slice_data = data[:, :, i]
+
+        # Check if the slice has any white region (assuming white as value 1)
+        if np.any(slice_data > 1):
+            return (
+                i  # Returning the index of the first slice with a white region
+            )
+    return None  # Return None if no slice with a white region is found
+
+
+def find_last_white_slice(data):
+
+    # Iterate through slices in reverse
+    for i in range(data.shape[2] - 1, -1, -1):
+        # Extract the slice
+        slice_data = data[:, :, i]
+
+        # Check if the slice has any value greater than 1
+        if np.any(slice_data > 1):
+            return i  # Returning the index of the last slice with a value greater than 1
+    return None  # Return None if no slice with a value greater than 1 is found
 
 
 if __name__ == "__main__":

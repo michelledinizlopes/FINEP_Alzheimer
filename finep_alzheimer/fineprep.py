@@ -9,6 +9,7 @@ from finep_alzheimer.core.engine import Engine
 from finep_alzheimer.preproc import validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
+    call_choroidal_rois_extraction,
     call_denoise_method,
     call_fastsurfer,
     call_hpcr_image_extraction,
@@ -22,6 +23,7 @@ from finep_alzheimer.utils import (
     get_paths_and_params_from_subject_file as get_params,
 )
 from finep_alzheimer.utils.nifti import read_nifti_file
+from finep_alzheimer.utils.utils import add_suffix_to_filename
 
 
 class FINEPrep:
@@ -86,7 +88,9 @@ class FINEPrep:
             pipe_settings = self.config["pipeline"]
             save_path = pipe_settings["OUTPUT_PREPROC_DIR"]
             filename = os.path.basename(self.subject)
-            filename_out = os.path.join(save_path, f"Preproc_{filename}")
+            filename_out = os.path.join(
+                save_path, add_suffix_to_filename(filename, "preproc")
+            )
             self.preproc_subject = filename_out
 
             nifti_img = nib.Nifti1Image(img, affine, header=header)
@@ -137,6 +141,12 @@ class FINEPrep:
             func=call_fastsurfer, process_settings=config["fast-surfer"]
         )
 
+        # Choroidal ROIs extraction
+        engine.execute(
+            func=call_choroidal_rois_extraction,
+            process_settings=config["choroidal-rois-extraction"],
+        )
+
         # ROIs extraction
         engine.execute(
             func=call_rois_extraction,
@@ -166,9 +176,10 @@ class FINEPrep:
 
 if __name__ == "__main__":
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
-    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
+    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w_conformed/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30040/sub-OAS30040_ses-d4230_run-02_T1w.nii.gz"
+    subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
 

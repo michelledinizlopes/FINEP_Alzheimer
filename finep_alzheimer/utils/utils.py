@@ -100,6 +100,8 @@ def get_paths_and_params_from_subject_file(
         output_subj_dir = os.path.join(
             output_dir, f"sub-{subj_id}", f"run_{run}"
         )
+
+    models_base_dir = os.path.join(get_project_root(), "models")
     output_dsession_dir = os.path.join(output_subj_dir, f"fs_{dsession}")
     output_mri_dir = os.path.join(output_dsession_dir, "mri")
     output_rois_dir = os.path.join(output_dsession_dir, "rois")
@@ -127,6 +129,7 @@ def get_paths_and_params_from_subject_file(
         "SESSION": session,
         "DSESSION": dsession,
         "RUN": run,
+        "MODELS_BASE_DIR": models_base_dir,
         "OUTPUT_SUBJ_DIR": output_subj_dir,
         "OUTPUT_DSESSION_DIR": output_dsession_dir,
         "OUTPUT_MRI_DIR": output_mri_dir,
