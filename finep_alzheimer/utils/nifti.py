@@ -33,7 +33,7 @@ def conform_and_normalize_nifti_image(src: nib.Nifti1Image):
 
 
 def read_nifti_file(
-    src: str, return_affine: bool = False, normalize: bool = True
+    src: str, return_affine: bool = False, normalize: bool = False
 ) -> tuple:
     """
     Reads a NIfTI file and returns the header and image data.

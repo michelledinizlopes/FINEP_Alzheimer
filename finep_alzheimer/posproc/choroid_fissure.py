@@ -73,9 +73,9 @@ def choroid_fissure_extractor(
 
         rois = []
         for hemis, thresh in zip(hemisphere, threshold):
+            result_choroid = np.zeros_like(src)
             for i in range(first_slice + 1, last_slice + 1):
                 coronal_slice = src[:, :, i]
-                result_choroid = np.zeros_like(src)
 
                 modelpath = os.path.join(
                     model_base_path,

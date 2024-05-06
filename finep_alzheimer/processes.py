@@ -312,6 +312,8 @@ def call_rois_extraction(
         return_affine=True,
     )
 
+    engine.affine, engine.header = affine, hdr
+
     stored = multi_rois_extractor(
         atlas=atlas, structure=ROIS, hemisphere=HEMISPHERE
     )
