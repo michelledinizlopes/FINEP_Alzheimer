@@ -150,6 +150,18 @@ def mgz2nii(mgz_path: str, output_path: str = ".") -> str:
         return nii_full_path
 
 
+def extract_subcortical_region(data, label_to_extract):
+
+    # Create a mask for the desired label
+    mask = data == label_to_extract
+
+    # Apply the mask to extract the desired region
+    extracted_region = np.zeros_like(data)
+    extracted_region[mask] = data[mask]
+
+    return extracted_region
+
+
 def save(
     src: Union[np.ndarray, sitk.Image],
     filename: str,
