@@ -30,15 +30,9 @@ def call_eyes_rois_extraction(
         return stored
 
     img_name = "orig_nu.mgz"
-    atlas_name = "aparc.DKTatlas+aseg.deep.mgz"
     img_path = os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], img_name)
-    atlas_path = os.path.join(pipeline_settings["OUTPUT_MRI_DIR"], atlas_name)
     hdr, img, affine = read_nifti_file(
         src=img_path,
-        return_affine=True,
-    )
-    hdr, atlas, affine = read_nifti_file(
-        src=atlas_path,
         return_affine=True,
     )
 
