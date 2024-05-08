@@ -11,6 +11,7 @@ from finep_alzheimer.processes import (
     call_background_stripping,
     call_choroidal_rois_extraction,
     call_denoise_method,
+    call_eyes_rois_extraction,
     call_fastsurfer,
     call_hpcr_image_extraction,
     call_hpcr_mask_extraction,
@@ -147,6 +148,12 @@ class FINEPrep:
             process_settings=config["choroidal-rois-extraction"],
         )
 
+        # Eye ROIs extraction
+        engine.execute(
+            func=call_eyes_rois_extraction,
+            process_settings=config["eyes-rois-extraction"],
+        )
+
         # ROIs extraction
         engine.execute(
             func=call_rois_extraction,
@@ -158,10 +165,12 @@ class FINEPrep:
             func=call_hpcr_mask_extraction,
             process_settings=config["hpcr-mask-extraction"],
         )
+
         engine.execute(
             func=call_hpcr_image_extraction,
             process_settings=config["hpcr-image-extraction"],
         )
+
         engine.execute(
             func=call_hpcr_wm_extraction,
             process_settings=config["hpcr-wm-extraction"],
