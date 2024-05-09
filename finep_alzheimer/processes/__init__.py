@@ -9,3 +9,4 @@ from .hpcr_wm_extraction import call_hpcr_wm_extraction
 from .n4_bias_field_correction import call_n4_bias_field_correction
 from .rois_extraction import call_rois_extraction
 from .stats_extraction import call_stats_extraction
+from .stats_normalization import call_stats_normalization
