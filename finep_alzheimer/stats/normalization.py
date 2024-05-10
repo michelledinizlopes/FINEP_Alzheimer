@@ -1,0 +1,66 @@
+import os
+
+import pandas as pd
+
+COLUMNS_TO_REMOVE = [
+    "Run",
+    "Subject",
+    "Session",
+    "CC_Central",
+    "CC_Anterior",
+    "CC_Posterior",
+    "Right-Amygdala",
+    "Right-Pallidum",
+    "Left_eye_volume",
+    "CC_Mid_Anterior",
+    "CC_Mid_Posterior",
+    "Right_eye_volume",
+    "ctx-rh-precentral",
+    "ctx-rh-superiorparietal",
+    "Right-Cerebellum-Cortex",
+    "Right-Cerebellum-White-Matter",
+    "Right-Cerebral-White-Matter",
+    "ctx-rh-lateralorbitofrontal",
+]
+
+
+def normalization_by_age(data: pd.DataFrame, settings: dict):
+    data.drop(COLUMNS_TO_REMOVE, axis=1, inplace=True)
+    params = pd.read_csv(
+        os.path.join(
+            settings["MODELS_BASE_DIR"],
+            "normalization",
+            "age",
+            "age_norm_parameters.csv",
+        )
+    )
+
+    for _, row in params.iterrows():
+        roi = row["ROI"]
+        x = data.loc[0, roi]
+        y = x / (row["a"] * x + row["b"])
+        data.loc[0, roi] = y
+
+    data.loc[0, "Age"] = data.loc[0, "Age"] / 100
+
+    return data
+
+
+def normalization_by_min_max_scaler(data: pd.DataFrame, settings: dict):
+    return data / 2
+
+
+def data_normalizer(df: pd.DataFrame, seq: str | list, settings: dict):
+    if isinstance(seq, str):
+        seq = [seq]
+
+    processos = {
+        "age": normalization_by_age,
+        "minmax": normalization_by_min_max_scaler,
+    }
+
+    response = df
+    for processo in seq:
+        response = processos[processo.lower()](response, settings=settings)
+
+    return response

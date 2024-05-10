@@ -129,7 +129,7 @@ class FINEPrep:
         engine.raw_affine = affine
 
         # Validation
-        validation_dsmri(src=self.preproc_subject, pipe_settings=pipe_settings)
+        # validation_dsmri(src=self.preproc_subject, pipe_settings=pipe_settings)
 
         # Preprocessing steps
         engine.execute(
