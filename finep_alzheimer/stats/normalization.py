@@ -1,5 +1,6 @@
 import os
 
+import joblib
 import pandas as pd
 
 COLUMNS_TO_REMOVE = [
@@ -47,7 +48,23 @@ def normalization_by_age(data: pd.DataFrame, settings: dict):
 
 
 def normalization_by_min_max_scaler(data: pd.DataFrame, settings: dict):
-    return data / 2
+    data.drop(COLUMNS_TO_REMOVE, axis=1, inplace=True)
+    BASE_MODEL_PATH = os.path.join(
+        settings["MODELS_BASE_DIR"],
+        "normalization",
+        "MinMaxScaler",
+    )
+    model = joblib.load(
+        os.path.join(BASE_MODEL_PATH, "MinMaxScaler_model.pkl")
+    )
+
+    fit_order = joblib.load(os.path.join(BASE_MODEL_PATH, "fit_order.pkl"))
+
+    sort_data = data[fit_order]
+    scaled = model.transform(sort_data)
+    scaled_df = pd.DataFrame(scaled, columns=sort_data.columns)
+
+    return scaled_df
 
 
 def data_normalizer(df: pd.DataFrame, seq: str | list, settings: dict):

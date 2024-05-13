@@ -202,7 +202,7 @@ if __name__ == "__main__":
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w_conformed/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30040/sub-OAS30040_ses-d4230_run-02_T1w.nii.gz"
     age = 70
-    gender = 2  # 1 = male; 2 = female
+    gender = 1  # 0 = male; 1 = female
     subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
