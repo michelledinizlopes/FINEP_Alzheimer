@@ -7,7 +7,10 @@ from finep_alzheimer.stats.normalization import data_normalizer
 
 
 def call_stats_normalization(
-    engine: object, ENABLED: bool, NORMALIZATION: bool, FILENAME
+    engine: object,
+    ENABLED: bool,
+    NORMALIZATION: bool,
+    SAVE: bool,
 ):
     stored = deepcopy(engine.stored_result)
     pipeline_settings = deepcopy(engine.pipeline_settings)
@@ -24,5 +27,12 @@ def call_stats_normalization(
     stored = data_normalizer(
         df=stored, seq=NORMALIZATION, settings=pipeline_settings
     )
+
+    if SAVE:
+        FILENAME = "full_stats_normalized.csv"
+        stored.to_csv(
+            os.path.join(pipeline_settings["OUTPUT_DSESSION_DIR"], FILENAME),
+            index=False,
+        )
 
     return stored
