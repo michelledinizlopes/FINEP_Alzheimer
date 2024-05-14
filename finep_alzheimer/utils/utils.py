@@ -52,6 +52,8 @@ def regex_path_match(path: str) -> tuple:
 
 
 def get_paths_and_params_from_subject_file(
+    age: int,
+    gender: int,
     subj_path: str,
     output_dir: Union[str, None] = None,
     create_subdirs: bool = False,
@@ -106,6 +108,7 @@ def get_paths_and_params_from_subject_file(
     output_mri_dir = os.path.join(output_dsession_dir, "mri")
     output_rois_dir = os.path.join(output_dsession_dir, "rois")
     output_hpcr_dir = os.path.join(output_dsession_dir, "hpcr")
+    output_stats_dir = os.path.join(output_dsession_dir, "stats")
     output_preproc_dir = os.path.join(output_dsession_dir, "preproc")
     output_validation_dir = os.path.join(output_dsession_dir, "validation")
 
@@ -116,12 +119,15 @@ def get_paths_and_params_from_subject_file(
             output_mri_dir,
             output_rois_dir,
             output_hpcr_dir,
+            output_stats_dir,
             output_preproc_dir,
             output_validation_dir,
         ]:
             os.makedirs(__dir, exist_ok=True)
 
     return {
+        "AGE": age,
+        "GENDER": gender,
         "SUBJ_PATH": subj_path,
         "OUTPUT_DIR": output_dir,
         "FILENAME": filename,
@@ -135,9 +141,40 @@ def get_paths_and_params_from_subject_file(
         "OUTPUT_MRI_DIR": output_mri_dir,
         "OUTPUT_ROIS_DIR": output_rois_dir,
         "OUTPUT_HPCR_DIR": output_hpcr_dir,
+        "OUTPUT_STATS_DIR": output_stats_dir,
         "OUTPUT_PREPROC_DIR": output_preproc_dir,
         "OUTPUT_VALIDATION_DIR": output_validation_dir,
     }
+
+
+def extract_fastsurfer_stats_strcutures_data(filepath: str) -> dict | None:
+    # Initialize an empty dictionary to store the extracted information
+    region_dict = {}
+    # Open and read the stats file
+    with open(filepath, "r") as file:
+        struct_name_index = None
+        for line in file:
+            # Skip lines until the line starting with "ColHeaders"
+            if struct_name_index is None:
+                if "ColHeaders" not in line:
+                    continue
+                else:
+                    # Read the column headers
+                    col_headers = line.strip().split()[2:]
+                    # Find the index of the "StructName" column
+                    struct_name_index = col_headers.index("StructName")
+                    continue
+
+            # Read the data lines and populate the dictionary
+            values = line.strip().split()
+            region_name = values[struct_name_index]
+            nvoxels = int(values[2])  # NVoxels column
+            region_dict[region_name] = nvoxels
+
+    if region_dict:
+        return region_dict
+
+    return None
 
 
 def sitk_to_ndarray(src: sitk.Image) -> np.ndarray:

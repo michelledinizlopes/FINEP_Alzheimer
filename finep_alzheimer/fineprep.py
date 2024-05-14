@@ -19,6 +19,7 @@ from finep_alzheimer.processes import (
     call_n4_bias_field_correction,
     call_rois_extraction,
     call_stats_extraction,
+    call_stats_normalization,
 )
 from finep_alzheimer.utils import (
     get_paths_and_params_from_subject_file as get_params,
@@ -49,17 +50,23 @@ class FINEPrep:
 
     def __init__(
         self,
+        age: int,
+        gender: int,
         subject: str,
         output_dir: str = "",
         settings_file: str = "",
         device_type: Literal["cpu", "gpu"] = "cpu",
     ) -> None:
+        self.age = age
+        self.gender = gender
         self.subject = subject
         self.output_dir = output_dir
         self.device_type = device_type
         self.config = load_config(settings_file)
         self.config["pipeline"].update(
             get_params(
+                age=self.age,
+                gender=self.gender,
                 subj_path=self.subject,
                 output_dir=self.output_dir,
                 create_subdirs=True,
@@ -182,12 +189,20 @@ class FINEPrep:
             process_settings=config["stats-extraction"],
         )
 
+        # Statistics normalization
+        engine.execute(
+            func=call_stats_normalization,
+            process_settings=config["stats-normalization"],
+        )
+
 
 if __name__ == "__main__":
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w_conformed/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
     # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30040/sub-OAS30040_ses-d4230_run-02_T1w.nii.gz"
+    age = 70
+    gender = 1  # 0 = male; 1 = female
     subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
@@ -199,7 +214,8 @@ if __name__ == "__main__":
 
     # output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/test"
     output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/ALZHEIMER/FINEP-Alzheimer/notebooks/data/teste_dsmri_3"
-
-    prep = FINEPrep(subject=subject, output_dir=output_dir)
+    prep = FINEPrep(
+        subject=subject, output_dir=output_dir, age=age, gender=gender
+    )
 
     prep.run()

@@ -101,17 +101,20 @@ def run(basepath: str, output_file: str):
 
 
 if __name__ == "__main__":
-    basepath = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/stats"
-    outputdir = "/home/michelle/FINEP/OUTPUTS/FINEPrep_OASIS/OASIS3"
+    basepath = "/home/andre/gitworkspace/ENACOM/FINEP/ALZHEIMER/FINEP-Alzheimer/notebooks/data/teste_dsmri_3/sub-OAS30007/old_2_fs_d3807/stats"
+    outputdir = "/home/andre/gitworkspace/ENACOM/FINEP/ALZHEIMER/FINEP-Alzheimer/notebooks/data/teste_dsmri_3/sub-OAS30007/old_2_fs_d3807/stats"
     csv_file_path = os.path.join(outputdir, "errors.csv")
 
-    # Create CSV file if not exists
-    if os.path.exists(csv_file_path) is False:
-        with open(csv_file_path, mode="w", newline="") as csv_file:
-            csv_writer = csv.writer(csv_file)
-            csv_writer.writerow(["path", "error"])
+    # # Create CSV file if not exists
+    # if os.path.exists(csv_file_path) is False:
+    #     with open(csv_file_path, mode="w", newline="") as csv_file:
+    #         csv_writer = csv.writer(csv_file)
+    #         csv_writer.writerow(["path", "error"])
 
-    data = run(basepath=basepath, output_file=csv_file_path)
+    # data = run(basepath=basepath, output_file=csv_file_path)
 
-    df = pd.DataFrame(data)
-    df.to_csv("")
+    # df = pd.DataFrame(data)
+    extract_fs_strcutures_nvoxels_by_id_and_session(
+        filepath=os.path.join(basepath, "aseg+DKT.stats")
+    )
+    # df.to_csv("")
