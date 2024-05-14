@@ -71,13 +71,13 @@ def data_normalizer(df: pd.DataFrame, seq: str | list, settings: dict):
     if isinstance(seq, str):
         seq = [seq]
 
-    processos = {
+    processes = {
         "age": normalization_by_age,
         "minmax": normalization_by_min_max_scaler,
     }
 
     response = df
-    for processo in seq:
-        response = processos[processo.lower()](response, settings=settings)
+    for process in seq:
+        response = processes[process.lower()](response, settings=settings)
 
     return response
