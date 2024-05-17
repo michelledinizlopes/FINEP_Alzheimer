@@ -67,9 +67,17 @@ def normalization_by_min_max_scaler(data: pd.DataFrame, settings: dict):
     return scaled_df
 
 
-def data_normalizer(df: pd.DataFrame, seq: str | list, settings: dict):
+def data_normalizer(
+    df: pd.DataFrame,
+    seq: str | list,
+    settings: dict,
+    to_remove: str | list | None,
+):
     if isinstance(seq, str):
         seq = [seq]
+
+    if to_remove:
+        df.drop(to_remove, axis=1, inplace=True)
 
     processes = {
         "age": normalization_by_age,

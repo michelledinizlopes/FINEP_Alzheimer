@@ -6,6 +6,7 @@ from .fastsurfer import call_fastsurfer
 from .hpcr_image_extraction import call_hpcr_image_extraction
 from .hpcr_mask_extraction import call_hpcr_mask_extraction
 from .hpcr_wm_extraction import call_hpcr_wm_extraction
+from .model_prediction import call_model_prediction
 from .n4_bias_field_correction import call_n4_bias_field_correction
 from .rois_extraction import call_rois_extraction
 from .stats_extraction import call_stats_extraction

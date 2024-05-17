@@ -10,6 +10,7 @@ def call_stats_normalization(
     engine: object,
     ENABLED: bool,
     NORMALIZATION: bool,
+    COLUMNSTOREMOVE: str | list,
     SAVE: bool,
 ):
     stored = deepcopy(engine.stored_result)
@@ -25,7 +26,10 @@ def call_stats_normalization(
             )
         )
     stored = data_normalizer(
-        df=stored, seq=NORMALIZATION, settings=pipeline_settings
+        df=stored,
+        seq=NORMALIZATION,
+        settings=pipeline_settings,
+        to_remove=COLUMNSTOREMOVE,
     )
 
     if SAVE:

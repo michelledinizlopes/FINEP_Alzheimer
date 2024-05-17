@@ -16,6 +16,7 @@ from finep_alzheimer.processes import (
     call_hpcr_image_extraction,
     call_hpcr_mask_extraction,
     call_hpcr_wm_extraction,
+    call_model_prediction,
     call_n4_bias_field_correction,
     call_rois_extraction,
     call_stats_extraction,
@@ -193,6 +194,12 @@ class FINEPrep:
         engine.execute(
             func=call_stats_normalization,
             process_settings=config["stats-normalization"],
+        )
+
+        # Model prediction
+        engine.execute(
+            func=call_model_prediction,
+            process_settings=config["model-prediction"],
         )
 
 
