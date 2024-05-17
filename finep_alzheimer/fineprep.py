@@ -6,7 +6,7 @@ import numpy as np
 
 from finep_alzheimer.core.config import load_config
 from finep_alzheimer.core.engine import Engine
-from finep_alzheimer.preproc import validation_dsmri
+from finep_alzheimer.preproc import axis_correction, validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
     call_choroidal_rois_extraction,
@@ -131,6 +131,9 @@ class FINEPrep:
 
         # Validation
         validation_dsmri(src=self.preproc_subject, pipe_settings=pipe_settings)
+
+        # Axis correction
+        axis_correction(src=self.preproc_subject, settings=pipe_settings)
 
         # Preprocessing steps
         engine.execute(

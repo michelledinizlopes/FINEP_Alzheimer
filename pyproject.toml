@@ -33,6 +33,7 @@ umap-learn = "^0.5.6"
 pywavelets = "^1.6.0"
 torch = "^2.0.1"
 classifier = {path = "dependencies/classifier-0.1.0-py3-none-any.whl"}
+tensorflow = "^2.16.1"
 
 
 [tool.poetry.group.dev.dependencies]
