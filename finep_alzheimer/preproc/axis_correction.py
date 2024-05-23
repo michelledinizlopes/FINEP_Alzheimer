@@ -9,7 +9,7 @@ import pandas as pd
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import img_to_array
 
-DIRNAMES = ["sagittal", "coronal", "axial"]
+DIRNAMES = ["axial", "coronal", "sagittal"]
 
 
 def make_axis_dirs(settings: dict):
@@ -65,6 +65,8 @@ def single_image_prediction(file, model):
 
 def axis_transpose(img: np.ndarray, predictions: dict):
     result = {}
+
+    output_img = np.zeros_like(img)
     # Determina o valor predominante em cada lista
     for key, values in predictions.items():
         # Conta a frequência de cada valor na lista
@@ -83,9 +85,21 @@ def axis_transpose(img: np.ndarray, predictions: dict):
     transpose_axes = [result[key] for key in ["sagittal", "coronal", "axial"]]
     # Cria um exemplo de array numpy para rearanjar
     # Rearranja o array numpy usando transpose
-    rearranged_array = img.transpose(transpose_axes)
+    # [2, 0, 1] [0, 1, 2]
+    transpose_index = transpose_axes.index(0)
+    if transpose_index == 0:
+        for slc in range(256):
+            output_img[:, :, slc] = img[slc, :, :]
+    elif transpose_index == 1:
+        for slc in range(256):
+            output_img[:, :, slc] = img[:, slc, :]
+    else:
+        for slc in range(256):
+            output_img[:, :, slc] = img[:, :, slc]
 
-    return rearranged_array
+    # rearranged_array = img.transpose(transpose_axes)
+
+    return output_img
 
 
 def axis_correction(src: str, settings: dict):
@@ -102,7 +116,7 @@ def axis_correction(src: str, settings: dict):
     img = raw_img.get_fdata()
 
     # Initialize lists to store image paths, labels, and predictions
-    predictions = {"sagittal": [], "coronal": [], "axial": []}
+    predictions = {"axial": [], "coronal": [], "sagittal": []}
 
     for cut in DIRNAMES:
         save_slices(src=img, plane=cut, base_dir=BASEDIR)
@@ -120,5 +134,5 @@ def axis_correction(src: str, settings: dict):
 
     img_transposed = axis_transpose(img=img, predictions=predictions)
 
-    nifti = nib.Nifti1Image(img_transposed, raw_img.affine, raw_img.head)
+    nifti = nib.Nifti1Image(img_transposed, raw_img.affine, raw_img.header)
     nib.save(nifti, filename=src)
