@@ -9,6 +9,7 @@ from finep_alzheimer.core.engine import Engine
 from finep_alzheimer.preproc import axis_correction, validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
+    call_choroid_metrics,
     call_choroidal_rois_extraction,
     call_denoise_method,
     call_eyes_rois_extraction,
@@ -203,6 +204,12 @@ class FINEPrep:
         engine.execute(
             func=call_model_prediction,
             process_settings=config["model-prediction"],
+        )
+
+        # Choroid metrics measurements
+        engine.execute(
+            func=call_choroid_metrics,
+            process_settings=config["choroid-metrics"],
         )
 
 
