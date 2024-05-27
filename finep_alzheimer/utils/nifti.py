@@ -1,3 +1,4 @@
+import itertools
 import logging
 import os
 from typing import Literal, Union
@@ -321,6 +322,111 @@ def find_last_white_slice(data):
         if np.any(slice_data > 1):
             return i  # Returning the index of the last slice with a value greater than 1
     return None  # Return None if no slice with a value greater than 1 is found
+
+
+class NiftiTransposer:
+    """
+    A class to transpose NIfTI images and adjust their affine matrices.
+
+    Parameters
+    ----------
+    nifti_path : str
+        Path to the NIfTI file to be transposed.
+
+    Attributes
+    ----------
+    nifti_path : str
+        Path to the NIfTI file.
+    img : nib.Nifti1Image
+        Loaded NIfTI image.
+    data : numpy.ndarray
+        Data array of the NIfTI image.
+    affine : numpy.ndarray
+        Affine matrix of the NIfTI image.
+    axis_permutations : list of tuple
+        List of all possible permutations of the axes (0, 1, 2).
+
+    Methods
+    -------
+    transpose_and_adjust_affine(axes)
+        Transpose the data array and adjust the affine matrix according
+        to the specified axes permutation.
+    save_transposed_images(output_dir)
+        Save NIfTI images for all possible axes permutations to the specified
+        output directory.
+    process(output_dir)
+        Process the NIfTI file by saving all transposed images to the output
+        directory.
+    """
+
+    def __init__(self, nifti_path):
+        """
+        Initialize the NiftiTransposer with a NIfTI file path.
+
+        Parameters
+        ----------
+        nifti_path : str
+            Path to the NIfTI file to be transposed.
+        """
+        self.nifti_path = nifti_path
+        self.img = nib.load(nifti_path)
+        self.data = self.img.get_fdata()
+        self.affine = self.img.affine
+        self.axis_permutations = list(itertools.permutations(range(3)))
+
+    def transpose_and_adjust_affine(self, axes):
+        """
+        Transpose the data array and adjust the affine matrix.
+
+        Parameters
+        ----------
+        axes : tuple of int
+            A permutation of the axes (e.g., (1, 0, 2)).
+
+        Returns
+        -------
+        new_data : numpy.ndarray
+            The transposed data array.
+        new_affine : numpy.ndarray
+            The adjusted affine matrix.
+        """
+        new_data = np.transpose(self.data, axes)
+
+        new_affine = np.copy(self.affine)
+        new_affine[:3, :3] = self.affine[:3, :3][list(axes), :]
+        new_affine[:3, 3] = self.affine[:3, 3][list(axes)]
+
+        return new_data, new_affine
+
+    def save_transposed_images(self, output_dir):
+        """
+        Save NIfTI images for all possible axes permutations.
+
+        Parameters
+        ----------
+        output_dir : str
+            Directory where the transposed images will be saved.
+        """
+        if not os.path.exists(output_dir):
+            os.makedirs(output_dir)
+
+        for axes in self.axis_permutations:
+            new_data, new_affine = self.transpose_and_adjust_affine(axes)
+            output_path = os.path.join(output_dir, f"transposed_{axes}.nii")
+            new_img = nib.Nifti1Image(new_data, new_affine)
+            nib.save(new_img, output_path)
+            print(f"Saved: {output_path}")
+
+    def process(self, output_dir) -> None:
+        """
+        Process the NIfTI file by saving all transposed images.
+
+        Parameters
+        ----------
+        output_dir : str
+            Directory where the transposed images will be saved.
+        """
+        self.save_transposed_images(output_dir)
 
 
 if __name__ == "__main__":
