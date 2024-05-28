@@ -3,10 +3,8 @@ import os
 from copy import deepcopy
 
 import nibabel as nib
-import pandas as pd
 
 from finep_alzheimer.posproc.choroid_metrics import choroid_metrics
-from finep_alzheimer.stats.normalization import data_normalizer
 
 
 def call_choroid_metrics(
