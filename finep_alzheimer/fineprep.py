@@ -9,6 +9,7 @@ from finep_alzheimer.core.engine import Engine
 from finep_alzheimer.preproc import axis_correction, validation_dsmri
 from finep_alzheimer.processes import (
     call_background_stripping,
+    call_choroid_metrics,
     call_choroidal_rois_extraction,
     call_denoise_method,
     call_eyes_rois_extraction,
@@ -205,12 +206,14 @@ class FINEPrep:
             process_settings=config["model-prediction"],
         )
 
+        # Choroid metrics measurements
+        engine.execute(
+            func=call_choroid_metrics,
+            process_settings=config["choroid-metrics"],
+        )
+
 
 if __name__ == "__main__":
-    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_ses-d1636_T1w.nii.gz"
-    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
-    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w_conformed/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
-    # subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30040/sub-OAS30040_ses-d4230_run-02_T1w.nii.gz"
     age = 70
     gender = 1  # 0 = male; 1 = female
     subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"

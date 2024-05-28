@@ -304,7 +304,7 @@ def find_first_white_slice(data):
         slice_data = data[:, :, i]
 
         # Check if the slice has any white region (assuming white as value 1)
-        if np.any(slice_data > 1):
+        if np.any(slice_data == 1):
             return (
                 i  # Returning the index of the first slice with a white region
             )
@@ -319,7 +319,7 @@ def find_last_white_slice(data):
         slice_data = data[:, :, i]
 
         # Check if the slice has any value greater than 1
-        if np.any(slice_data > 1):
+        if np.any(slice_data == 1):
             return i  # Returning the index of the last slice with a value greater than 1
     return None  # Return None if no slice with a value greater than 1 is found
 

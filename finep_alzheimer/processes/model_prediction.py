@@ -33,8 +33,7 @@ def call_model_prediction(
     )
     FIT_ORDER_PATH = os.path.join(
         pipeline_settings["MODELS_BASE_DIR"],
-        "normalization",
-        "MinMaxScaler",
+        "ad_predictor",
         "fit_order.pkl",
     )
 
