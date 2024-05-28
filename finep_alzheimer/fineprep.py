@@ -217,8 +217,6 @@ if __name__ == "__main__":
     age = 70
     gender = 1  # 0 = male; 1 = female
     subject = "/home/andre/gitworkspace/ENACOM/FINEP/DATASETS/ID44_T1w/OAS30007/sub-OAS30007_sess-d3807_T1w.nii.gz"
-    # subject = "/home/andre/Imagens/sub-OAS30007_sess-d3807_T1w.nii.gz"
-    # subject = "/home/andre/Downloads/sub-OAS30040_ses-d2899_run-01_T1w.nii.gz"
 
     # prep = FINEPrep(subject=subject)
 
@@ -227,7 +225,6 @@ if __name__ == "__main__":
     # If you want to pass an output dir, comment the code above,
     # uncomment and try the code below
 
-    # output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/OUTPUTS/test"
     output_dir = "/home/andre/gitworkspace/ENACOM/FINEP/ALZHEIMER/FINEP-Alzheimer/notebooks/data/teste_dsmri_3"
     prep = FINEPrep(
         subject=subject, output_dir=output_dir, age=age, gender=gender
