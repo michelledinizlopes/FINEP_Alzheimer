@@ -20,6 +20,35 @@ def choroid_fissure_extractor(
     hemisphere: Union[str, list],
     model_base_path: str,
 ):
+    """
+    Extracts the choroid fissure regions from a 3D image using a trained model.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The 3D image from which to extract the choroid fissure.
+    atlas : str
+        Path to the atlas used for extracting the subcortical region.
+    threshold : float
+        The threshold value used for binary segmentation.
+    hemisphere : Union[str, list]
+        The hemisphere(s) to process. Can be a single string or a list of
+        strings.
+    model_base_path : str
+        The base path where the model is stored.
+
+    Returns
+    -------
+    list
+        A list of RoiStructure objects containing the choroid fissure regions
+        for the specified hemispheres.
+
+    Notes
+    -----
+    The function extracts the third ventricle from the atlas and identifies the
+    relevant slices. It then uses a pre-trained model to segment the choroid
+    fissure in the specified hemisphere(s).
+    """
     try:
         third_ventricle = extract_subcortical_region(
             data=atlas, label_to_extract=14

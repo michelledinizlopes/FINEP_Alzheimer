@@ -1,9 +1,6 @@
 import csv
-import logging
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from copy import deepcopy
-from datetime import datetime
 
 import numpy as np
 from pydantic import BaseModel
@@ -51,6 +48,39 @@ def calculate_roi_properties(
 
 
 def process_file(file_data, writer: csv.DictWriter):
+    """
+    Process a file to calculate region of interest (ROI) properties and write
+    the results to a CSV file.
+
+    This function reads a NIfTI file containing a region of interest (ROI),
+    calculates its volume and surface area properties, and writes the results
+    to a CSV file using the provided `csv.DictWriter` object.
+
+    Parameters
+    ----------
+    file_data : object
+        An object containing information about the file, including the file
+        path, hemisphere, and structure.
+    writer : csv.DictWriter
+        A CSV writer object used to write the ROI properties to the CSV file.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    - The `file_data` parameter should contain attributes `path`, `hemisphere`,
+      and `structure`.
+    - The ROI is extracted from the NIfTI file using the `read_nifti_file`
+      function.
+    - The volume and surface area of the ROI are calculated using the
+      `calculate_roi_properties` function.
+    - If an exception occurs during calculation, `volume` and `surface_area`
+      are set to `None`.
+    - The calculated properties are written to the CSV file using the provided
+      `writer` object.
+    """
     _, roi = read_nifti_file(src=file_data.path)
     try:
         volume, surface_area = calculate_roi_properties(roi=roi)
@@ -68,6 +98,38 @@ def process_file(file_data, writer: csv.DictWriter):
 
 
 def stats_extractor(root_dirs: list, dict_writer: csv.DictWriter):
+    """
+    Extract statistics from NIfTI files in multiple directories and write to a
+    CSV file.
+
+    This function traverses through multiple root directories, searches for
+    NIfTI files, extracts statistics from them, and writes the results to a
+    CSV file using the provided `csv.DictWriter` object. The processing of
+    NIfTI files is parallelized using ThreadPoolExecutor.
+
+    Parameters
+    ----------
+    root_dirs : list
+        A list of root directories to search for NIfTI files.
+    dict_writer : csv.DictWriter
+        A CSV writer object used to write the extracted statistics to the CSV
+        file.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    - Each root directory specified in `root_dirs` is traversed recursively to
+      search for NIfTI files.
+    - For each NIfTI file found, statistics are extracted and stored as
+      `DataModel` objects in the `data` list.
+    - The `DataModel` objects contain information about the structure,
+      hemisphere, and file path of each NIfTI file.
+    - The `process_file` function is executed in parallel using
+      ThreadPoolExecutor to process each NIfTI file concurrently.
+    """
     data = []
     for _dir in root_dirs:
         for root, _, files in os.walk(_dir):

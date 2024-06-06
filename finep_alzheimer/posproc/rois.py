@@ -24,8 +24,7 @@ class RoiStructure(BaseModel):
         arbitrary_types_allowed = True
 
 
-class RoiCanNotBeExtracted(Exception):
-    ...
+class RoiCanNotBeExtracted(Exception): ...
 
 
 def save_statistics(
@@ -230,6 +229,45 @@ def extract_rois_and_infos(
     hemispheres: list[str] = ["left", "right"],
     labels: list[str] = ["entorhinal", "Hippocampus", "parahippocampal"],
 ):
+    """
+    Extract ROIs (Regions of Interest) and associated information from a source image.
+
+    This function extracts ROIs and associated information from a source image,
+    such as volume and surface area, for specified labels and hemispheres. It
+    iterates over the labels and hemispheres to segment each ROI, calculate
+    its volume and surface area, and store the extracted data in a dictionary.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D numpy array representing the image.
+    atlas_dir : str
+        The directory path to save the extracted ROIs.
+    header : Any
+        The header information associated with the image.
+    affine : np.ndarray, optional
+        The affine transformation matrix, by default None.
+    hemispheres : list[str], optional
+        The list of hemispheres to consider, by default ["left", "right"].
+    labels : list[str], optional
+        The list of labels representing ROIs to extract, by default
+        ["entorhinal", "Hippocampus", "parahippocampal"].
+
+    Returns
+    -------
+    dict
+        A dictionary containing the extracted data for each ROI and hemisphere.
+
+    Notes
+    -----
+    - ROIs are segmented for each specified label and hemisphere using the
+      `segment_roi` function.
+    - Volume and surface area are calculated for each segmented ROI.
+    - Extracted data is stored in a dictionary with keys representing the
+      volume and surface area for each ROI and hemisphere.
+    - If segmentation fails for any ROI or hemisphere, an error message is
+      printed, and processing continues.
+    """
     data = dict()
     for _roi in labels:
         for hemisphere in hemispheres:
@@ -263,6 +301,7 @@ def extract_rois_and_infos(
             except Exception as e:
                 print(e)
                 continue
+    return data
 
 
 def roi_extractor(
@@ -311,7 +350,47 @@ def multi_rois_extractor(
     structure: Union[str, list],
     hemisphere: Literal["left", "right", "both"],
     num_workers: int = 4,
-) -> None:
+) -> list:
+    """
+    Extract multiple regions of interest (ROIs) from an atlas image.
+
+    This function extracts multiple ROIs from an atlas image using parallel
+    processing. It allows specifying multiple structures and hemispheres for
+    extraction. The extraction is performed concurrently using multiple
+    workers to enhance performance.
+
+    Parameters
+    ----------
+    atlas : np.ndarray
+        The atlas image represented as a 3D numpy array.
+    structure : Union[str, list]
+        The structure(s) of interest to extract. Can be a single structure
+        name, a list of structure names, or 'all'/'All' to extract all
+        available structures, by default 'all'.
+    hemisphere : Literal["left", "right", "both"]
+        The hemisphere(s) of interest to extract. Options are 'left', 'right',
+        or 'both' to extract ROIs from the left hemisphere, right hemisphere,
+        or both hemispheres, respectively, by default 'both'.
+    num_workers : int, optional
+        The number of parallel workers to use for extraction, by default 4.
+
+    Returns
+    -------
+    list
+        A list containing the extracted ROIs.
+
+    Notes
+    -----
+    - If `structure` is specified as 'all' or 'All', all available structures
+      will be extracted.
+    - If `hemisphere` is specified as 'all' or 'All', ROIs will be extracted
+      from both hemispheres.
+    - Extraction is performed concurrently using multiple workers to enhance
+      performance.
+    - Each ROI extraction is logged with corresponding success or failure
+      messages.
+    - Any errors encountered during extraction are logged as critical errors.
+    """
     if isinstance(structure, str):
         if structure in ["all", "All"]:
             structure = labels
@@ -341,21 +420,18 @@ def multi_rois_extractor(
 
             for future in concurrent.futures.as_completed(futures):
                 try:
-                    # rois.append(
-                    #     roi_extractor(src=atlas, structure=_roi, hemisphere=hemi)
-                    # )
                     roi = future.result()
                 except Exception as e:
                     print(e)
                     logging.critical(
-                        f"The region of interesting {_roi} in portion "
+                        f"The region of interest {_roi} in portion "
                         f"{hemi} could not be extracted"
                     )
                     logging.debug(f"With error: {e}")
                 else:
                     rois.append(roi)
                     logging.info(
-                        f"The region of interesting {_roi} in portion "
+                        f"The region of interest {_roi} in portion "
                         f"{hemi} was extracted successfully"
                     )
 

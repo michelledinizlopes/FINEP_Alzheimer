@@ -26,6 +26,45 @@ def plot_gmm_histogram(
     hemisphere: Union[str, None] = None,
     output_dir: Union[str, None] = None,
 ) -> None:
+    """
+    Plot a histogram overlaid with Gaussian mixture model components.
+
+    This function plots a histogram of the input data overlaid with Gaussian
+    mixture model (GMM) components. It optionally saves the plot as an image
+    file.
+
+    Parameters
+    ----------
+    means : np.ndarray
+        Array containing the means of the GMM components.
+    weights : np.ndarray
+        Array containing the weights of the GMM components.
+    covars : np.ndarray
+        Array containing the covariances of the GMM components.
+    x_axis : np.ndarray
+        Array representing the x-axis values for the histogram.
+    only_save : bool, optional
+        Flag indicating whether to only save the plot without displaying it,
+        by default True.
+    hemisphere : str or None, optional
+        Hemisphere label for the plot title, by default None.
+    output_dir : str or None, optional
+        Output directory for saving the plot image file, by default None.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    - The function plots a histogram of the input data using 256 bins.
+    - Each GMM component is represented as a Gaussian curve overlaid on the
+      histogram.
+    - If only_save is True, the plot is saved as an image file. Otherwise, it
+      is displayed.
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     # Histogram plot
     plt.figure(figsize=(10, 5))
     plt.hist(
@@ -68,6 +107,42 @@ def plot_gmm_histogram(
 
 @logger_call()
 def gmm_segmentation(src: np.ndarray):
+    """
+    Perform Gaussian mixture model (GMM) segmentation on a 3D numpy array.
+
+    This function performs GMM segmentation on a 3D numpy array, extracting
+    clean image data by removing zero values, fitting a GMM with three
+    components to the clean data, and returning the parameters of the GMM
+    model.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D numpy array for segmentation.
+
+    Returns
+    -------
+    dict
+        A dictionary containing the parameters of the fitted GMM model:
+        - 'means': Array containing the means of the GMM components.
+        - 'weights': Array containing the weights of the GMM components.
+        - 'covars': Array containing the covariances of the GMM components.
+        - 'x_axis': Sorted array representing the x-axis values for the
+          segmentation.
+
+    Notes
+    -----
+    - Clean image data is extracted by removing zero values from the source
+      array.
+    - The GMM model is fitted to the clean image data with three components
+      and tied covariance type.
+    - Logging is used to debug the means, covariances, and weights of the
+      GMM components.
+    - The sorted x-axis values of the source array are returned for
+      visualization purposes.
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     zero_mask = src != 0
     clean_img = src[zero_mask]
 
@@ -99,6 +174,46 @@ def extract_wm_from_hpcr(
     covars: np.ndarray,
     x_axis: np.ndarray,
 ) -> np.ndarray:
+    """
+    Extract white matter from hippocampus region based on Gaussian mixture model.
+
+    This function extracts white matter from the hippocampus region of a
+    3D numpy array based on the intersection of Gaussian mixture model (GMM)
+    components. It calculates the intersection of GMM components, thresholds
+    the source array based on the calculated intersection, and returns the
+    thresholded image along with a binary mask.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D numpy array representing the hippocampus region.
+    means : np.ndarray
+        Array containing the means of the GMM components.
+    weights : np.ndarray
+        Array containing the weights of the GMM components.
+    covars : np.ndarray
+        Array containing the covariances of the GMM components.
+    x_axis : np.ndarray
+        Array representing the x-axis values for segmentation.
+
+    Returns
+    -------
+    tuple
+        A tuple containing:
+        - np.ndarray: The thresholded image containing extracted white matter.
+        - np.ndarray: The binary mask indicating the white matter regions.
+
+    Notes
+    -----
+    - The function calculates the intersection of GMM components using the
+      `calc_gaussian_intersection` function.
+    - Thresholding is performed on the source array based on the calculated
+      intersection to extract white matter.
+    - Volume of the extracted white matter is calculated by summing the
+      non-zero elements and multiplying by the voxel dimensions.
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     inter1, inter2 = calc_gaussian_intersection(
         means=means, weights=weights, covars=covars, x_axis=x_axis
     )
@@ -114,6 +229,36 @@ def extract_wm_from_hpcr(
 
 @logger_call()
 def wm_hpcr_noise_cleanup(src: np.ndarray):
+    """
+    Clean up noise in white matter extracted from hippocampus region.
+
+    This function performs noise cleanup on the extracted white matter from
+    the hippocampus region. It first converts the floating-point image to a
+    binary image with integer pixel type, then performs connected component
+    analysis (CCA) to label connected regions, and finally removes small
+    objects based on size criteria.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D numpy array representing the extracted white matter.
+
+    Returns
+    -------
+    np.ndarray
+        The cleaned binary image of the white matter after noise cleanup.
+
+    Notes
+    -----
+    - The input image is converted to a binary image with integer pixel type
+      where non-zero values are set to 1.
+    - Connected component analysis (CCA) is performed to label connected
+      regions in the binary image.
+    - Small objects, such as isolated points, are removed based on size
+      criteria using a minimum object size of 1 voxel.
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     # Convert the float image to a binary image with integer pixel type
     src[src > 0] = 1
     _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)

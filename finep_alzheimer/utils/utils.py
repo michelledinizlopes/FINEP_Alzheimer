@@ -389,17 +389,69 @@ def get_match_csv_line(target: str) -> pd.Series:
             return row
 
 
-def apply_mask(
-    src: Union[np.ndarray, sitk.Image], mask: Union[np.ndarray, sitk.Image]
-) -> np.ndarray:
-    # Todo: make this function works to sitk.Image and str types too
+def apply_mask(src: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """
+    Apply a mask to a source array.
+
+    This function applies a mask to the source array, creating an overlay
+    where the mask is greater than zero. The overlay contains the values
+    from the source array at the positions where the mask is greater than
+    zero, and zeros elsewhere.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source array to which the mask will be applied.
+    mask : np.ndarray
+        The mask array. The mask should have the same shape as the
+        source array. Positions with values greater than zero in the mask
+        will retain the corresponding values from the source array in the
+        resulting overlay.
+
+    Returns
+    -------
+    np.ndarray
+        An array of the same shape as the source array, with values
+        from the source array at positions where the mask is greater
+        than zero, and zeros elsewhere.
+
+    Notes
+    -----
+    Future versions of this function may support `sitk.Image` as input
+    types for both the source and mask arrays.
+    """
     overlay = np.zeros_like(src)
     overlay[mask > 0] = src[mask > 0]
 
     return overlay
 
 
-def populate_metadata(metadata: list, settings: dict):
+def populate_metadata(metadata: list, settings: dict) -> list:
+    """
+    Populate metadata based on subject and session information from CSV files.
+
+    This function reads demographic and MR sequence information from CSV files
+    and updates the provided metadata list with values corresponding to the
+    specified subject ID and session.
+
+    Parameters
+    ----------
+    metadata : list
+        A list where metadata information will be populated.
+    settings : dict
+        A dictionary containing settings including the subject ID and session.
+
+    Returns
+    -------
+    list
+        The updated metadata list with information populated from the CSV files.
+
+    Notes
+    -----
+    - The CSV files should be located in the root of the "FINEP-Alzheimer"
+      project folder.
+    - The `settings` dictionary must include "SUBJ_ID" and "SESSION" keys.
+    """
     # Find the CSV file in the root of the "FINEP-Alzheimer" folder
     project_root = get_project_root()
     csv_filename = "OASIS3_demographics.csv"

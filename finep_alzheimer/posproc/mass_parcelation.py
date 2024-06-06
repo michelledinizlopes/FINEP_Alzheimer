@@ -13,6 +13,30 @@ from finep_alzheimer.utils.utils import apply_mask
 
 
 def cut_roi_from_segmented_file(src: np.ndarray) -> np.ndarray:
+    """
+    Cut out the region of interest (ROI) from a segmented file.
+
+    This function extracts the ROI from a segmented file represented as a 3D
+    numpy array using the marching cubes algorithm to determine the ROI bounds.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The segmented file represented as a 3D numpy array.
+
+    Returns
+    -------
+    np.ndarray
+        The extracted ROI represented as a 3D numpy array.
+
+    Notes
+    -----
+    - The marching cubes algorithm is used to determine the ROI bounds.
+    - The minimum and maximum coordinates of the surface vertices of the ROI
+      are computed to define the ROI bounding box.
+    - The ROI is then extracted from the segmented file using the bounding box
+      coordinates.
+    """
     verts, faces, normals, values = marching_cubes(
         volume=src, level=0, spacing=(1, 1, 1)
     )
@@ -25,11 +49,34 @@ def cut_roi_from_segmented_file(src: np.ndarray) -> np.ndarray:
         int(scale_min[1]) : int(scale_max[1]),
         int(scale_min[2]) : int(scale_max[2]),
     ]
-    print(roi.shape)
     return roi
 
 
 def clahe_threshold(src: np.ndarray) -> np.ndarray:
+    """
+    Apply Contrast Limited Adaptive Histogram Equalization (CLAHE) thresholding
+    to enhance the contrast of a 3D volume.
+
+    This function applies CLAHE thresholding to a 3D volume represented as a
+    numpy array to enhance its contrast.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input 3D volume represented as a numpy array.
+
+    Returns
+    -------
+    np.ndarray
+        The output 3D volume with enhanced contrast after CLAHE thresholding.
+
+    Notes
+    -----
+    - Gaussian blur is applied to the input volume to reduce noise.
+    - CLAHE thresholding is then applied to each 2D slice of the volume
+      independently.
+    - The resulting enhanced slices are stacked to reconstruct the 3D volume.
+    """
     img = np.uint8(src)
 
     img = cv2.GaussianBlur(src=img, ksize=(1, 1), sigmaX=1)
@@ -37,13 +84,40 @@ def clahe_threshold(src: np.ndarray) -> np.ndarray:
 
     clahe_slices = [clahe.apply(slice_2d) for slice_2d in img]
 
-    # stack = np.stack(clahe_slices, axis=0)
     stack = np.stack(clahe_slices, axis=0)
 
     return stack
 
 
 def calc_gaussian_intersection(means, weights, covars, x_axis):
+    """
+    Calculate the intersection points between Gaussian distributions.
+
+    This function calculates the intersection points between Gaussian distributions
+    represented by their means, weights, and covariances, and a given x-axis.
+
+    Parameters
+    ----------
+    means : np.ndarray
+        Means of the Gaussian distributions.
+    weights : np.ndarray
+        Weights of the Gaussian distributions.
+    covars : np.ndarray
+        Covariances of the Gaussian distributions.
+    x_axis : np.ndarray
+        The x-axis values.
+
+    Returns
+    -------
+    np.ndarray, np.ndarray
+        The intersection points between the Gaussian distributions.
+
+    Notes
+    -----
+    - The function first identifies the maximum, minimum, and median means.
+    - It then computes the intersection points between the corresponding Gaussian
+      distributions.
+    """
     max_mean_id = np.where(means == np.amax(means))[0]
     min_mean_id = np.where(means == np.amin(means))[0]
     median_mean_id = [
