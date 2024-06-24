@@ -4,11 +4,55 @@ import threading
 
 
 class Engine:
+    """
+    Class representing an engine for executing functions with thread or process
+    safety and logging.
+
+    Attributes
+    ----------
+    stored_result : tuple or Any
+        Stored result of the executed function.
+    lock : threading.Lock
+        Lock for ensuring thread safety.
+    logger : logging.Logger
+        Logger object for logging function executions.
+    pipeline_settings : dict
+        Settings for the pipeline.
+    raw_affine : None or np.ndarray
+        Raw affine transformation matrix.
+    raw_header : None or Any
+        Raw header information.
+    affine : None or np.ndarray
+        Affine transformation matrix.
+    header : None or Any
+        Header information.
+
+    Methods
+    -------
+    _setup_logger()
+        Sets up the logger for logging function executions.
+    _execute_function(func, kwargs)
+        Executes the given function with the provided keyword arguments.
+    execute(func, process_settings, use_multithreading=False,
+            use_multiprocessing=False)
+        Executes the given function with process settings.
+    """
+
     def __init__(
         self,
         pipeline_settings: dict,
         header=None,
     ):
+        """
+        Initializes the Engine.
+
+        Parameters
+        ----------
+        pipeline_settings : dict
+            Settings for the pipeline.
+        header : Any, optional
+            Header information. Defaults to None.
+        """
         self.stored_result = (None, None)
         self.lock = threading.Lock()  # For thread-safety
         self.logger = self._setup_logger()
@@ -19,6 +63,14 @@ class Engine:
         self.header = None
 
     def _setup_logger(self):
+        """
+        Sets up the logger for logging function executions.
+
+        Returns
+        -------
+        logging.Logger
+            Logger object.
+        """
         logger = logging.getLogger("FunctionEngine")
         logger.setLevel(logging.DEBUG)
 
@@ -33,6 +85,16 @@ class Engine:
         return logger
 
     def _execute_function(self, func, kwargs):
+        """
+        Executes the given function with the provided keyword arguments.
+
+        Parameters
+        ----------
+        func : callable
+            Function to execute.
+        kwargs : dict
+            Keyword arguments for the function.
+        """
         with self.lock:
             result = func(self, **kwargs)
 
@@ -63,6 +125,25 @@ class Engine:
         use_multithreading: bool = False,
         use_multiprocessing: bool = False,
     ):
+        """
+        Executes the given function with process settings.
+
+        Parameters
+        ----------
+        func : callable
+            Function to execute.
+        process_settings : dict
+            Settings for the process.
+        use_multithreading : bool, optional
+            Flag indicating whether to use multithreading. Defaults to False.
+        use_multiprocessing : bool, optional
+            Flag indicating whether to use multiprocessing. Defaults to False.
+
+        Returns
+        -------
+        tuple or Any
+            Result of the executed function.
+        """
         if use_multithreading:
             thread = threading.Thread(
                 target=self._execute_function, args=(func, process_settings)

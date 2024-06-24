@@ -23,6 +23,41 @@ async def plot_gmm_histogram(
     hemisphere: Union[str, None] = None,
     output_dir: Union[str, None] = None,
 ) -> None:
+    """
+    Plot a Gaussian mixture model histogram.
+
+    This function plots a histogram along with Gaussian mixture model curves
+    based on the provided means, weights, and covariances.
+
+    Parameters
+    ----------
+    means : np.ndarray
+        Means of the Gaussian mixture model components.
+    weights : np.ndarray
+        Weights of the Gaussian mixture model components.
+    covars : np.ndarray
+        Covariances of the Gaussian mixture model components.
+    x_axis : np.ndarray
+        The x-axis values.
+    only_save : bool, optional
+        Whether to only save the plot without displaying it, by default True.
+    hemisphere : Union[str, None], optional
+        The hemisphere of the white matter region, by default None.
+    output_dir : Union[str, None], optional
+        The directory to save the plot, by default None.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    - The function plots a histogram along with Gaussian mixture model curves
+      based on the provided means, weights, and covariances.
+    - If only_save is True, the plot is saved as an image file; otherwise, it is
+      displayed.
+    - If output_dir is provided, the plot is saved in the specified directory.
+    """
     # Histogram plot
     plt.figure(figsize=(10, 5))
     plt.hist(
@@ -64,6 +99,37 @@ async def plot_gmm_histogram(
 
 
 def calc_gaussian_intersection(means, weights, covars, x_axis):
+    """
+    Calculate the intersection points of Gaussian distributions.
+
+    This function calculates the intersection points of Gaussian distributions
+    based on their means, weights, and covariances.
+
+    Parameters
+    ----------
+    means : np.ndarray
+        Means of the Gaussian distributions.
+    weights : np.ndarray
+        Weights of the Gaussian distributions.
+    covars : np.ndarray
+        Covariances of the Gaussian distributions.
+    x_axis : np.ndarray
+        The x-axis values.
+
+    Returns
+    -------
+    inters1 : np.ndarray
+        The intersection points between the Gaussian distributions with the
+        minimum and median means.
+    inters2 : np.ndarray
+        The intersection points between the Gaussian distributions with the
+        median and maximum means.
+
+    Notes
+    -----
+    - The function calculates the intersection points of Gaussian distributions
+      based on their means, weights, and covariances.
+    """
     max_mean_id = np.where(means == np.amax(means))[0]
     min_mean_id = np.where(means == np.amin(means))[0]
     median_mean_id = [
@@ -116,6 +182,37 @@ def calc_gaussian_intersection(means, weights, covars, x_axis):
 
 @logger_call()
 def gmm_segmentation(src: np.ndarray):
+    """
+    Perform Gaussian Mixture Model (GMM) segmentation on the input image.
+
+    This function performs Gaussian Mixture Model (GMM) segmentation on the input
+    image, extracting parameters such as means, weights, covariances, and x-axis
+    values.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input image data.
+
+    Returns
+    -------
+    params : dict
+        A dictionary containing the extracted parameters:
+        - 'means' : np.ndarray
+            Means of the Gaussian distributions.
+        - 'weights' : np.ndarray
+            Weights of the Gaussian distributions.
+        - 'covars' : np.ndarray
+            Covariances of the Gaussian distributions.
+        - 'x_axis' : np.ndarray
+            The x-axis values.
+
+    Notes
+    -----
+    - This function performs Gaussian Mixture Model (GMM) segmentation on the input
+      image to extract parameters such as means, weights, covariances, and x-axis
+      values.
+    """
     zero_mask = src != 0
     clean_img = src[zero_mask]
 
@@ -147,6 +244,40 @@ def extract_wm_from_hpcr(
     covars: np.ndarray,
     x_axis: np.ndarray,
 ) -> np.ndarray:
+    """
+    Extract white matter from hippocampus region based on GMM parameters.
+
+    This function extracts white matter from the hippocampus region based on the
+    Gaussian Mixture Model (GMM) parameters such as means, weights, covariances,
+    and x-axis values.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input image data.
+    means : np.ndarray
+        Means of the Gaussian distributions.
+    weights : np.ndarray
+        Weights of the Gaussian distributions.
+    covars : np.ndarray
+        Covariances of the Gaussian distributions.
+    x_axis : np.ndarray
+        The x-axis values.
+
+    Returns
+    -------
+    thresholded_image : np.ndarray
+        The thresholded image containing white matter extracted from the
+        hippocampus region.
+    b_mask : np.ndarray
+        The binary mask indicating the extracted white matter region.
+
+    Notes
+    -----
+    - This function extracts white matter from the hippocampus region based on the
+      Gaussian Mixture Model (GMM) parameters such as means, weights, covariances,
+      and x-axis values.
+    """
     inter1, inter2 = calc_gaussian_intersection(
         means=means, weights=weights, covars=covars, x_axis=x_axis
     )
@@ -158,7 +289,31 @@ def extract_wm_from_hpcr(
     return thresholded_image, b_mask
 
 
+@logger_call()
 def wm_hpcr_noise_cleanup(src: np.ndarray):
+    """
+    Clean up noise from the white matter extracted from the hippocampus region.
+
+    This function performs noise cleanup on the white matter extracted from the
+    hippocampus region using connected component analysis and relabeling based on
+    size.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The input image containing white matter extracted from the hippocampus region.
+
+    Returns
+    -------
+    final_img : np.ndarray
+        The cleaned image with noise removed from the white matter.
+
+    Notes
+    -----
+    - This function performs noise cleanup on the white matter extracted from the
+      hippocampus region using connected component analysis and relabeling based on
+      size.
+    """
     # Convert the float image to a binary image with integer pixel type
     src[src > 0] = 1
     _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)
@@ -184,17 +339,46 @@ def wm_hpcr_noise_cleanup(src: np.ndarray):
     return final_img
 
 
-def hpcr_wm_extractor(
-    src: list, save_hist: bool, output_dir: str
-) -> np.ndarray:
-    for i, hpcr in enumerate(src):
-        params = gmm_segmentation(src=hpcr.data)
-        img, _ = extract_wm_from_hpcr(src=hpcr.data, **params)
+def hpcr_wm_extractor(src: list, save_hist: bool, output_dir: str) -> list:
+    """
+    Extract white matter from hippocampus region and perform noise cleanup.
 
+    This function extracts white matter from hippocampus region (HPCR) images,
+    performs Gaussian Mixture Model (GMM) segmentation, extracts white matter
+    from the HPCR, and cleans up noise.
+
+    Parameters
+    ----------
+    src : list
+        List of HPCR images.
+    save_hist : bool
+        Whether to save histogram plots.
+    output_dir : str
+        Directory to save histogram plots.
+
+    Returns
+    -------
+    list
+        List of processed HPCR images with white matter extracted and noise cleaned.
+
+    Notes
+    -----
+    - This function extracts white matter from hippocampus region (HPCR) images,
+      performs Gaussian Mixture Model (GMM) segmentation, extracts white matter
+      from the HPCR, and cleans up noise.
+    """
+    for i, hpcr in enumerate(src):
+        # Perform Gaussian Mixture Model (GMM) segmentation
+        params = gmm_segmentation(src=hpcr.data)
+        # Extract white matter from hippocampus region (HPCR)
+        img, _ = extract_wm_from_hpcr(src=hpcr.data, **params)
+        # Perform noise cleanup
         data = wm_hpcr_noise_cleanup(img)
 
+        # Update HPCR image with white matter extracted and noise cleaned
         src[i].structure, src[i].data = "hpcr_wm", data
 
+        # Save histogram plots if specified
         if save_hist:
             asyncio.run(
                 plot_gmm_histogram(

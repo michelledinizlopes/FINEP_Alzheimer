@@ -13,6 +13,32 @@ from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 
 @logger_call()
 def join_rois(rois_files: list[str]) -> np.ndarray:
+    """
+    Combine multiple ROIs into a single 3D numpy array.
+
+    This function loads multiple ROI (Region of Interest) NIfTI files, extracts
+    their data, and sums them into a single 3D numpy array. It also retrieves
+    the affine transformation from the first ROI file.
+
+    Parameters
+    ----------
+    rois_files : list of str
+        A list of file paths to the ROI NIfTI files.
+
+    Returns
+    -------
+    tuple
+        A tuple containing:
+        - np.ndarray: The summed ROI data.
+        - np.ndarray: The affine transformation matrix from the first ROI file.
+
+    Notes
+    -----
+    - The function assumes that all ROI files have the same dimensions and
+      compatible affine transformations.
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     rois_data = []
     affine = None
     for i, roi in enumerate(rois_files):
@@ -27,6 +53,30 @@ def join_rois(rois_files: list[str]) -> np.ndarray:
 
 @logger_call()
 def fill_rois_sum_mask(src: np.ndarray) -> np.ndarray:
+    """
+    Apply morphological closing to a 3D numpy array and return the result.
+
+    This function converts a 3D numpy array to a SimpleITK image, applies
+    binary morphological closing, and converts the result back to a numpy
+    array.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D numpy array to be processed.
+
+    Returns
+    -------
+    np.ndarray
+        The processed 3D numpy array after applying binary morphological
+        closing.
+
+    Notes
+    -----
+    - The morphological closing operation uses a kernel radius of (3, 3, 3).
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)
     closing = sitk.BinaryMorphologicalClosing(
         image1=img, kernelRadius=(3, 3, 3)
@@ -37,6 +87,35 @@ def fill_rois_sum_mask(src: np.ndarray) -> np.ndarray:
 
 @logger_call()
 def calc_volume_and_area(src: np.ndarray):
+    """
+    Calculate the volume and surface area of a 3D binary mask.
+
+    This function calculates the volume by summing all voxels in the 3D numpy
+    array and then attempts to calculate the surface area using the marching
+    cubes algorithm. If an error occurs during the surface area calculation,
+    the surface area is set to NaN.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The source 3D binary mask array.
+
+    Returns
+    -------
+    tuple
+        A tuple containing:
+        - volume (float): The volume of the binary mask.
+        - surface_area (float): The surface area of the binary mask. If the
+          surface area calculation fails, it returns NaN.
+
+    Notes
+    -----
+    - The volume is calculated by summing all elements in the array.
+    - The surface area is calculated using the marching cubes algorithm with
+      a level of 0 and a spacing of (1, 1, 1).
+    - The `logger_call` decorator is assumed to handle logging for the
+      function call.
+    """
     volume = np.sum(src) * np.prod((1, 1, 1))
     surface_area = np.nan
     try:

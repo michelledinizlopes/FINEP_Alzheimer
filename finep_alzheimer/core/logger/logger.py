@@ -4,8 +4,27 @@ import numpy as np
 import SimpleITK as sitk
 
 
-# Function to generate a summary of a numpy array
 def summarize_numpy_array(arr):
+    """
+    Generates a summary of a numpy array, including its shape and values.
+
+    Parameters
+    ----------
+    arr : np.ndarray
+        The numpy array to summarize.
+
+    Returns
+    -------
+    str
+        A string summary of the array, including its shape and values.
+
+    Notes
+    -----
+    If the array is 3-dimensional, only the shape is included in the summary.
+    For arrays with other dimensions, the shape and values are included in the
+    summary. Values are represented with a precision of 2 decimal places and
+    a maximum line width of 80 characters.
+    """
     if arr.ndim == 3:
         summary = f"Array shape: {arr.shape}"
     else:
@@ -14,6 +33,24 @@ def summarize_numpy_array(arr):
 
 
 def setup_logger(filename=None):
+    """
+    Set up logging configuration.
+
+    Parameters
+    ----------
+    filename : str, optional
+        The name of the file to which log messages will be written. If None,
+        log messages will only be displayed on the console.
+
+    Returns
+    -------
+    None
+
+    Notes
+    -----
+    Configures logging with the specified format, date format, and log level.
+    If a filename is provided, log messages will also be written to the specified file.
+    """
     logging.basicConfig(
         format="[%(asctime)s %(name)s %(levelname)s]: %(message)s",
         datefmt="%y/%m/%d-%H:%M:%S",
@@ -30,37 +67,68 @@ def setup_logger(filename=None):
 
 
 def logger_call(log_level=logging.DEBUG):
+    """
+    Decorator for logging function calls and their return values.
+
+    Parameters
+    ----------
+    log_level : int, optional
+        Logging level to use. Defaults to logging.DEBUG.
+
+    Returns
+    -------
+    callable
+        Decorator function.
+
+    Notes
+    -----
+    This decorator logs the function name, its arguments, and return value.
+    If an exception occurs during function execution, it logs the exception.
+    """
+
     def decorator(func):
         def wrapper(*args, **kwargs):
             # Modify parameters for logging if they are numpy ndarrays or SimpleITK Images
             args_str = [
-                "Numpy ndarray"
-                if isinstance(arg, np.ndarray)
-                else "SimpleITK Image"
-                if isinstance(arg, sitk.Image)
-                else arg
+                (
+                    "Numpy ndarray"
+                    if isinstance(arg, np.ndarray)
+                    else (
+                        "SimpleITK Image"
+                        if isinstance(arg, sitk.Image)
+                        else arg
+                    )
+                )
                 for arg in args
             ]
             kwargs_str = {
-                key: "Numpy ndarray"
-                if isinstance(value, np.ndarray)
-                else "SimpleITK Image"
-                if isinstance(value, sitk.Image)
-                else value
+                key: (
+                    "Numpy ndarray"
+                    if isinstance(value, np.ndarray)
+                    else (
+                        "SimpleITK Image"
+                        if isinstance(value, sitk.Image)
+                        else value
+                    )
+                )
                 for key, value in kwargs.items()
             }
 
             # Summarize numpy arrays in log messages
             args_str = [
-                summarize_numpy_array(arg)
-                if isinstance(arg, np.ndarray)
-                else arg
+                (
+                    summarize_numpy_array(arg)
+                    if isinstance(arg, np.ndarray)
+                    else arg
+                )
                 for arg in args_str
             ]
             kwargs_str = {
-                key: summarize_numpy_array(value)
-                if isinstance(value, np.ndarray)
-                else value
+                key: (
+                    summarize_numpy_array(value)
+                    if isinstance(value, np.ndarray)
+                    else value
+                )
                 for key, value in kwargs_str.items()
             }
 

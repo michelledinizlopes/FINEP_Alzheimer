@@ -15,7 +15,37 @@ from finep_alzheimer.utils.utils import (
 )
 
 
-def conform_and_normalize_nifti_image(src: nib.Nifti1Image):
+def conform_and_normalize_nifti_image(src: nib.Nifti1Image) -> nib.Nifti1Image:
+    """
+    Conform and normalize a NIfTI image.
+
+    This function conforms the input NIfTI image to the dimensions 256x256x256
+    with nearest-neighbor interpolation, normalizes the voxel intensity values
+    to the range 0-255, and returns the processed image as a NIfTI image with
+    uint8 data type.
+
+    Parameters
+    ----------
+    src : nib.Nifti1Image
+        The source NIfTI image to be conformed and normalized.
+
+    Returns
+    -------
+    nib.Nifti1Image
+        The conformed and normalized NIfTI image.
+
+    Raises
+    ------
+    Exception
+        If any error occurs during the conforming or normalization process.
+
+    Notes
+    -----
+    - The input image is conformed to the dimensions 256x256x256 using
+      nearest-neighbor interpolation.
+    - The voxel intensities are normalized to the range 0-255 with data type
+      uint8.
+    """
     try:
         norm_voxel = conform(src, order=0)
         img = norm_voxel.get_fdata()
@@ -23,12 +53,14 @@ def conform_and_normalize_nifti_image(src: nib.Nifti1Image):
         nft_image = nib.Nifti1Image(norm_img, affine=norm_voxel.affine)
 
     except Exception as e:
-        logging.warning("The conform process raised the error")
+        logging.warning("The conform process raised an error")
         logging.error(e)
+        raise e
 
     else:
         logging.info(
-            "The image was conformed in dimensions 256x256x256 and normalized beteween 0-255 uint8"
+            "The image was conformed to dimensions 256x256x256 and normalized "
+            "between 0-255 uint8"
         )
         return nft_image
 

@@ -11,6 +11,32 @@ from finep_alzheimer.utils.nifti import (
 
 
 def choroid_metrics(src: np.ndarray, threshold: int = 20) -> dict:
+    """
+    Calculates metrics for the choroid region in a 3D image.
+
+    Parameters
+    ----------
+    src : np.ndarray
+        The 3D image from which to extract choroid metrics.
+    threshold : int, optional
+        The minimum sum of pixel values in a slice to be considered for
+        analysis, by default 20.
+
+    Returns
+    -------
+    dict
+        A dictionary containing metrics for each coronal slice with significant
+        choroid region.
+
+    Notes
+    -----
+    The function identifies the first and last slice with white pixels, then
+    calculates region properties for each slice that meets the threshold
+    criteria. The properties include centroid, orientation, major axis length,
+    minor axis length, and area.
+
+    Assumes the input image is binary (zeros and ones).
+    """
     first_slice = find_first_white_slice(data=src)
     last_slice = find_last_white_slice(data=src)
 
@@ -24,7 +50,6 @@ def choroid_metrics(src: np.ndarray, threshold: int = 20) -> dict:
         labeled_mask, num_labels = measure.label(
             slice_coronal, connectivity=2, return_num=True
         )
-        # labeled_mask, num_labels = measure.label(slice_coronal, connectivity=2, return_num=True)
 
         # Calculate region properties
         props = measure.regionprops_table(
