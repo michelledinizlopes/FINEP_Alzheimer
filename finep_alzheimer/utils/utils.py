@@ -35,13 +35,15 @@ def regex_path_match(path: str) -> tuple:
     # if session_match:
     #     session = session_match.group(1) or session_match.group(2)
     # else:
-    #     session = None
+    # session = None
+    session = None
     session_match = re.search(r"_ses(s{0,2})-([A-Za-z0-9]+)_", path)
     if session_match:
         session = session_match.group(2) if session_match else None
         session = session.replace("d", "") if "d" in session else session
 
     # Extract Run Number
+    run_number_match = None
     run_number_match = re.search(r"_run-(\d{2})|/run-(\d{2})/", path)
     if run_number_match:
         run_number = run_number_match.group(1) or run_number_match.group(2)
@@ -53,7 +55,10 @@ def regex_path_match(path: str) -> tuple:
 
 def get_paths_and_params_from_subject_file(
     age: int,
+    run: str,
     gender: int,
+    session: str,
+    subj_id: str,
     subj_path: str,
     output_dir: Union[str, None] = None,
     create_subdirs: bool = False,
@@ -84,12 +89,35 @@ def get_paths_and_params_from_subject_file(
     splitted = subj_abspath.split(os.sep)
     filename = splitted[-1]
 
-    subj_id, session, run = regex_path_match(subj_path)
+    match (subj_id, session):
+        # Caso 1: subj_id é None e session não é None
+        case None, _ if session is not None:
+            raise ValueError(
+                "If the 'session' object is passed as a parameter, 'subj_id' is required."
+            )
+
+        # Caso 2: session é None e subj_id não é None
+        case _, None if subj_id is not None:
+            raise ValueError(
+                "If the 'subj_id' object is passed as a parameter, 'session' is required."
+            )
+
+        # Caso 3: ambos subj_id e session são None
+        case None, None:
+            subj_id, session, run = regex_path_match(subj_path)
+            # Verificar se subj_id ou session continuam sendo None após regex_path_match
+            if subj_id is None or session is None:
+                raise ValueError(
+                    "If the Nifti file name is not in OASIS3 pattern, 'subject_id' and 'session' parameters are required."
+                )
+
+        # Caso 4: subj_id e session são diferentes de None (nenhuma ação específica)
+        case _, _:
+            pass
+
     dsession = "d" + session
 
-    if output_dir:
-        output_dir = output_dir
-    else:
+    if output_dir is None or False:
         if f"/sub-{subj_id}/fs_{dsession}/" in subj_abspath:
             output_dir = subj_abspath.split(f"/sub-{subj_id}/fs_{dsession}/")[
                 0

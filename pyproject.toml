@@ -38,6 +38,7 @@ sphinx = "^7.3.7"
 sphinx-rtd-theme = "^2.0.0"
 plotly = "^5.22.0"
 explainerdashboard = "^0.4.7"
+pytest-cov = "^5.0.0"
 
 
 [tool.poetry.group.dev.dependencies]

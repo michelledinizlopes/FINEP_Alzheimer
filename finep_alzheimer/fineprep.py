@@ -52,23 +52,32 @@ class FINEPrep:
 
     def __init__(
         self,
+        subject: str,
         age: int,
         gender: int,
-        subject: str,
+        subject_id: str = None,
+        session: str = None,
+        run: str = None,
         output_dir: str = "",
         settings_file: str = "",
         device_type: Literal["cpu", "gpu"] = "cpu",
     ) -> None:
         self.age = age
+        self.run = run
         self.gender = gender
         self.subject = subject
+        self.session = session
+        self.subject_id = (subject_id,)
         self.output_dir = output_dir
         self.device_type = device_type
         self.config = load_config(settings_file)
         self.config["pipeline"].update(
             get_params(
                 age=self.age,
+                run=self.run,
                 gender=self.gender,
+                session=self.session,
+                subj_id=self.subject_id,
                 subj_path=self.subject,
                 output_dir=self.output_dir,
                 create_subdirs=True,
