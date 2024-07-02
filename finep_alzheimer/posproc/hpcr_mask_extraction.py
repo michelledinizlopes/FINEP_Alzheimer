@@ -110,7 +110,9 @@ def hpcr_mask_extractor(
 
         join = join_rois(rois_list=values)
         fill = fill_rois_sum_mask(
-            src=join, iterations=iterations, kernel_radius=kernel_radius
+            src=join,
+            iterations=int(iterations),
+            kernel_radius=int(kernel_radius),
         )
         output.append(
             RoiStructure(structure="hpcr_mask", hemisphere=hemi, data=fill)
