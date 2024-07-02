@@ -66,7 +66,7 @@ def call_hpcr_mask_extraction(
                                 src=os.path.join(root, name)
                             )
                             data["left"].append(_roi)
-                        elif "left" in name:
+                        elif "right" in name:
                             _, _roi = read_nifti_file(
                                 src=os.path.join(root, name)
                             )
