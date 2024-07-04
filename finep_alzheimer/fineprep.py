@@ -230,7 +230,7 @@ if __name__ == "__main__":
     output_relative_path = "data/output"
     image_relative_path = "data/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
 
-    output_dir = (root_path, output_relative_path)
+    output_dir = os.path.join(root_path, output_relative_path)
     subject = os.path.join(root_path, image_relative_path)
 
     prep = FINEPrep(
