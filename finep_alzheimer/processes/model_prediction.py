@@ -31,15 +31,15 @@ def call_model_prediction(
         pipeline_settings["MODELS_BASE_DIR"],
         "ad_predictor",
     )
-    FIT_ORDER_PATH = os.path.join(
-        pipeline_settings["MODELS_BASE_DIR"],
-        "ad_predictor",
-        "fit_order.pkl",
+
+    model = joblib.load(
+        os.path.join(BASE_MODEL_PATH, "predict_model:latest.joblib")
     )
 
-    model = joblib.load(os.path.join(BASE_MODEL_PATH, "predict_model.joblib"))
+    fit_order = list(
+        joblib.load(os.path.join(BASE_MODEL_PATH, "fit_order:latest.pkl"))
+    )
 
-    fit_order = list(joblib.load(FIT_ORDER_PATH))
     if "GENDER" in fit_order:
         fit_order.remove("GENDER")
     stored = stored[fit_order]
