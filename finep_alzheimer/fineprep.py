@@ -40,15 +40,25 @@ class FINEPrep:
     ----------
     subject : str
         The path to the subject's data.
+    age : int
+        Age of the subject during the MRI scan.
+    gender : int
+        Biological sex of the subject (0 = male, 1 = female).
+    subject_id : str, optional
+        Identifier for the subject.
+    session : str, optional
+        Identifier for the MRI session number.
+    run_id : str, optional
+        Run number of the session.
     output_dir : str, optional
         The output path for storing the preprocessed images and results.
-
-    Attributes
-    ----------
-    subject : str
-        The path to the subject's data.
-    output_dir : str
-        The output path for storing the preprocessed images and results.
+    settings_file : str, optional
+        Path to the settings file for configuration.
+    image_validation : bool, optional
+        Indicates whether to use a modified DSMRI fork for image validation.
+        Can be disabled by setting to False. Default is True.
+    device_type : {'cpu', 'gpu'}, optional
+        Device type to be used for processing. Default is 'cpu'.
     """
 
     def __init__(
@@ -61,6 +71,7 @@ class FINEPrep:
         run_id: str = None,
         output_dir: str = "",
         settings_file: str = "",
+        image_validation: bool = True,
         device_type: Literal["cpu", "gpu"] = "cpu",
     ) -> None:
         self.age = age
@@ -71,6 +82,7 @@ class FINEPrep:
         self.subject_id = subject_id
         self.output_dir = output_dir
         self.device_type = device_type
+        self.image_validation = image_validation
         self.config = load_config(settings_file)
         self.config["pipeline"].update(
             get_params(
@@ -144,7 +156,10 @@ class FINEPrep:
         axis_correction(src=self.preproc_subject, settings=pipe_settings)
 
         # Validation
-        # validation_dsmri(src=self.preproc_subject, pipe_settings=pipe_settings)
+        if self.image_validation:
+            validation_dsmri(
+                src=self.preproc_subject, pipe_settings=pipe_settings
+            )
 
         # Preprocessing steps
         engine.execute(
@@ -241,6 +256,7 @@ if __name__ == "__main__":
         run_id=None,
         subject=subject,
         output_dir=output_dir,
+        image_validation=True,
     )
 
     prep.run()

@@ -1,11 +1,13 @@
 # FINEP ALZHEIMER
 
+O projeto Finep Alzheimer ou FINEPrep, é um pipeline de processamento e extração de features de imagens de ressonância magnética no formato Nifti. O projeto busca através de manipulação da imagem obter insumos, que direcionados a modelos de IA são capazes de levantar um alerta sobre um possível diagnóstico de Alzheimer para o individuo estudado.
+
 ## Pré-requisitos
 
 Antes de começar, verifique se você atendeu aos seguintes requisitos:
 
 - Sistema operacional compatível `Linux`;
-- Possuir Python em versões entre >=3.10 e <3.12;
+- Possuir Python em versões entre >= 3.10 e < 3.12;
 - Ferramenta Docker;
 - Ferramenta de gestão de pacotes Poetry;
 - FastSurfer na versão `latest`. Pode ser obtido com o comando `docker pull deepmi/fastsurfer:latest`
@@ -17,6 +19,18 @@ Antes de começar, verifique se você atendeu aos seguintes requisitos:
 Para instalar o FINEPrep, siga estas etapas:
 
 ### Linux e macOS:
+
+Realize o clone do projeto (verifique sempre se o link ainda é válido)
+
+```
+git clone https://enacom@dev.azure.com/enacom/FINEP-Alzheimer/_git/FINEP-Alzheimer
+```
+
+Acesse o diretório raiz do projeto
+
+```
+cd FINEP-Alzheimer/
+```
 
 Crie o ambiente virtual (será criado localmente dentro da pasta `.venv` na raiz do projeto)
 
@@ -30,7 +44,7 @@ Instale as dependências:
 poetry install
 ```
 
-Por um bug relacionado ao `Tensorflow` e a ferramenta `poetry` o comando a seguir deve ser realizado uma única vez durante a configuração inicial do projeto, com o ambiente virtual ativo (seguindo o primeiro comando dessa lista) aplique o seguinte comando:
+Devido a um bug relacionado ao `Pytoch` e a ferramenta `poetry` o comando a seguir deve ser realizado uma única vez durante a configuração inicial do projeto, com o ambiente virtual ativo (seguindo o primeiro comando dessa lista) aplique o seguinte comando:
 
 ```
 pip3 install "transformers[torch]"
@@ -67,12 +81,38 @@ prep = FINEPrep(
 	run_id="01", # número da run da sessão (str, int ou None)
 	subject="/home/my_user/file.nii.gz", # caminho completo para o arquivo.nii.gz
 	output_dir="/home/my_user/output", # caminho completo para o output dos gerados pelo pipeline
+	image_validation=True, # Utiliza um fork modificado do DSMRI para realizar a validação da imagem utilizada, pode ser desativado alterando para False
+	settings_file="/home/caminho/para/arquivo/settings.ini", # Opcional, caso seja necessário realalizas qualquer configuração além das aqui presentes, copie o arquivo settings.ini para outro diretório, modifique-o e adicione aqui o caminho para o arquivo
 )
 
 prep.run()
 ```
 
-Adicione comandos de execução e exemplos que você acha que os usuários acharão úteis. Fornece uma referência de opções para pontos de bônus!
+### IMPORTANTE
+
+O arquivo `settings.ini` presente no diretório raiz do projeto determina como deve ser a execução do pipeline, nele estão contidos todos os processos e seus parâmetros, é recomendável manter um back-up deste arquivo antes de realizar qualquer modificação. De preferência realize uma cópia dele renomeada em outro diretório, passando para o pipeline o caminho dessa nova cópia.
+Caso alguma modificação em algum modelo seja realizada, informações de Threshold, como os referentes ao ponto de Youden, são adicionados nesse arquivo, como no exemplo a seguir, que está diretamente relacionado ao modelo de classificação de Alzheimer.
+
+```
+[model-prediction]
+ENABLED = True
+THRESHOLD = 0.469080
+SAVE = True
+```
+
+Por padrão o projeto está configurado para rodar com CPU, mas para uma maior celeridade é recomendado que seja através de uma GPU, caso o hardware possua GPU e software esteja com as configuraçẽos do CUDA corretamente aplicadas, realize a modificação abaixo no arquivo arquivo `settings.ini`:
+
+```
+[fast-surfer]
+ENABLED = True
+DEVICE = gpu # aqui o valor foi alterado para gpu o padrão é cpu
+FREESURFER_LICENSE = None
+CAST = None
+```
+
+### Objeto de saída
+
+O projeto é configurado para retornar um arquivo Json ao término de sua execução, esse arquivo se chama `prediction.json` e se encontra na pasta principal do diretório de output.
 
 ## Colaboradores
 
