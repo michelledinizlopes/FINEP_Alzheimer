@@ -27,7 +27,6 @@ from finep_alzheimer.processes import (
 from finep_alzheimer.utils import (
     get_paths_and_params_from_subject_file as get_params,
 )
-from finep_alzheimer.utils import get_project_root
 from finep_alzheimer.utils.nifti import read_nifti_file
 from finep_alzheimer.utils.utils import add_suffix_to_filename
 
@@ -245,24 +244,23 @@ class FINEPrep:
 
 
 if __name__ == "__main__":
-    age = 70
-    gender = 1  # 0 = male; 1 = female
-    root_path = get_project_root()
-    output_relative_path = "data/output"
-    image_relative_path = "data/sub-OAS30007_ses-d0061_run-01_T1w.nii.gz"
+    subject = "/path/to/image_T1w.nii.gz"
 
-    output_dir = os.path.join(root_path, output_relative_path)
-    subject = os.path.join(root_path, image_relative_path)
+    # prep = FINEPrep(subject=subject, device_type="cpu", age=90, gender=0)
+
+    # prep.run()
+
+    # If you want to pass an output dir, comment the code above,
+    # uncomment and try the code below
+
+    output_dir = "/path/to/outputs/"
 
     prep = FINEPrep(
-        age=age,
-        gender=gender,
-        subject_id="F002",
-        session="0002",
-        run_id=None,
         subject=subject,
         output_dir=output_dir,
-        image_validation=True,
+        device_type="cpu",
+        age=70,
+        gender=1,
     )
 
     prep.run()
