@@ -199,3 +199,13 @@ docker-compose.yml
 # project dirs and files
 notebooks/data
 notebooks/data/*
+
+# macOS metadata
+.DS_Store
+
+# runtime artifacts
+*.pid
+*.progress
+
+# local sample/output data
+data/
