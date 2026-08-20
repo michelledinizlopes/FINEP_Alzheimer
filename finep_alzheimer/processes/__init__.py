@@ -3,6 +3,7 @@ from .choroidal_rois import call_choroidal_rois_extraction
 from .denoise_method import call_denoise_method
 from .eyes_rois_extraction import call_eyes_rois_extraction
 from .fastsurfer import call_fastsurfer
+from .hpcr_gm_extraction import call_hpcr_gm_extraction
 from .hpcr_image_extraction import call_hpcr_image_extraction
 from .hpcr_mask_extraction import call_hpcr_mask_extraction
 from .hpcr_wm_extraction import call_hpcr_wm_extraction

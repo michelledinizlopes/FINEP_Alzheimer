@@ -14,6 +14,7 @@ from finep_alzheimer.processes import (
     call_denoise_method,
     call_eyes_rois_extraction,
     call_fastsurfer,
+    call_hpcr_gm_extraction,
     call_hpcr_image_extraction,
     call_hpcr_mask_extraction,
     call_hpcr_wm_extraction,
@@ -211,6 +212,11 @@ class FINEPrep:
         engine.execute(
             func=call_hpcr_wm_extraction,
             process_settings=config["hpcr-wm-extraction"],
+        )
+
+        engine.execute(
+            func=call_hpcr_gm_extraction,
+            process_settings=config["hpcr-gm-extraction"],
         )
 
         # Statistics extraction
