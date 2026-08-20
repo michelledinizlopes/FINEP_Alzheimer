@@ -3,7 +3,10 @@ import os
 from copy import deepcopy
 from typing import Union
 
-from finep_alzheimer.posproc.hpcr_mask_extraction import hpcr_mask_extractor
+from finep_alzheimer.posproc.hpcr_mask_extraction import (
+    FillMethod,
+    hpcr_mask_extractor,
+)
 from finep_alzheimer.utils.nifti import read_nifti_file, save_async
 from finep_alzheimer.utils.posproc import cast_func
 
@@ -11,6 +14,7 @@ from finep_alzheimer.utils.posproc import cast_func
 def call_hpcr_mask_extraction(
     engine: object,
     ENABLED: bool,
+    METHOD: Union[str, None],
     ITERATIONS: int,
     KERNELRADIUS: int,
     SAVE: bool,
@@ -82,8 +86,14 @@ def call_hpcr_mask_extraction(
                 f"{pipeline_settings['OUTPUT_ROIS_DIR']}"
             )
     finally:
+        method = (
+            FillMethod(METHOD.lower()) if METHOD else FillMethod.CLOSING
+        )
         stored = hpcr_mask_extractor(
-            rois=data, iterations=ITERATIONS, kernel_radius=KERNELRADIUS
+            rois=data,
+            method=method,
+            iterations=ITERATIONS,
+            kernel_radius=KERNELRADIUS,
         )
 
     if CAST:

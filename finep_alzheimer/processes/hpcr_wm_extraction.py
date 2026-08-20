@@ -2,6 +2,7 @@ import asyncio
 from copy import deepcopy
 from typing import Union
 
+from finep_alzheimer.posproc.hpcr_mask_extraction import FillMethod
 from finep_alzheimer.posproc.hpcr_wm_extraction import hpcr_wm_extractor
 from finep_alzheimer.utils.nifti import save_async
 from finep_alzheimer.utils.posproc import cast_func, read_stored_or_files
@@ -10,6 +11,9 @@ from finep_alzheimer.utils.posproc import cast_func, read_stored_or_files
 def call_hpcr_wm_extraction(
     engine: object,
     ENABLED: bool,
+    METHOD: Union[str, None],
+    ITERATIONS: int,
+    KERNELRADIUS: int,
     SAVE: bool,
     SAVE_HISTOGRAM: bool,
     CAST: Union[None, callable],
@@ -34,10 +38,14 @@ def call_hpcr_wm_extraction(
         target_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
     )
 
+    method = FillMethod(METHOD.lower()) if METHOD else FillMethod.CLOSING
     stored = hpcr_wm_extractor(
         src=data,
         save_hist=SAVE_HISTOGRAM,
         output_dir=pipeline_settings["OUTPUT_HPCR_DIR"],
+        method=method,
+        kernel_radius=int(KERNELRADIUS),
+        iterations=int(ITERATIONS),
     )
 
     if CAST:

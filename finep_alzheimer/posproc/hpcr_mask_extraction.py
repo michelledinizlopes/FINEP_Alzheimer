@@ -1,100 +1,96 @@
 import logging
+from enum import Enum
 from typing import List
 
 import numpy as np
 import SimpleITK as sitk
+from scipy import ndimage
 
 from finep_alzheimer.posproc.rois import RoiStructure
 from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
 
 
+class FillMethod(str, Enum):
+    """Strategies to close internal holes in a binary mask."""
+
+    FILL_HOLES = "fill_holes"
+    CLOSING = "closing"
+
+
+def fill_mask(
+    mask: np.ndarray,
+    method: FillMethod = FillMethod.CLOSING,
+    *,
+    kernel_radius: int = 3,
+    iterations: int = 1,
+) -> np.ndarray:
+    """
+    Fill internal holes of a binary mask.
+
+    FILL_HOLES uses ``scipy.ndimage.binary_fill_holes`` — a topological flood
+    fill that leaves the external border untouched. CLOSING uses
+    ``SimpleITK.BinaryMorphologicalClosing`` (dilate + erode), which can grow
+    the external border by ``kernel_radius`` voxels per iteration.
+    """
+    if method is FillMethod.FILL_HOLES:
+        filled = ndimage.binary_fill_holes(mask.astype(bool))
+        return filled.astype(np.uint8)
+
+    if method is FillMethod.CLOSING:
+        _, img = ndarray_to_sitk(
+            src=mask.astype(np.uint8), dtype=sitk.sitkUInt8
+        )
+        result = img
+        for _ in range(iterations):
+            result = sitk.BinaryMorphologicalClosing(
+                image1=result, kernelRadius=[kernel_radius] * mask.ndim
+            )
+        return sitk_to_ndarray(src=result).astype(np.uint8)
+
+    raise ValueError(f"Unknown FillMethod: {method}")
+
+
 def join_rois(rois_list: List[RoiStructure]) -> np.ndarray:
     """
-    Join multiple ROIs into a single ROI.
-
-    This function takes a list of ROIs and combines them into a single ROI.
-
-    Parameters
-    ----------
-    rois_list : List[RoiStructure]
-        List of ROIs to be joined.
-
-    Returns
-    -------
-    np.ndarray
-        Combined ROI data.
-
-    Notes
-    -----
-    - This function joins multiple ROIs into a single ROI by summing their data.
-
+    Join multiple ROIs into a single ROI by summing their data.
     """
     rois_sum = sum(rois_list)
     return rois_sum
 
 
 def fill_rois_sum_mask(
-    src: np.ndarray, iterations: int = 1, kernel_radius: int = 3
+    src: np.ndarray,
+    method: FillMethod = FillMethod.CLOSING,
+    iterations: int = 1,
+    kernel_radius: int = 3,
 ) -> np.ndarray:
     """
-    Apply binary morphological closing to fill gaps in a sum of ROIs mask.
+    Binarize the joined ROIs and fill internal holes using ``method``.
 
-    This function performs binary morphological closing on a given source image
-    for a specified number of iterations and with a specified kernel radius.
-
-    Parameters
-    ----------
-    src : np.ndarray
-        Source image (sum of ROIs) to be processed.
-    iterations : int, optional
-        Number of iterations to perform closing, by default 1.
-    kernel_radius : int, optional
-        Radius of the morphological kernel, by default 3.
-
-    Returns
-    -------
-    np.ndarray
-        Processed image with gaps filled.
-
-    Notes
-    -----
-    - This function converts the input ndarray to a SimpleITK image, applies
-      binary morphological closing, and converts it back to a numpy array.
+    The input is binarized first because ``BinaryMorphologicalClosing`` uses
+    ``foregroundValue=1.0`` by default — any voxel where ROIs overlap (sum > 1)
+    would otherwise be treated as background.
     """
-    shape = len(src.shape)
-    _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)
-    closing = img
-    for _ in range(iterations):
-        closing = sitk.BinaryMorphologicalClosing(
-            image1=closing, kernelRadius=[kernel_radius] * shape
-        )
-    closed = sitk_to_ndarray(src=closing)
-    return closed
+    binary = (src > 0).astype(np.uint8)
+    return fill_mask(
+        binary,
+        method=method,
+        kernel_radius=kernel_radius,
+        iterations=iterations,
+    )
 
 
 def hpcr_mask_extractor(
-    rois: list, iterations: int, kernel_radius: int
-) -> np.ndarray:
+    rois: list,
+    method: FillMethod = FillMethod.CLOSING,
+    iterations: int = 1,
+    kernel_radius: int = 3,
+) -> list:
     """
-    Extract white matter masks from Hippocampus Regions (hpcr).
+    Build the HPCR mask for each hemisphere.
 
-    This function takes a list of ROIs and applies a series of operations to extract
-    white matter masks, including joining ROIs, filling gaps using morphological closing,
-    and creating the final mask structures.
-
-    Parameters
-    ----------
-    rois : list
-        A list of ROIs for each hemisphere.
-    iterations : int
-        Number of iterations to perform morphological closing.
-    kernel_radius : int
-        Radius of the morphological kernel.
-
-    Returns
-    -------
-    list
-        A list of RoiStructure instances with the extracted white matter masks.
+    Joins Hippocampus + entorhinal + parahippocampal ROIs and closes their
+    internal holes via ``method``.
     """
     output = []
     for hemi, values in rois.items():
@@ -111,6 +107,7 @@ def hpcr_mask_extractor(
         join = join_rois(rois_list=values)
         fill = fill_rois_sum_mask(
             src=join,
+            method=method,
             iterations=int(iterations),
             kernel_radius=int(kernel_radius),
         )

@@ -5,12 +5,49 @@ from typing import Union
 
 import matplotlib.pyplot as plt
 import numpy as np
-import SimpleITK as sitk
+from scipy import ndimage
 from scipy.stats import norm
 from sklearn.mixture import GaussianMixture as GMM
 
 from finep_alzheimer.core.logger import logger_call
-from finep_alzheimer.utils.utils import ndarray_to_sitk, sitk_to_ndarray
+from finep_alzheimer.posproc.hpcr_mask_extraction import (
+    FillMethod,
+    fill_mask,
+)
+
+
+def keep_largest_component(mask: np.ndarray) -> np.ndarray:
+    """Return a mask containing only the largest connected component."""
+    binary = (mask > 0).astype(np.uint8)
+    if binary.sum() == 0:
+        return binary
+    labels, n = ndimage.label(binary)
+    if n <= 1:
+        return binary
+    sizes = np.bincount(labels.ravel())
+    largest_label = int(np.argmax(sizes[1:]) + 1)
+    return (labels == largest_label).astype(np.uint8)
+
+
+def postprocess_tissue_mask(
+    mask: np.ndarray,
+    method: FillMethod = FillMethod.CLOSING,
+    *,
+    kernel_radius: int = 3,
+    iterations: int = 1,
+) -> np.ndarray:
+    """Largest connected component → fill internal holes.
+
+    CCA first removes isolated noise so that the subsequent fill does not
+    absorb small holes around it into the main component.
+    """
+    largest = keep_largest_component(mask)
+    return fill_mask(
+        largest,
+        method=method,
+        kernel_radius=kernel_radius,
+        iterations=iterations,
+    )
 
 
 @logger_call(log_level=logging.DEBUG)
@@ -290,56 +327,34 @@ def extract_wm_from_hpcr(
 
 
 @logger_call()
-def wm_hpcr_noise_cleanup(src: np.ndarray):
+def wm_hpcr_noise_cleanup(
+    src: np.ndarray,
+    method: FillMethod = FillMethod.CLOSING,
+    kernel_radius: int = 3,
+    iterations: int = 1,
+):
     """
     Clean up noise from the white matter extracted from the hippocampus region.
 
-    This function performs noise cleanup on the white matter extracted from the
-    hippocampus region using connected component analysis and relabeling based on
-    size.
-
-    Parameters
-    ----------
-    src : np.ndarray
-        The input image containing white matter extracted from the hippocampus region.
-
-    Returns
-    -------
-    final_img : np.ndarray
-        The cleaned image with noise removed from the white matter.
-
-    Notes
-    -----
-    - This function performs noise cleanup on the white matter extracted from the
-      hippocampus region using connected component analysis and relabeling based on
-      size.
+    Keeps the largest connected component, then fills internal holes via
+    ``method`` (closing or topological fill).
     """
-    # Convert the float image to a binary image with integer pixel type
-    src[src > 0] = 1
-    _, img = ndarray_to_sitk(src=src, dtype=sitk.sitkUInt8)
-    # Step 2: Connected Component Analysis
-    label_cc = sitk.ConnectedComponent(img)
-    # Step 3: Relabel components based on size
-    label_shape_stats = sitk.LabelShapeStatisticsImageFilter()
-    label_shape_stats.Execute(label_cc)
-
-    relabel_filter = sitk.RelabelComponentImageFilter()
-    # Remove all objects with size < 1 voxel (isolate points)
-    relabel_filter.SetMinimumObjectSize(1)
-    cleaned_image = relabel_filter.Execute(label_cc)
-    binary_cleaned_image = sitk.BinaryThreshold(
-        cleaned_image,
-        lowerThreshold=1,
-        upperThreshold=1,
-        insideValue=1,
-        outsideValue=0,
+    return postprocess_tissue_mask(
+        src,
+        method=method,
+        kernel_radius=kernel_radius,
+        iterations=iterations,
     )
 
-    final_img = sitk_to_ndarray(binary_cleaned_image)
-    return final_img
 
-
-def hpcr_wm_extractor(src: list, save_hist: bool, output_dir: str) -> list:
+def hpcr_wm_extractor(
+    src: list,
+    save_hist: bool,
+    output_dir: str,
+    method: FillMethod = FillMethod.CLOSING,
+    kernel_radius: int = 3,
+    iterations: int = 1,
+) -> list:
     """
     Extract white matter from hippocampus region and perform noise cleanup.
 
@@ -372,8 +387,13 @@ def hpcr_wm_extractor(src: list, save_hist: bool, output_dir: str) -> list:
         params = gmm_segmentation(src=hpcr.data)
         # Extract white matter from hippocampus region (HPCR)
         img, _ = extract_wm_from_hpcr(src=hpcr.data, **params)
-        # Perform noise cleanup
-        data = wm_hpcr_noise_cleanup(img)
+        # Perform noise cleanup (largest CC + fill)
+        data = wm_hpcr_noise_cleanup(
+            img,
+            method=method,
+            kernel_radius=kernel_radius,
+            iterations=iterations,
+        )
 
         # Update HPCR image with white matter extracted and noise cleaned
         src[i].structure, src[i].data = "hpcr_wm", data
