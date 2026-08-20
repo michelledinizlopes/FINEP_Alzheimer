@@ -26,7 +26,7 @@ def load_model(modelpath: str):
     - The loaded model is returned and can be used for inference or further
       training.
     """
-    model = torch.load(modelpath, map_location=torch.device("cpu"))
+    model = torch.load(modelpath, map_location=torch.device("cpu"), weights_only=False)
 
     return model
 
