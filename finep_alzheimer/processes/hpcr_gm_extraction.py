@@ -85,4 +85,3 @@ def call_hpcr_gm_extraction(
                 )
             )
     return stored
-

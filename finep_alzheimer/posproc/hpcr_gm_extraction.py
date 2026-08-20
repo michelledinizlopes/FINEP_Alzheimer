@@ -32,4 +32,3 @@ def hpcr_gm_extractor(rois: dict) -> list:
         )
 
     return output
-
