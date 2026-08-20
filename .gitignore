@@ -209,3 +209,7 @@ notebooks/data/*
 
 # local sample/output data
 data/
+
+# FreeSurfer license (must be provided locally, never committed)
+FreeSurfer_license.txt
+scripts/deprecated/fmriprep/license.txt

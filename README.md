@@ -11,6 +11,7 @@ Antes de começar, verifique se você atendeu aos seguintes requisitos:
 - Ferramenta Docker;
 - Ferramenta de gestão de pacotes Poetry;
 - FastSurfer na versão `latest`. Pode ser obtido com o comando `docker pull deepmi/fastsurfer:latest`
+- Licença do FreeSurfer válida, salva como `FreeSurfer_license.txt` na raiz do projeto. A licença é pessoal e **não é versionada**: obtenha a sua gratuitamente em [https://surfer.nmr.mgh.harvard.edu/registration.html](https://surfer.nmr.mgh.harvard.edu/registration.html) e copie o arquivo recebido para a raiz antes de executar o estágio `fast-surfer`.
 
 > O projeto FINEPrep necessita de uma dependência de outro projeto desenvolvido pela Enacom para geração de modelos de classificação baseados em uma arquitetura U-NET, o arquivo de build desse projeto se encontra no diretório `dependencies` e, o projeto completo pode ser encontrando no [link](https://dev.azure.com/enacom/FINEP-Alzheimer/_git/FINEP-Classifier). Este projeto se faz necessário como dependência para que seja possível utilização dos modelos gerados por ele, sendo estes os de Fissura Coroide e Olhos.
 
