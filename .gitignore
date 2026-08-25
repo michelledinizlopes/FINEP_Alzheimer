@@ -213,3 +213,5 @@ data/
 # FreeSurfer license (must be provided locally, never committed)
 FreeSurfer_license.txt
 scripts/deprecated/fmriprep/license.txt
+models/axis_correction/axis_model.h5
+notebooks/code_trials/*.zip
